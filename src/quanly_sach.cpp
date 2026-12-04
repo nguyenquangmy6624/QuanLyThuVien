@@ -7,6 +7,7 @@
 #include <cctype>
 #include <ctime>
 #include <iomanip>
+#include <fstream>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -73,6 +74,18 @@ bool luuCaySach(const CayAVL& cay, const string& hanhDong, const string& isbn) {
     if (!ghiNhatKy("Sach: " + hanhDong + " ISBN=" + isbn, loiNhatKy))
         cout << "Canh bao: chua ghi duoc nhat ky: " << loiNhatKy << "\n";
     cout << "Da luu thay doi vao data/sach.dat.\n";
+    return true;
+}
+
+bool demSoPhieuDangMuon(const string& isbn, int& soPhieuDangMuon, string& loi) {
+    soPhieuDangMuon = 0;
+    ifstream kiemTra("data/phieumuon.dat", ios::binary);
+    if (!kiemTra.good()) { loi.clear(); return true; }
+    vector<PhieuMuon> phieu;
+    if (!docDanhSachPhieuMuon(phieu, loi)) return false;
+    for (vector<PhieuMuon>::const_iterator it = phieu.begin(); it != phieu.end(); ++it)
+        if (it->isbn == isbn && !it->daTra) ++soPhieuDangMuon;
+    loi.clear();
     return true;
 }
 
@@ -143,14 +156,27 @@ void menuQuanLySach() {
             Sach sach = *timThay;
             cout << "Nhap thong tin moi (ISBN duoc giu nguyen).\n";
             if (!nhapThongTinSach(sach, false)) continue;
-            if (sach.soLuongTong < sach.soLuongCon) {
-                cout << "So luong tong khong duoc nho hon so luong con hien tai (" << sach.soLuongCon << ").\n";
+            const int soLuongDangDuocMuon = timThay->soLuongTong - timThay->soLuongCon;
+            if (sach.soLuongTong < soLuongDangDuocMuon) {
+                cout << "So luong tong moi khong the nho hon so sach dang duoc muon ("
+                     << soLuongDangDuocMuon << ").\n";
                 continue;
             }
+            // Khi thay doi tong so ban, giu nguyen so ban dang muon va tinh lai so ban con.
+            sach.soLuongCon = sach.soLuongTong - soLuongDangDuocMuon;
             if (cay.capNhat(sach)) luuCaySach(cay, "SUA", sach.isbn);
         } else if (luaChon == "3") {
             string isbn = chuanHoaISBN(nhapDong("Nhap ISBN can xoa: "));
-            if (!cay.xoa(isbn)) cout << "Khong tim thay ISBN de xoa.\n";
+            if (cay.timKiem(isbn) == NULL) { cout << "Khong tim thay ISBN de xoa.\n"; continue; }
+            int soPhieuDangMuon = 0;
+            if (!demSoPhieuDangMuon(isbn, soPhieuDangMuon, loi)) {
+                cout << "Khong the kiem tra rang buoc muon sach: " << loi << "\n"; continue;
+            }
+            if (soPhieuDangMuon > 0) {
+                cout << "Khong the xoa sach: hien co " << soPhieuDangMuon << " phieu dang muon.\n";
+                continue;
+            }
+            if (!cay.xoa(isbn)) cout << "Xoa sach that bai.\n";
             else luuCaySach(cay, "XOA", isbn);
         } else if (luaChon == "4") {
             string isbn = chuanHoaISBN(nhapDong("Nhap ISBN can tim: "));

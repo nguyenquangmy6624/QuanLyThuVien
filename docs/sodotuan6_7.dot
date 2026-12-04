@@ -1,0 +1,40 @@
+digraph Tuan6_7 {
+  graph [rankdir=LR, bgcolor="white", pad="0.2", nodesep="0.35", ranksep="0.55", fontname="Arial", label="LUONG NGHIEP VU TUAN 6-7", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4ff", color="#5577aa", fontname="Arial", fontsize=10, margin="0.12,0.08"];
+  edge [color="#53657d", fontname="Arial", fontsize=9, arrowsize=0.7];
+
+  subgraph cluster_week6 {
+    label="Tuan 6 - Muon / Tra"; color="#7ca5d8"; style="rounded";
+    input [label="Nhap thong tin\nma phieu / doc gia / ISBN / ngay"];
+    validate [label="Kiem tra rang buoc\nDocGia Hash + Sach AVL\nngay / ton kho / gioi han"];
+    borrow [label="Lap phieu muon\ntru so luong con"];
+    return [label="Tra sach\ncap nhat trang thai"];
+    fine [label="Tinh phat\nso ngay tre x 5.000 VND"];
+    linked [label="LinkedList\nDanh sach phieu"];
+    dynamic [label="Dynamic Array\nLich su giao dich"];
+    files [label="File .dat + log .txt\nsach / docgia / phieu / giao dich"];
+    input -> validate -> borrow -> linked;
+    input -> return -> fine -> linked;
+    borrow -> dynamic;
+    fine -> dynamic;
+    linked -> files;
+    dynamic -> files;
+  }
+
+  subgraph cluster_week7 {
+    label="Tuan 7 - Goi y va Thong ke"; color="#78a98b"; style="rounded";
+    bookdata [label="Danh sach sach\nISBN + the loai"];
+    book_graph [label="Do thi danh sach ke\ncanh noi sach cung the loai"];
+    bfs [label="BFS\nHang doi"];
+    dfs [label="DFS\nNgan xep"];
+    suggestions [label="Danh sach sach goi y"];
+    loans [label="Phieu muon\nngay / ISBN / doc gia"];
+    stats [label="Thong ke\nthang / the loai / doc gia"];
+    tops [label="Top 10 sach\nTop 10 doc gia"];
+    report [label="Bao cao TXT\ndata/baocao_thongke.txt"];
+    bookdata -> book_graph;
+    book_graph -> bfs -> suggestions;
+    book_graph -> dfs -> suggestions;
+    loans -> stats -> tops -> report;
+  }
+}

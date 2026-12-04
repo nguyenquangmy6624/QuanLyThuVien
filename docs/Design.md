@@ -20,7 +20,10 @@
 | Cay BST | `src/cay_bst.cpp` | Duyet in-order danh muc ISBN tang dan |
 | Quan ly doc gia | `src/quanly_docgia.cpp` | CRUD doc gia thong qua Hash Table |
 | Hash Table | `src/bangbam_docgia.cpp` | Separate chaining, tu mo rong khi load factor dat nguong |
-| Phieu muon | `src/danh_sach_phieumuon.cpp` | Danh sach lien ket don tu cai dat |
+| Phieu muon | `src/danh_sach_phieumuon.cpp`, `src/menu_muontra.cpp` | Danh sach lien ket don va quy trinh muon/tra |
+| Nghiep vu muon-tra | `src/nghiepvu_muontra.cpp` | Kiem tra rang buoc, ngay thang, ton kho va tien phat |
+| Do thi sach | `src/dothi_sach.cpp`, `src/goiysach.cpp` | Danh sach ke, goi y sach cung the loai bang BFS/DFS |
+| Thong ke | `src/thongke.cpp` | Tong hop theo thang/the loai/doc gia, Top 10, xuat TXT |
 | Lich su giao dich | `include/mang_dong.h` | Mang dong tu cai dat, tang suc chua khi can |
 | Demo Tuan 5 | `src/menu_tuan5.cpp` | Minh hoa LinkedList, Dynamic Array va luu/nap file |
 
@@ -39,7 +42,7 @@
 | LinkedList don | Danh sach phieu muon | Them cuoi O(1), kich thuoc linh hoat | Them cuoi O(1), tim/xoa O(n) |
 | Dynamic Array | Lich su giao dich | Truy cap theo chi so nhanh | Truy cap O(1), them cuoi amortized O(1), xoa giua O(n) |
 | File I/O | Luu tru sach/doc gia/phieu/giao dich | Dap ung yeu cau khong dung CSDL | Phu thuoc so byte/ban ghi, doc ghi tuan tu O(n) |
-| Do thi danh sach ke + BFS/DFS | Goi y sach cung the loai | Bieu dien lien ket sach | Duyet O(V+E), chua trien khai (Tuan 7) |
+| Do thi danh sach ke + BFS/DFS | Goi y sach cung the loai | Bieu dien lien ket sach cung the loai | Duyet O(V+E); xay dung do thi hien tai O(n^2 + E) |
 | CTDL cay tu tim hieu | Phan nang cao | Theo yeu cau muc CTDL tu tim hieu | Can chot loai cay cu the voi giang vien truoc khi code |
 
 `n` la so sach/doc gia/ban ghi; `h` la chieu cao BST; `V` va `E` lan luot la so dinh va so canh cua do thi.
@@ -60,7 +63,7 @@
 - `MangDong<T>` tu cai dat bang `new[]`/`delete[]`; tang suc chua gap doi, truy cap O(1), them cuoi amortized O(1).
 - `data/phieumuon.dat` luu phieu muon; `data/lichsugiaodich.dat` luu giao dich. File co ma nhan dang, version, so luong ban ghi; chuoi duoc ghi theo do dai truoc, khong ghi truc tiep struct co `std::string`.
 - Lop luu tru dung vector trung gian de chuyen du lieu vao/ra file; xu ly nghiep vu va thao tac CTDL van su dung cac CTDL tu cai dat noi tren.
-- Menu muc 10 la demo CTDL Tuan 5; chua phai quy trinh muon-tra hoan chinh. Quy tac muon sach, cap nhat so luong, tra sach va tinh phat nam o Tuan 6.
+- Menu muc 10 la demo CTDL Tuan 5; chua phai quy trinh muon-tra hoan chinh. Quy tac muon sach, cap nhat so luong, tra sach va tinh phat duoc trien khai trong Tuan 6.
 
 ## 8. Luu tru va bao mat
 - `data/sach.dat`, `data/docgia.dat`, `data/taikhoan.dat`, `data/phieumuon.dat`, `data/lichsugiaodich.dat`: file nhi phan.
@@ -72,7 +75,34 @@
 - `tests/test_tuan3.cpp`: bon truong hop quay AVL, them/tim/sua/xoa, kiem tra can bang va BST in-order.
 - `tests/test_tuan4.cpp`: separate chaining, va cham bucket, tu mo rong, khoa trung, tim/sua/xoa.
 - `tests/test_tuan5.cpp`: LinkedList, Dynamic Array va doc/ghi file nhi phan round-trip.
+- `tests/test_tuan6.cpp`: rang buoc muon-tra, ton kho, gioi han muon, ngay thang va tien phat.
+- `tests/test_tuan7.cpp`: do thi, BFS/DFS va tong hop thong ke.
 - Chay tat ca test bang `tests/chaykiemthu.bat` tren Windows hoac `bash tests/chaykiemthu.sh` tren Linux/macOS/Git Bash.
 
-## 10. Phan chua trien khai
-Muon-tra nghiep vu va tinh phat (Tuan 6), do thi BFS/DFS va thong ke Top 10 (Tuan 7), CTDL tu tim hieu/tich hop (Tuan 8), benchmark/huong dan nguoi dung day du (Tuan 9) van la cac phan tiep theo.
+## 10. Tuan 6 - Muon, tra sach va tinh phat
+- Menu 3 dung `DanhSachPhieuMuon` (LinkedList) de quan ly phieu; khi khoi dong menu, du lieu duoc doc tu `data/phieumuon.dat`.
+- Lap phieu kiem tra ma phieu khong trung, doc gia ton tai trong Hash Table, sach ton tai trong AVL, con sach trong kho, ngay ISO hop le va gioi han so phieu dang muon.
+- Moi doc gia duoc phep co toi da 3 phieu dang muon. Day la gia dinh nghiep vu de demo do de bai chua dua ra con so cu the.
+- Tra sach cap nhat trang thai phieu, ngay tra, cong lai ton kho; tien phat = so ngay qua han x 5.000 VND/ngay. Muc phat 5.000 VND/ngay la gia dinh co the thay doi theo quy dinh cua giang vien/thu vien.
+- Ngay duoc nhap theo YYYY-MM-DD; kiem tra ngay thang va nam nhuan bang ham tu cai dat, khong phu thuoc timezone.
+- Moi lan muon/tra tu dong them `GiaoDich` vao Dynamic Array va luu lai `data/lichsugiaodich.dat`; phieu luu tai `data/phieumuon.dat`, ton kho sach ghi lai `data/sach.dat`, thao tac ghi log TXT.
+- Khong cho xoa sach neu con phieu muon chua tra; khi sua tong so luong, giu nguyen so luong dang duoc muon va tinh lai so luong con.
+
+## 11. Tuan 7 - Do thi, BFS/DFS va thong ke
+- Moi sach la mot dinh cua do thi; hai dinh co canh vo huong neu hai sach co cung the loai. Do thi duoc bieu dien bang danh sach ke.
+- BFS su dung hang doi; DFS su dung ngan xep. Ca hai bo qua sach goc va tra ve cac sach cung the loai co the di den tu dinh bat dau.
+- Do thi duoc xay dung lai tu danh sach sach moi lan vao menu goi y; xay dung O(n^2 + E), duyet BFS/DFS O(V+E).
+- Moi phieu muon la mot luot muon, khong phu thuoc da tra hay chua. Bao cao dem theo thang tu `ngayMuon`, theo the loai qua ISBN, theo doc gia qua CMND/CCCD.
+- Top 10 sach va doc gia duoc sap xep giam dan theo so luot muon; neu bang so luot thi sap xep theo khoa tang dan de ket qua on dinh.
+- Bao cao van ban duoc xuat ra `data/baocao_thongke.txt`.
+
+## 12. Unit test va kiem thu cap nhat
+- `tests/test_tuan6.cpp`: ngay thang/nam nhuan, ngay qua han, lap phieu, ISBN/doc gia, ton kho, gioi han phieu dang muon, tra sach, tien phat va tra trung lan hai.
+- `tests/test_tuan7.cpp`: so dinh/canh do thi, BFS/DFS loc theo the loai va tong hop thong ke thang/the loai/doc gia/ISBN.
+- Chay toan bo bang `tests/chaykiemthu.bat` tren Windows hoac `bash tests/chaykiemthu.sh` tren Linux/macOS/Git Bash.
+
+## 13. Phan chua trien khai
+CTDL tu tim hieu can duoc xac nhan loai cay cu the voi giang vien; benchmark hieu nang co bieu do, bao cao/video/slide va user manual day du van la cac phan tiep theo.
+
+## 14. Tuan 6 va Tuan 7 - Mo ta trien khai
+Chi tiet quy trinh muon-tra, gia dinh muc phat/gioi han muon, do thi danh sach ke, BFS/DFS, thong ke va cac tep test duoc trinh bay trong `docs/ThietKe_Tuan6_7.md`. So do luong nghiep vu: `docs/sodotuan6_7.png`.

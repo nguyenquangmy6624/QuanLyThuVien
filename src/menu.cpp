@@ -19,6 +19,7 @@ int showMainMenu(VaiTro vaiTro) {
     std::cout << "8. Doi mat khau\n";
     std::cout << "9. Dang xuat\n";
     if (coQuyen(vaiTro, ChucNang::DemoTuan5)) std::cout << "10. Demo CTDL Tuan 5 (LinkedList / Dynamic Array / File I/O)\n";
+    if (coQuyen(vaiTro, ChucNang::TimKiem)) std::cout << "11. Goi y sach cung the loai (Graph BFS/DFS)\n";
     std::cout << "0. Thoat chuong trinh\n";
     std::cout << "--------------------------------------------\n";
     std::cout << "Nhap lua chon: ";

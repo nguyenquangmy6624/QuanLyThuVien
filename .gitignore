@@ -22,3 +22,6 @@ build/
 
 # Generated CSV exports
 /data/xuat_*.csv
+
+# Bao cao thong ke duoc tao khi chay chuong trinh
+/data/baocao_thongke.txt

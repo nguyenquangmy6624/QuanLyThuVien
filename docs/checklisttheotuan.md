@@ -7,10 +7,10 @@
 | 3 | AVL, BST, test quan ly sach | Hoan thanh va da chay test | include/cay_avl.h, include/cay_bst.h, tests/test_tuan3.cpp |
 | 4 | Hash Table separate chaining, test doc gia | Hoan thanh va da chay test | include/bangbam_docgia.h, tests/test_tuan4.cpp |
 | 5 | LinkedList, Dynamic Array, File I/O | Hoan thanh va da chay test | include/danh_sach_phieumuon.h, include/mang_dong.h, tests/test_tuan5.cpp |
-| 6 | Muon sach, tra sach, tinh phat | Chua thuc hien | Se bo sung |
-| 7 | Graph, BFS/DFS, thong ke Top 10 | Chua thuc hien | Se bo sung |
+| 6 | Muon sach, tra sach, tinh phat | Hoan thanh va da chay test | src/menu_muontra.cpp, src/nghiepvu_muontra.cpp, tests/test_tuan6.cpp |
+| 7 | Graph danh sach ke, BFS/DFS, thong ke Top 10 | Hoan thanh va da chay test | src/dothi_sach.cpp, src/thongke.cpp, src/goiysach.cpp, tests/test_tuan7.cpp |
 | 8 | CTDL tu tim hieu, tich hop, demo | Chua thuc hien | Can chot loai cay voi giang vien |
 | 9 | Unit test day du, bang so sanh, user manual | Dang tiep tuc | Mo rong test va benchmark |
 | 10 | Bao cao, video, slide, nop bai | Chua thuc hien | Se bo sung |
 
-Chi danh dau hoan thanh khi ma nguon hoac tai lieu da duoc kiem tra. Muc Tuan 5 hien la demo CTDL va File I/O, chua bao gom nghiep vu muon-tra cua Tuan 6.
+Tuan 6 dung quy uoc demo toi da 3 phieu dang muon/doc gia va muc phat 5.000 VND/ngay qua han; can dieu chinh neu giang vien dua ra quy dinh khac. Chi danh dau hoan thanh khi ma nguon hoac tai lieu da duoc kiem tra. Muc Tuan 5 hien la demo CTDL va File I/O, chua bao gom nghiep vu muon-tra cua Tuan 6.

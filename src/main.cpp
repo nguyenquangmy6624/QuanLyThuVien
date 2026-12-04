@@ -5,6 +5,9 @@
 #include "quanly_sach.h"
 #include "quanly_docgia.h"
 #include "menu_tuan5.h"
+#include "menu_muontra.h"
+#include "thongke.h"
+#include "goiysach.h"
 
 #include <iostream>
 #include <string>
@@ -62,10 +65,10 @@ int main() {
                     if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::QuanLyDocGia)) menuQuanLyDocGia();
                     break;
                 case 3:
-                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::MuonTra)) hienThiChuaHoanThanh("muon - tra sach");
+                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::MuonTra)) menuMuonTra();
                     break;
                 case 4:
-                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::ThongKe)) hienThiChuaHoanThanh("thong ke - bao cao");
+                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::ThongKe)) menuThongKeBaoCao();
                     break;
                 case 5:
                     if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::TimKiem)) menuTimKiemSach();
@@ -81,6 +84,9 @@ int main() {
                     break;
                 case 10:
                     if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::DemoTuan5)) menuDemoTuan5();
+                    break;
+                case 11:
+                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::TimKiem)) menuGoiYSach();
                     break;
                 case 9:
                     dangTrongPhien = false;

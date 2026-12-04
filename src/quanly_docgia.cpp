@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cctype>
 #include <iomanip>
+#include <fstream>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -55,6 +56,18 @@ bool luuBangBam(const BangBamDocGia& bang, const string& hanhDong, const string&
     return true;
 }
 
+bool demPhieuDangMuonCuaDocGia(const string& cmndCccd, int& soPhieuDangMuon, string& loi) {
+    soPhieuDangMuon = 0;
+    ifstream tepPhieu("data/phieumuon.dat", ios::binary);
+    if (!tepPhieu.good()) { loi.clear(); return true; }
+    vector<PhieuMuon> phieu;
+    if (!docDanhSachPhieuMuon(phieu, loi)) return false;
+    for (vector<PhieuMuon>::const_iterator it = phieu.begin(); it != phieu.end(); ++it)
+        if (it->cmndCccd == cmndCccd && !it->daTra) ++soPhieuDangMuon;
+    loi.clear();
+    return true;
+}
+
 bool nhapThongTinDocGia(DocGia& docGia, bool nhapKhoa) {
     if (nhapKhoa) {
         docGia.cmndCccd = nhapDongDocGia("CMND/CCCD (9 hoac 12 chu so): ");
@@ -101,7 +114,16 @@ void menuQuanLyDocGia() {
             if (bang.capNhat(docGia)) luuBangBam(bang, "SUA", khoa);
         } else if (luaChon == "3") {
             string khoa = nhapDongDocGia("Nhap CMND/CCCD can xoa: ");
-            if (!bang.xoa(khoa)) cout << "Khong tim thay doc gia.\n";
+            if (bang.timKiem(khoa) == NULL) { cout << "Khong tim thay doc gia.\n"; continue; }
+            int soPhieuDangMuon = 0;
+            if (!demPhieuDangMuonCuaDocGia(khoa, soPhieuDangMuon, loi)) {
+                cout << "Khong the kiem tra phieu muon: " << loi << "\n"; continue;
+            }
+            if (soPhieuDangMuon > 0) {
+                cout << "Khong the xoa doc gia: con " << soPhieuDangMuon << " phieu chua tra.\n";
+                continue;
+            }
+            if (!bang.xoa(khoa)) cout << "Xoa doc gia that bai.\n";
             else luuBangBam(bang, "XOA", khoa);
         } else if (luaChon == "4") {
             string khoa = nhapDongDocGia("Nhap CMND/CCCD can tim: ");
