@@ -69,21 +69,8 @@
 <path fill="none" stroke="#526579" d="M279.84,-227.84C269.56,-217.56 256.39,-204.39 245.32,-193.32"/>
 <polygon fill="#526579" stroke="#526579" points="246.75,-191.29 240.07,-188.07 243.29,-194.75 246.75,-191.29"/>
 </g>
-<!-- tuan5 -->
-<g id="node11" class="node">
-<title>tuan5</title>
-<path fill="#f5f7fa" stroke="#526579" d="M635.5,-188C635.5,-188 546.5,-188 546.5,-188 540.5,-188 534.5,-182 534.5,-176 534.5,-176 534.5,-164 534.5,-164 534.5,-158 540.5,-152 546.5,-152 546.5,-152 635.5,-152 635.5,-152 641.5,-152 647.5,-158 647.5,-164 647.5,-164 647.5,-176 647.5,-176 647.5,-182 641.5,-188 635.5,-188"/>
-<text text-anchor="middle" x="591" y="-173" font-family="DejaVu Sans" font-size="10.00">Demo CTDL Tuan 5</text>
-<text text-anchor="middle" x="591" y="-162" font-family="DejaVu Sans" font-size="10.00">menu_tuan5.cpp</text>
-</g>
-<!-- main&#45;&gt;tuan5 -->
-<g id="edge5" class="edge">
-<title>main&#45;&gt;tuan5</title>
-<path fill="none" stroke="#526579" d="M364.82,-227.93C413.79,-215.6 479.48,-199.07 527.45,-187"/>
-<polygon fill="#526579" stroke="#526579" points="528.2,-189.33 534.39,-185.25 527,-184.58 528.2,-189.33"/>
-</g>
 <!-- csv -->
-<g id="node16" class="node">
+<g id="node15" class="node">
 <title>csv</title>
 <path fill="#f5f7fa" stroke="#526579" d="M66,-188C66,-188 12,-188 12,-188 6,-188 0,-182 0,-176 0,-176 0,-164 0,-164 0,-158 6,-152 12,-152 12,-152 66,-152 66,-152 72,-152 78,-158 78,-164 78,-164 78,-176 78,-176 78,-182 72,-188 66,-188"/>
 <text text-anchor="middle" x="39" y="-173" font-family="DejaVu Sans" font-size="10.00">Xuat CSV</text>
@@ -94,6 +81,18 @@
 <title>main&#45;&gt;csv</title>
 <path fill="none" stroke="#526579" d="M237.49,-227.93C191.11,-214.63 127.65,-196.43 85.09,-184.22"/>
 <polygon fill="#526579" stroke="#526579" points="85.58,-181.81 78.18,-182.24 84.23,-186.52 85.58,-181.81"/>
+</g>
+<!-- tuan5 -->
+<g id="node17" class="node">
+<title>tuan5</title>
+<path fill="#f5f7fa" stroke="#526579" d="M521,-188C521,-188 491,-188 491,-188 485,-188 479,-182 479,-176 479,-176 479,-164 479,-164 479,-158 485,-152 491,-152 491,-152 521,-152 521,-152 527,-152 533,-158 533,-164 533,-164 533,-176 533,-176 533,-182 527,-188 521,-188"/>
+<text text-anchor="middle" x="506" y="-167.5" font-family="DejaVu Sans" font-size="10.00">tuan5</text>
+</g>
+<!-- main&#45;&gt;tuan5 -->
+<g id="edge5" class="edge">
+<title>main&#45;&gt;tuan5</title>
+<path fill="none" stroke="#526579" d="M345.21,-227.93C384.09,-214.16 437.78,-195.15 472.2,-182.97"/>
+<polygon fill="#526579" stroke="#526579" points="473.04,-185.27 478.82,-180.62 471.4,-180.65 473.04,-185.27"/>
 </g>
 <!-- avl -->
 <g id="node5" class="node">
@@ -122,14 +121,14 @@
 <polygon fill="#526579" stroke="#526579" points="423.95,-118.35 427.9,-112.07 420.9,-114.52 423.95,-118.35"/>
 </g>
 <!-- log -->
-<g id="node17" class="node">
+<g id="node16" class="node">
 <title>log</title>
 <path fill="#f5f7fa" stroke="#526579" d="M409.5,-36C409.5,-36 332.5,-36 332.5,-36 326.5,-36 320.5,-30 320.5,-24 320.5,-24 320.5,-12 320.5,-12 320.5,-6 326.5,0 332.5,0 332.5,0 409.5,0 409.5,0 415.5,0 421.5,-6 421.5,-12 421.5,-12 421.5,-24 421.5,-24 421.5,-30 415.5,-36 409.5,-36"/>
 <text text-anchor="middle" x="371" y="-21" font-family="DejaVu Sans" font-size="10.00">Nhat ky thao tac</text>
 <text text-anchor="middle" x="371" y="-10" font-family="DejaVu Sans" font-size="10.00">hoatdong.txt</text>
 </g>
 <!-- sach&#45;&gt;log -->
-<g id="edge17" class="edge">
+<g id="edge13" class="edge">
 <title>sach&#45;&gt;log</title>
 <path fill="none" stroke="#526579" d="M371,-151.79C371,-125.12 371,-73.7 371,-43.26"/>
 <polygon fill="#526579" stroke="#526579" points="373.45,-43.01 371,-36.01 368.55,-43.01 373.45,-43.01"/>
@@ -167,7 +166,7 @@
 <polygon fill="#526579" stroke="#526579" points="159.21,-114.55 152.22,-112.07 156.14,-118.37 159.21,-114.55"/>
 </g>
 <!-- docgia&#45;&gt;log -->
-<g id="edge18" class="edge">
+<g id="edge14" class="edge">
 <title>docgia&#45;&gt;log</title>
 <path fill="none" stroke="#526579" d="M223.37,-151.93C224.68,-131.62 229.7,-97.74 248,-76 264.83,-56.01 290.2,-42.63 313.54,-33.9"/>
 <polygon fill="#526579" stroke="#526579" points="314.62,-36.12 320.38,-31.45 312.96,-31.5 314.62,-36.12"/>
@@ -186,72 +185,48 @@
 <polygon fill="#526579" stroke="#526579" points="82.99,-39.42 76.38,-36.07 79.46,-42.82 82.99,-39.42"/>
 </g>
 <!-- linked -->
-<g id="node12" class="node">
+<g id="node11" class="node">
 <title>linked</title>
 <path fill="#f5f7fa" stroke="#526579" d="M697,-112C697,-112 589,-112 589,-112 583,-112 577,-106 577,-100 577,-100 577,-88 577,-88 577,-82 583,-76 589,-76 589,-76 697,-76 697,-76 703,-76 709,-82 709,-88 709,-88 709,-100 709,-100 709,-106 703,-112 697,-112"/>
 <text text-anchor="middle" x="643" y="-97" font-family="DejaVu Sans" font-size="10.00">Danh sach lien ket don</text>
 <text text-anchor="middle" x="643" y="-86" font-family="DejaVu Sans" font-size="10.00">PhieuMuon</text>
 </g>
-<!-- tuan5&#45;&gt;linked -->
-<g id="edge13" class="edge">
-<title>tuan5&#45;&gt;linked</title>
-<path fill="none" stroke="#526579" d="M603.06,-151.84C610.15,-141.75 619.2,-128.87 626.89,-117.92"/>
-<polygon fill="#526579" stroke="#526579" points="628.98,-119.21 631,-112.07 624.98,-116.39 628.98,-119.21"/>
+<!-- linkedfile -->
+<g id="node12" class="node">
+<title>linkedfile</title>
+<path fill="#f5f7fa" stroke="#526579" d="M529,-36C529,-36 459,-36 459,-36 453,-36 447,-30 447,-24 447,-24 447,-12 447,-12 447,-6 453,0 459,0 459,0 529,0 529,0 535,0 541,-6 541,-12 541,-12 541,-24 541,-24 541,-30 535,-36 529,-36"/>
+<text text-anchor="middle" x="494" y="-15.5" font-family="DejaVu Sans" font-size="10.00">phieumuon.dat</text>
 </g>
 <!-- dynamic -->
-<g id="node14" class="node">
+<g id="node13" class="node">
 <title>dynamic</title>
 <path fill="#f5f7fa" stroke="#526579" d="M845.5,-112C845.5,-112 746.5,-112 746.5,-112 740.5,-112 734.5,-106 734.5,-100 734.5,-100 734.5,-88 734.5,-88 734.5,-82 740.5,-76 746.5,-76 746.5,-76 845.5,-76 845.5,-76 851.5,-76 857.5,-82 857.5,-88 857.5,-88 857.5,-100 857.5,-100 857.5,-106 851.5,-112 845.5,-112"/>
 <text text-anchor="middle" x="796" y="-97" font-family="DejaVu Sans" font-size="10.00">Mang dong tu cai dat</text>
 <text text-anchor="middle" x="796" y="-86" font-family="DejaVu Sans" font-size="10.00">GiaoDich</text>
 </g>
-<!-- tuan5&#45;&gt;dynamic -->
-<g id="edge15" class="edge">
-<title>tuan5&#45;&gt;dynamic</title>
-<path fill="none" stroke="#526579" d="M638.29,-151.93C669.2,-140.77 709.66,-126.17 741.86,-114.54"/>
-<polygon fill="#526579" stroke="#526579" points="742.84,-116.79 748.59,-112.11 741.18,-112.18 742.84,-116.79"/>
-</g>
-<!-- tuan5&#45;&gt;log -->
-<g id="edge19" class="edge">
-<title>tuan5&#45;&gt;log</title>
-<path fill="none" stroke="#526579" d="M580.33,-151.68C566.88,-131.14 542,-97.03 513,-76 487.72,-57.67 455.72,-44.16 428.5,-34.9"/>
-<polygon fill="#526579" stroke="#526579" points="429.1,-32.52 421.69,-32.64 427.56,-37.17 429.1,-32.52"/>
-</g>
-<!-- linkedfile -->
-<g id="node13" class="node">
-<title>linkedfile</title>
-<path fill="#f5f7fa" stroke="#526579" d="M678,-36C678,-36 608,-36 608,-36 602,-36 596,-30 596,-24 596,-24 596,-12 596,-12 596,-6 602,0 608,0 608,0 678,0 678,0 684,0 690,-6 690,-12 690,-12 690,-24 690,-24 690,-30 684,-36 678,-36"/>
-<text text-anchor="middle" x="643" y="-15.5" font-family="DejaVu Sans" font-size="10.00">phieumuon.dat</text>
-</g>
-<!-- linked&#45;&gt;linkedfile -->
-<g id="edge14" class="edge">
-<title>linked&#45;&gt;linkedfile</title>
-<path fill="none" stroke="#526579" d="M643,-75.84C643,-66.12 643,-53.82 643,-43.15"/>
-<polygon fill="#526579" stroke="#526579" points="645.45,-43.07 643,-36.07 640.55,-43.07 645.45,-43.07"/>
-</g>
 <!-- dynamicfile -->
-<g id="node15" class="node">
+<g id="node14" class="node">
 <title>dynamicfile</title>
-<path fill="#f5f7fa" stroke="#526579" d="M838.5,-36C838.5,-36 753.5,-36 753.5,-36 747.5,-36 741.5,-30 741.5,-24 741.5,-24 741.5,-12 741.5,-12 741.5,-6 747.5,0 753.5,0 753.5,0 838.5,0 838.5,0 844.5,0 850.5,-6 850.5,-12 850.5,-12 850.5,-24 850.5,-24 850.5,-30 844.5,-36 838.5,-36"/>
-<text text-anchor="middle" x="796" y="-15.5" font-family="DejaVu Sans" font-size="10.00">lichsugiaodich.dat</text>
-</g>
-<!-- dynamic&#45;&gt;dynamicfile -->
-<g id="edge16" class="edge">
-<title>dynamic&#45;&gt;dynamicfile</title>
-<path fill="none" stroke="#526579" d="M796,-75.84C796,-66.12 796,-53.82 796,-43.15"/>
-<polygon fill="#526579" stroke="#526579" points="798.45,-43.07 796,-36.07 793.55,-43.07 798.45,-43.07"/>
+<path fill="#f5f7fa" stroke="#526579" d="M663.5,-36C663.5,-36 578.5,-36 578.5,-36 572.5,-36 566.5,-30 566.5,-24 566.5,-24 566.5,-12 566.5,-12 566.5,-6 572.5,0 578.5,0 578.5,0 663.5,0 663.5,0 669.5,0 675.5,-6 675.5,-12 675.5,-12 675.5,-24 675.5,-24 675.5,-30 669.5,-36 663.5,-36"/>
+<text text-anchor="middle" x="621" y="-15.5" font-family="DejaVu Sans" font-size="10.00">lichsugiaodich.dat</text>
 </g>
 <!-- csv&#45;&gt;sachfile -->
-<g id="edge20" class="edge">
+<g id="edge16" class="edge">
 <title>csv&#45;&gt;sachfile</title>
 <path fill="none" stroke="#526579" d="M38.88,-151.87C39.69,-131.18 44.19,-96.61 64,-76 99.1,-39.49 157.15,-26.25 198.45,-21.51"/>
 <polygon fill="#526579" stroke="#526579" points="198.74,-23.94 205.44,-20.77 198.22,-19.07 198.74,-23.94"/>
 </g>
 <!-- csv&#45;&gt;dgfile -->
-<g id="edge21" class="edge">
+<g id="edge17" class="edge">
 <title>csv&#45;&gt;dgfile</title>
 <path fill="none" stroke="#526579" d="M30.4,-151.93C22.07,-133.07 11.81,-101.93 20,-76 23.9,-63.67 31.52,-51.68 39.08,-41.92"/>
 <polygon fill="#526579" stroke="#526579" points="41.01,-43.42 43.5,-36.43 37.2,-40.35 41.01,-43.42"/>
+</g>
+<!-- tuan5&#45;&gt;log -->
+<g id="edge15" class="edge">
+<title>tuan5&#45;&gt;log</title>
+<path fill="none" stroke="#526579" d="M513.19,-151.93C520.37,-131.94 528.33,-98.67 513,-76 502.89,-61.04 463.47,-45.9 428.73,-34.98"/>
+<polygon fill="#526579" stroke="#526579" points="429.27,-32.58 421.85,-32.86 427.82,-37.26 429.27,-32.58"/>
 </g>
 </g>
 </svg>

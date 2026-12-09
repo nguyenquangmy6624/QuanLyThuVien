@@ -16,8 +16,7 @@ enum class ChucNang {
     ThongKe,
     TimKiem,
     LuuTru,
-    XuatCSV,
-    DemoTuan5
+    XuatCSV
 };
 
 struct TaiKhoanDangNhap {

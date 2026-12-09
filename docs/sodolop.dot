@@ -15,7 +15,6 @@ digraph QuanLyThuVien {
   docgia [label="Quan ly doc gia\nquanly_docgia.cpp"];
   hash [label="Hash Table\nSeparate chaining"];
   dgfile [label="docgia.dat\nFile nhi phan"];
-  tuan5 [label="Demo CTDL Tuan 5\nmenu_tuan5.cpp"];
   linked [label="Danh sach lien ket don\nPhieuMuon"];
   linkedfile [label="phieumuon.dat"];
   dynamic [label="Mang dong tu cai dat\nGiaoDich"];
@@ -26,8 +25,6 @@ digraph QuanLyThuVien {
   main -> sach; main -> docgia; main -> tuan5; main -> csv;
   sach -> avl; sach -> bst; avl -> sachfile; bst -> sach;
   docgia -> hash -> dgfile;
-  tuan5 -> linked -> linkedfile;
-  tuan5 -> dynamic -> dynamicfile;
   sach -> log; docgia -> log; tuan5 -> log;
   csv -> sachfile; csv -> dgfile;
 

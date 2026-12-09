@@ -20,7 +20,6 @@ int showMainMenu(VaiTro vaiTro) {
     if (coQuyen(vaiTro, ChucNang::XuatCSV)) cout << "7. Xuat CSV\n";
     cout << "8. Doi mat khau\n";
     cout << "9. Dang xuat\n";
-    if (coQuyen(vaiTro, ChucNang::DemoTuan5)) cout << "10. Demo CTDL Tuan 5 (LinkedList / Dynamic Array / File I/O)\n";
     if (coQuyen(vaiTro, ChucNang::TimKiem)) cout << "11. Goi y sach cung the loai (Graph BFS/DFS)\n";
     if (coQuyen(vaiTro, ChucNang::TimKiem)) cout << "12. Demo CTDL tu tim hieu: Cay Do-Den (Red-Black Tree)\n";
     cout << "0. Thoat chuong trinh\n";

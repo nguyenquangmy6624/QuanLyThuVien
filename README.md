@@ -111,11 +111,10 @@ Trong 10 phieu dang muon co 2 phieu qua han tinh den ngay 09/12/2026 de demo tra
 | 7 | Xuất danh sách sách/độc giả ra CSV | Đã có phiên bản ban đầu |
 | 3 | Mượn/trả sách, tính phạt, cập nhật tồn kho và lịch sử giao dịch | Đã triển khai ở menu 3 |
 | 4 | Thống kê theo tháng/thể loại/độc giả, Top 10 và xuất TXT | Đã triển khai ở menu 4 |
-| 10 | Demo LinkedList, Dynamic Array và File I/O của Tuần 5 | Đã triển khai |
 | 11 | Gợi ý sách cùng thể loại bằng Graph BFS/DFS | Đã triển khai |
 | 12 | Demo Cây Đỏ-Đen: thêm, tìm, xóa, duyệt và kiểm tra tính chất màu | Đã triển khai Tuần 8 |
 
-Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là thống kê/báo cáo Tuần 7; mục 11 là gợi ý sách bằng Graph BFS/DFS; mục 12 là demo Cây Đỏ-Đen của Tuần 8. Mục 10 vẫn là demo riêng các CTDL Tuần 5. Sao lưu theo ngày và các phần nâng cao còn lại sẽ được hoàn thiện ở các tuần sau.
+Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là thống kê/báo cáo Tuần 7; mục 11 là gợi ý sách bằng Graph BFS/DFS; mục 12 là demo Cây Đỏ-Đen của Tuần 8. Các CTDL Tuần 5 (LinkedList, Dynamic Array và File I/O) vẫn được giữ và sử dụng trong nghiệp vụ mượn-trả/lịch sử giao dịch, đồng thời được kiểm thử riêng bằng `tests/test_tuan5.cpp`; chỉ bỏ menu demo riêng của Tuần 5 để tránh trùng chức năng. Sao lưu theo ngày và các phần nâng cao còn lại sẽ được hoàn thiện ở các tuần sau.
 
 ## 8. Cấu trúc dữ liệu theo đề bài
 

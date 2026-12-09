@@ -4,7 +4,6 @@
 #include "xuatcsv.h"
 #include "quanly_sach.h"
 #include "quanly_docgia.h"
-#include "menu_tuan5.h"
 #include "menu_muontra.h"
 #include "thongke.h"
 #include "goiysach.h"
@@ -84,9 +83,6 @@ int main() {
                     break;
                 case 8:
                     doiMatKhauTaiKhoan(taiKhoan);
-                    break;
-                case 10:
-                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::DemoTuan5)) menuDemoTuan5();
                     break;
                 case 11:
                     if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::TimKiem)) menuGoiYSach();
