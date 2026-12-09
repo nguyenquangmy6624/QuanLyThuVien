@@ -1,109 +1,182 @@
 #include "thongke.h"
 #include "luutru.h"
 
-#include <algorithm>
 #include <fstream>
-#include <iomanip>
 #include <iostream>
-#include <map>
+#include <iomanip>
 #include <string>
 #include <vector>
 
 using namespace std;
 
+// Tim vi tri cua mot khoa trong danh sach thong ke.
+int timViTriThongKe(const vector<DongThongKe>& danhSach, const string& khoa) {
+    for (int i = 0; i < (int)danhSach.size(); i++) {
+        if (danhSach[i].khoa == khoa) return i;
+    }
+    return -1;
+}
+
+// Neu khoa da co thi tang so luot, neu chua co thi them dong moi.
+void tangLuot(vector<DongThongKe>& danhSach, const string& khoa) {
+    int viTri = timViTriThongKe(danhSach, khoa);
+
+    if (viTri == -1) {
+        DongThongKe dong;
+        dong.khoa = khoa;
+        dong.soLuot = 1;
+        danhSach.push_back(dong);
+    } else {
+        danhSach[viTri].soLuot++;
+    }
+}
+
+string timTheLoai(const vector<Sach>& sach, const string& isbn) {
+    for (int i = 0; i < (int)sach.size(); i++) {
+        if (sach[i].isbn == isbn) return sach[i].theLoai;
+    }
+    return "Khong ro the loai";
+}
+
+string timTenSach(const vector<Sach>& sach, const string& isbn) {
+    for (int i = 0; i < (int)sach.size(); i++) {
+        if (sach[i].isbn == isbn) return sach[i].tenSach;
+    }
+    return "Khong tim thay sach";
+}
+
+string timTenDocGia(const vector<DocGia>& docGia, const string& cmnd) {
+    for (int i = 0; i < (int)docGia.size(); i++) {
+        if (docGia[i].cmndCccd == cmnd) return docGia[i].hoTen;
+    }
+    return "Khong tim thay doc gia";
+}
+
+// Sap xep so luot giam dan bang sap xep noi bot.
+// Cach nay de hoc va phu hop voi danh sach thong ke nho cua do an.
+void sapXepGiamDan(vector<DongThongKe>& danhSach) {
+    for (int i = 0; i < (int)danhSach.size() - 1; i++) {
+        for (int j = i + 1; j < (int)danhSach.size(); j++) {
+            if (danhSach[j].soLuot > danhSach[i].soLuot) {
+                DongThongKe tam = danhSach[i];
+                danhSach[i] = danhSach[j];
+                danhSach[j] = tam;
+            }
+        }
+    }
+}
+
 BaoCaoThongKe tongHopThongKe(const vector<PhieuMuon>& phieu,
                              const vector<Sach>& sach,
                              const vector<DocGia>& docGia) {
     BaoCaoThongKe baoCao;
-    map<string, string> theLoaiTheoISBN;
-    map<string, string> tenSachTheoISBN;
-    map<string, string> tenDocGiaTheoCMND;
+    (void)docGia; // Thong ke chi can CMND/CCCD; ten doc gia duoc tra cuu khi in bao cao.
 
-    for (vector<Sach>::const_iterator it = sach.begin(); it != sach.end(); ++it) {
-        theLoaiTheoISBN[it->isbn] = it->theLoai;
-        tenSachTheoISBN[it->isbn] = it->tenSach;
+    for (int i = 0; i < (int)phieu.size(); i++) {
+        string thang = "Khong ro thang";
+        if (phieu[i].ngayMuon.size() >= 7 && phieu[i].ngayMuon[4] == '-') {
+            thang = phieu[i].ngayMuon.substr(0, 7);
+        }
+
+        string theLoai = timTheLoai(sach, phieu[i].isbn);
+
+        tangLuot(baoCao.luotTheoThang, thang);
+        tangLuot(baoCao.luotTheoTheLoai, theLoai);
+        tangLuot(baoCao.luotTheoDocGia, phieu[i].cmndCccd);
+        tangLuot(baoCao.luotTheoISBN, phieu[i].isbn);
     }
-    for (vector<DocGia>::const_iterator it = docGia.begin(); it != docGia.end(); ++it)
-        tenDocGiaTheoCMND[it->cmndCccd] = it->hoTen;
 
-    for (vector<PhieuMuon>::const_iterator it = phieu.begin(); it != phieu.end(); ++it) {
-        if (it->ngayMuon.size() >= 7 && it->ngayMuon[4] == '-')
-            ++baoCao.luotTheoThang[it->ngayMuon.substr(0, 7)];
-        else
-            ++baoCao.luotTheoThang["Khong ro thang"];
-
-        map<string, string>::const_iterator theLoai = theLoaiTheoISBN.find(it->isbn);
-        ++baoCao.luotTheoTheLoai[theLoai == theLoaiTheoISBN.end() ? "Khong ro the loai" : theLoai->second];
-        ++baoCao.luotTheoDocGia[it->cmndCccd];
-        ++baoCao.luotTheoISBN[it->isbn];
-    }
     return baoCao;
 }
 
-namespace {
 bool napDuLieuThongKe(vector<PhieuMuon>& phieu, vector<Sach>& sach,
                       vector<DocGia>& docGia, string& loi) {
-    std::ifstream tepPhieu("data/phieumuon.dat", std::ios::binary);
+    ifstream tepPhieu("data/phieumuon.dat", ios::binary);
+
     if (!tepPhieu.good()) {
         phieu.clear();
         if (!ghiDanhSachPhieuMuon(phieu, loi)) return false;
-    } else if (!docDanhSachPhieuMuon(phieu, loi)) {
-        return false;
+    } else {
+        if (!docDanhSachPhieuMuon(phieu, loi)) return false;
     }
+
     if (!docDanhSachSach(sach, loi)) return false;
     if (!docDanhSachDocGia(docGia, loi)) return false;
     return true;
 }
 
-template <typename MapType>
-vector< pair<string, int> > sapXepGiamDan(const MapType& duLieu) {
-    vector< pair<string, int> > ketQua(duLieu.begin(), duLieu.end());
-    sort(ketQua.begin(), ketQua.end(), [](const pair<string, int>& a, const pair<string, int>& b) {
-        if (a.second != b.second) return a.second > b.second;
-        return a.first < b.first;
-    });
-    return ketQua;
+void inDanhSachThongKe(const vector<DongThongKe>& danhSach) {
+    if (danhSach.empty()) {
+        cout << "Chua co du lieu thong ke.\n";
+        return;
+    }
+    for (int i = 0; i < (int)danhSach.size(); i++) {
+        cout << danhSach[i].khoa << ": " << danhSach[i].soLuot << " luot\n";
+    }
 }
 
-string tenSach(const vector<Sach>& sach, const string& isbn) {
-    for (vector<Sach>::const_iterator it = sach.begin(); it != sach.end(); ++it)
-        if (it->isbn == isbn) return it->tenSach;
-    return "Khong tim thay sach";
+void inTopSach(const vector<DongThongKe>& danhSach, const vector<Sach>& sach) {
+    vector<DongThongKe> tam = danhSach;
+    sapXepGiamDan(tam);
+
+    cout << "\nTOP 10 SACH DUOC MUON NHIEU NHAT\n";
+    for (int i = 0; i < (int)tam.size() && i < 10; i++) {
+        cout << i + 1 << ". " << timTenSach(sach, tam[i].khoa)
+             << " | ISBN: " << tam[i].khoa
+             << " | " << tam[i].soLuot << " luot\n";
+    }
 }
 
-string tenDocGia(const vector<DocGia>& docGia, const string& cmnd) {
-    for (vector<DocGia>::const_iterator it = docGia.begin(); it != docGia.end(); ++it)
-        if (it->cmndCccd == cmnd) return it->hoTen;
-    return "Khong tim thay doc gia";
+void inTopDocGia(const vector<DongThongKe>& danhSach, const vector<DocGia>& docGia) {
+    vector<DongThongKe> tam = danhSach;
+    sapXepGiamDan(tam);
+
+    cout << "\nTOP 10 DOC GIA MUON NHIEU NHAT\n";
+    for (int i = 0; i < (int)tam.size() && i < 10; i++) {
+        cout << i + 1 << ". " << timTenDocGia(docGia, tam[i].khoa)
+             << " | CMND/CCCD: " << tam[i].khoa
+             << " | " << tam[i].soLuot << " luot\n";
+    }
 }
 
-void inBangThongKe(ostream& out, const BaoCaoThongKe& bc,
-                   const vector<Sach>& sach, const vector<DocGia>& docGia) {
-    out << "BAO CAO THONG KE QUAN LY THU VIEN\n";
-    out << "================================\n\n";
+void xuatBaoCao(const BaoCaoThongKe& bc, const vector<Sach>& sach,
+                const vector<DocGia>& docGia) {
+    ofstream tep("data/baocao_thongke.txt");
+    if (!tep) {
+        cout << "Khong tao duoc file bao cao.\n";
+        return;
+    }
 
-    out << "1. LUOT MUON THEO THANG\n";
-    for (map<string, int>::const_iterator it = bc.luotTheoThang.begin(); it != bc.luotTheoThang.end(); ++it)
-        out << "- " << it->first << ": " << it->second << " luot\n";
+    tep << "BAO CAO THONG KE THU VIEN\n";
+    tep << "=========================\n\n";
+    tep << "LUOT MUON THEO THANG\n";
+    for (int i = 0; i < (int)bc.luotTheoThang.size(); i++)
+        tep << bc.luotTheoThang[i].khoa << ": " << bc.luotTheoThang[i].soLuot << " luot\n";
 
-    out << "\n2. LUOT MUON THEO THE LOAI\n";
-    for (map<string, int>::const_iterator it = bc.luotTheoTheLoai.begin(); it != bc.luotTheoTheLoai.end(); ++it)
-        out << "- " << it->first << ": " << it->second << " luot\n";
+    tep << "\nLUOT MUON THEO THE LOAI\n";
+    for (int i = 0; i < (int)bc.luotTheoTheLoai.size(); i++)
+        tep << bc.luotTheoTheLoai[i].khoa << ": " << bc.luotTheoTheLoai[i].soLuot << " luot\n";
 
-    out << "\n3. LUOT MUON THEO DOC GIA\n";
-    for (map<string, int>::const_iterator it = bc.luotTheoDocGia.begin(); it != bc.luotTheoDocGia.end(); ++it)
-        out << "- " << tenDocGia(docGia, it->first) << " (" << it->first << "): " << it->second << " luot\n";
+    tep << "\nLUOT MUON THEO DOC GIA\n";
+    for (int i = 0; i < (int)bc.luotTheoDocGia.size(); i++)
+        tep << timTenDocGia(docGia, bc.luotTheoDocGia[i].khoa) << " ("
+            << bc.luotTheoDocGia[i].khoa << "): " << bc.luotTheoDocGia[i].soLuot << " luot\n";
 
-    out << "\n4. TOP 10 SACH DUOC MUON NHIEU NHAT\n";
-    const vector< pair<string, int> > topSach = sapXepGiamDan(bc.luotTheoISBN);
-    for (size_t i = 0; i < topSach.size() && i < 10; ++i)
-        out << i + 1 << ". " << tenSach(sach, topSach[i].first) << " (" << topSach[i].first << "): " << topSach[i].second << " luot\n";
+    vector<DongThongKe> topSach = bc.luotTheoISBN;
+    sapXepGiamDan(topSach);
+    tep << "\nTOP 10 SACH DUOC MUON NHIEU NHAT\n";
+    for (int i = 0; i < (int)topSach.size() && i < 10; i++)
+        tep << i + 1 << ". " << timTenSach(sach, topSach[i].khoa)
+            << " (" << topSach[i].khoa << "): " << topSach[i].soLuot << " luot\n";
 
-    out << "\n5. TOP 10 DOC GIA MUON NHIEU NHAT\n";
-    const vector< pair<string, int> > topDocGia = sapXepGiamDan(bc.luotTheoDocGia);
-    for (size_t i = 0; i < topDocGia.size() && i < 10; ++i)
-        out << i + 1 << ". " << tenDocGia(docGia, topDocGia[i].first) << " (" << topDocGia[i].first << "): " << topDocGia[i].second << " luot\n";
-}
+    vector<DongThongKe> topDocGia = bc.luotTheoDocGia;
+    sapXepGiamDan(topDocGia);
+    tep << "\nTOP 10 DOC GIA MUON NHIEU NHAT\n";
+    for (int i = 0; i < (int)topDocGia.size() && i < 10; i++)
+        tep << i + 1 << ". " << timTenDocGia(docGia, topDocGia[i].khoa)
+            << " (" << topDocGia[i].khoa << "): " << topDocGia[i].soLuot << " luot\n";
+
+    cout << "Da xuat bao cao: data/baocao_thongke.txt\n";
 }
 
 void menuThongKeBaoCao() {
@@ -111,56 +184,52 @@ void menuThongKeBaoCao() {
     vector<Sach> sach;
     vector<DocGia> docGia;
     string loi;
+
     if (!napDuLieuThongKe(phieu, sach, docGia, loi)) {
         cout << "Khong nap duoc du lieu thong ke: " << loi << "\n";
-        cout << "Hay tao/lap phieu muon truoc khi thong ke.\n";
         return;
     }
-    const BaoCaoThongKe bc = tongHopThongKe(phieu, sach, docGia);
+
+    BaoCaoThongKe baoCao = tongHopThongKe(phieu, sach, docGia);
     bool tiepTuc = true;
+
     while (tiepTuc) {
-        cout << "\n========== THONG KE - BAO CAO (TUAN 7) ==========\n"
-             << "Tong so phieu/luot muon: " << phieu.size() << "\n"
-             << "1. Luot muon theo thang\n"
-             << "2. Luot muon theo the loai\n"
-             << "3. Luot muon theo doc gia\n"
-             << "4. Top 10 sach duoc muon nhieu nhat\n"
-             << "5. Top 10 doc gia muon nhieu nhat\n"
-             << "6. Xuat toan bo bao cao ra data/baocao_thongke.txt\n"
-             << "0. Quay lai\nChon: ";
+        cout << "\n========== THONG KE - BAO CAO (TUAN 7) ==========\n";
+        cout << "Tong so phieu/luot muon: " << phieu.size() << "\n";
+        cout << "1. Luot muon theo thang\n";
+        cout << "2. Luot muon theo the loai\n";
+        cout << "3. Luot muon theo doc gia\n";
+        cout << "4. Top 10 sach duoc muon nhieu nhat\n";
+        cout << "5. Top 10 doc gia muon nhieu nhat\n";
+        cout << "6. Xuat bao cao ra file TXT\n";
+        cout << "0. Quay lai\nChon: ";
+
         string chon;
         getline(cin, chon);
+
         if (chon == "1") {
             cout << "\nLUOT MUON THEO THANG\n";
-            for (map<string, int>::const_iterator it = bc.luotTheoThang.begin(); it != bc.luotTheoThang.end(); ++it)
-                cout << it->first << ": " << it->second << " luot\n";
+            inDanhSachThongKe(baoCao.luotTheoThang);
         } else if (chon == "2") {
             cout << "\nLUOT MUON THEO THE LOAI\n";
-            for (map<string, int>::const_iterator it = bc.luotTheoTheLoai.begin(); it != bc.luotTheoTheLoai.end(); ++it)
-                cout << it->first << ": " << it->second << " luot\n";
+            inDanhSachThongKe(baoCao.luotTheoTheLoai);
         } else if (chon == "3") {
             cout << "\nLUOT MUON THEO DOC GIA\n";
-            for (map<string, int>::const_iterator it = bc.luotTheoDocGia.begin(); it != bc.luotTheoDocGia.end(); ++it)
-                cout << tenDocGia(docGia, it->first) << " (" << it->first << "): " << it->second << " luot\n";
-        } else if (chon == "4") {
-            cout << "\nTOP 10 SACH DUOC MUON NHIEU NHAT\n";
-            const vector< pair<string, int> > top = sapXepGiamDan(bc.luotTheoISBN);
-            for (size_t i = 0; i < top.size() && i < 10; ++i)
-                cout << i + 1 << ". " << tenSach(sach, top[i].first) << " | ISBN " << top[i].first << " | " << top[i].second << " luot\n";
-        } else if (chon == "5") {
-            cout << "\nTOP 10 DOC GIA MUON NHIEU NHAT\n";
-            const vector< pair<string, int> > top = sapXepGiamDan(bc.luotTheoDocGia);
-            for (size_t i = 0; i < top.size() && i < 10; ++i)
-                cout << i + 1 << ". " << tenDocGia(docGia, top[i].first) << " | CMND/CCCD " << top[i].first << " | " << top[i].second << " luot\n";
-        } else if (chon == "6") {
-            ofstream out("data/baocao_thongke.txt", ios::out | ios::trunc);
-            if (!out) cout << "Khong tao duoc data/baocao_thongke.txt.\n";
-            else {
-                inBangThongKe(out, bc, sach, docGia);
-                if (!out) cout << "Loi khi ghi bao cao thong ke.\n";
-                else cout << "Da xuat bao cao: data/baocao_thongke.txt\n";
+            for (int i = 0; i < (int)baoCao.luotTheoDocGia.size(); i++) {
+                cout << timTenDocGia(docGia, baoCao.luotTheoDocGia[i].khoa)
+                     << " (" << baoCao.luotTheoDocGia[i].khoa << "): "
+                     << baoCao.luotTheoDocGia[i].soLuot << " luot\n";
             }
-        } else if (chon == "0") tiepTuc = false;
-        else cout << "Lua chon khong hop le.\n";
+        } else if (chon == "4") {
+            inTopSach(baoCao.luotTheoISBN, sach);
+        } else if (chon == "5") {
+            inTopDocGia(baoCao.luotTheoDocGia, docGia);
+        } else if (chon == "6") {
+            xuatBaoCao(baoCao, sach, docGia);
+        } else if (chon == "0") {
+            tiepTuc = false;
+        } else {
+            cout << "Lua chon khong hop le.\n";
+        }
     }
 }

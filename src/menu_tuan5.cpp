@@ -50,7 +50,7 @@ void inPhieu(const PhieuMuon& phieu) {
          << " | Tien phat: " << phieu.tienPhat << "\n";
 }
 
-bool napDuLieuTuan5(DanhSachPhieuMuon& danhSach, MangDong<GiaoDich>& lichSu, string& loi) {
+bool napDuLieuTuan5(DanhSachPhieuMuon& danhSach, MangDong& lichSu, string& loi) {
     vector<PhieuMuon> phieu;
     ifstream kiemTraPhieu("data/phieumuon.dat", ios::binary);
     if (!kiemTraPhieu.good()) {
@@ -76,28 +76,28 @@ bool luuDanhSachPhieu(const DanhSachPhieuMuon& danhSach, string& loi) {
     return ghiDanhSachPhieuMuon(phieu, loi);
 }
 
-bool luuMangDong(const MangDong<GiaoDich>& lichSu, string& loi) {
+bool luuMangDong(const MangDong& lichSu, string& loi) {
     vector<GiaoDich> giaoDich;
-    for (size_t i = 0; i < lichSu.kichThuoc(); ++i) giaoDich.push_back(lichSu[i]);
+    for (int i = 0; i < lichSu.kichThuoc(); ++i) giaoDich.push_back(lichSu[i]);
     return ghiLichSuGiaoDich(giaoDich, loi);
 }
 
-void hienThiLichSu(const MangDong<GiaoDich>& lichSu) {
+void hienThiLichSu(const MangDong& lichSu) {
     cout << "\nLICH SU GIAO DICH (DYNAMIC ARRAY)\n";
     if (lichSu.rong()) { cout << "Chua co giao dich.\n"; return; }
-    for (size_t i = 0; i < lichSu.kichThuoc(); ++i) {
+    for (int i = 0; i < lichSu.kichThuoc(); ++i) {
         const GiaoDich& gd = lichSu[i];
         cout << i + 1 << ". " << gd.maGiaoDich << " | " << gd.loaiGiaoDich
              << " | " << gd.doiTuong << " | " << gd.thoiGian
              << " | " << gd.ghiChu << "\n";
     }
-    cout << "So phan tu: " << lichSu.kichThuoc() << " | Suc chua: " << lichSu.sucChua() << "\n";
+    cout << "So phan tu: " << lichSu.kichThuoc() << " | Suc chua: " << lichSu.sucChuaHienTai() << "\n";
 }
 }
 
 void menuDemoTuan5() {
     DanhSachPhieuMuon danhSach;
-    MangDong<GiaoDich> lichSu;
+    MangDong lichSu;
     string loi;
     if (!napDuLieuTuan5(danhSach, lichSu, loi)) {
         cout << "Khong nap duoc du lieu Tuan 5: " << loi << "\n";

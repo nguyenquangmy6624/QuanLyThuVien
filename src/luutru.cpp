@@ -5,34 +5,36 @@
 #include <fstream>
 #include <limits>
 
+using namespace std;
+
 namespace {
 const uint32_t PHIEN_BAN_FILE = 1;
 const uint32_t GIOI_HAN_BAN_GHI = 1000000;
 
-bool tepTonTai(const std::string& path) {
-    std::ifstream file(path.c_str(), std::ios::binary);
+bool tepTonTai(const string& path) {
+    ifstream file(path.c_str(), ios::binary);
     return file.good();
 }
 
-bool ghiChuoi(std::ostream& out, const std::string& value) {
+bool ghiChuoi(ostream& out, const string& value) {
     if (value.size() > 1024 * 1024) return false;
     uint32_t length = static_cast<uint32_t>(value.size());
     out.write(reinterpret_cast<const char*>(&length), sizeof(length));
-    if (length > 0) out.write(value.data(), static_cast<std::streamsize>(length));
+    if (length > 0) out.write(value.data(), static_cast<streamsize>(length));
     return static_cast<bool>(out);
 }
 
-bool docChuoi(std::istream& in, std::string& value) {
+bool docChuoi(istream& in, string& value) {
     uint32_t length = 0;
     in.read(reinterpret_cast<char*>(&length), sizeof(length));
     if (!in || length > 1024 * 1024) return false;
     value.assign(length, '\0');
-    if (length > 0) in.read(&value[0], static_cast<std::streamsize>(length));
+    if (length > 0) in.read(&value[0], static_cast<streamsize>(length));
     return static_cast<bool>(in);
 }
 
-bool moTepGhi(const std::string& path, const char magic[8], uint32_t count, std::ofstream& out) {
-    out.open(path.c_str(), std::ios::binary | std::ios::trunc);
+bool moTepGhi(const string& path, const char magic[8], uint32_t count, ofstream& out) {
+    out.open(path.c_str(), ios::binary | ios::trunc);
     if (!out) return false;
     out.write(magic, 8);
     out.write(reinterpret_cast<const char*>(&PHIEN_BAN_FILE), sizeof(PHIEN_BAN_FILE));
@@ -40,25 +42,25 @@ bool moTepGhi(const std::string& path, const char magic[8], uint32_t count, std:
     return static_cast<bool>(out);
 }
 
-bool moTepDoc(const std::string& path, const char expectedMagic[8], uint32_t& count, std::ifstream& in) {
-    in.open(path.c_str(), std::ios::binary);
+bool moTepDoc(const string& path, const char expectedMagic[8], uint32_t& count, ifstream& in) {
+    in.open(path.c_str(), ios::binary);
     if (!in) return false;
     char magic[8] = {};
     uint32_t version = 0;
     in.read(magic, 8);
     in.read(reinterpret_cast<char*>(&version), sizeof(version));
     in.read(reinterpret_cast<char*>(&count), sizeof(count));
-    if (!in || !std::equal(magic, magic + 8, expectedMagic) || version != PHIEN_BAN_FILE || count > GIOI_HAN_BAN_GHI) return false;
+    if (!in || !equal(magic, magic + 8, expectedMagic) || version != PHIEN_BAN_FILE || count > GIOI_HAN_BAN_GHI) return false;
     return true;
 }
 }
 
-bool docDanhSachSach(std::vector<Sach>& danhSach, std::string& loi) {
-    std::ifstream in;
+bool docDanhSachSach(vector<Sach>& danhSach, string& loi) {
+    ifstream in;
     uint32_t count = 0;
     const char magic[8] = {'Q','L','T','V','S','A','C','H'};
     if (!moTepDoc("data/sach.dat", magic, count, in)) { loi = "Khong doc duoc data/sach.dat hoac tep khong dung dinh dang."; return false; }
-    std::vector<Sach> temp;
+    vector<Sach> temp;
     for (uint32_t i = 0; i < count; ++i) {
         Sach item; int32_t nam = 0, tong = 0, con = 0;
         if (!docChuoi(in, item.isbn) || !docChuoi(in, item.tenSach) || !docChuoi(in, item.tacGia) || !docChuoi(in, item.theLoai)) { loi = "Du lieu sach bi hong."; return false; }
@@ -72,11 +74,11 @@ bool docDanhSachSach(std::vector<Sach>& danhSach, std::string& loi) {
     danhSach.swap(temp); loi.clear(); return true;
 }
 
-bool ghiDanhSachSach(const std::vector<Sach>& danhSach, std::string& loi) {
-    std::ofstream out;
+bool ghiDanhSachSach(const vector<Sach>& danhSach, string& loi) {
+    ofstream out;
     const char magic[8] = {'Q','L','T','V','S','A','C','H'};
     if (!moTepGhi("data/sach.dat", magic, static_cast<uint32_t>(danhSach.size()), out)) { loi = "Khong tao/ghi duoc data/sach.dat."; return false; }
-    for (std::vector<Sach>::const_iterator it = danhSach.begin(); it != danhSach.end(); ++it) {
+    for (vector<Sach>::const_iterator it = danhSach.begin(); it != danhSach.end(); ++it) {
         int32_t nam = it->namXuatBan, tong = it->soLuongTong, con = it->soLuongCon;
         if (!ghiChuoi(out, it->isbn) || !ghiChuoi(out, it->tenSach) || !ghiChuoi(out, it->tacGia) || !ghiChuoi(out, it->theLoai)) { loi = "Loi khi ghi truong sach."; return false; }
         out.write(reinterpret_cast<const char*>(&nam), sizeof(nam));
@@ -87,12 +89,12 @@ bool ghiDanhSachSach(const std::vector<Sach>& danhSach, std::string& loi) {
     loi.clear(); return true;
 }
 
-bool docDanhSachDocGia(std::vector<DocGia>& danhSach, std::string& loi) {
-    std::ifstream in;
+bool docDanhSachDocGia(vector<DocGia>& danhSach, string& loi) {
+    ifstream in;
     uint32_t count = 0;
     const char magic[8] = {'Q','L','T','V','D','O','C','G'};
     if (!moTepDoc("data/docgia.dat", magic, count, in)) { loi = "Khong doc duoc data/docgia.dat hoac tep khong dung dinh dang."; return false; }
-    std::vector<DocGia> temp;
+    vector<DocGia> temp;
     for (uint32_t i = 0; i < count; ++i) {
         DocGia item;
         if (!docChuoi(in, item.cmndCccd) || !docChuoi(in, item.hoTen) || !docChuoi(in, item.email) || !docChuoi(in, item.soDienThoai) || !docChuoi(in, item.loaiThe)) { loi = "Du lieu doc gia bi hong."; return false; }
@@ -101,24 +103,24 @@ bool docDanhSachDocGia(std::vector<DocGia>& danhSach, std::string& loi) {
     danhSach.swap(temp); loi.clear(); return true;
 }
 
-bool ghiDanhSachDocGia(const std::vector<DocGia>& danhSach, std::string& loi) {
-    std::ofstream out;
+bool ghiDanhSachDocGia(const vector<DocGia>& danhSach, string& loi) {
+    ofstream out;
     const char magic[8] = {'Q','L','T','V','D','O','C','G'};
     if (!moTepGhi("data/docgia.dat", magic, static_cast<uint32_t>(danhSach.size()), out)) { loi = "Khong tao/ghi duoc data/docgia.dat."; return false; }
-    for (std::vector<DocGia>::const_iterator it = danhSach.begin(); it != danhSach.end(); ++it) {
+    for (vector<DocGia>::const_iterator it = danhSach.begin(); it != danhSach.end(); ++it) {
         if (!ghiChuoi(out, it->cmndCccd) || !ghiChuoi(out, it->hoTen) || !ghiChuoi(out, it->email) || !ghiChuoi(out, it->soDienThoai) || !ghiChuoi(out, it->loaiThe)) { loi = "Loi khi ghi truong doc gia."; return false; }
     }
     loi.clear(); return true;
 }
 
-bool khoiTaoDuLieuMauNeuChuaCo(bool& daTaoMoi, std::string& loi) {
+bool khoiTaoDuLieuMauNeuChuaCo(bool& daTaoMoi, string& loi) {
     daTaoMoi = false;
     bool sachMoi = !tepTonTai("data/sach.dat");
     bool docGiaMoi = !tepTonTai("data/docgia.dat");
     if (!sachMoi && !docGiaMoi) { loi.clear(); return true; }
 
     if (sachMoi) {
-        std::vector<Sach> sach;
+        vector<Sach> sach;
         Sach a = {"9780131103627", "The C Programming Language", "Kernighan va Ritchie", "Lap trinh", 1988, 4, 4};
         Sach b = {"9780321563842", "C++ Primer", "Stanley B. Lippman", "Lap trinh", 2012, 5, 5};
         Sach c = {"9780132350884", "Clean Code", "Robert C. Martin", "Ky thuat phan mem", 2008, 3, 3};
@@ -126,7 +128,7 @@ bool khoiTaoDuLieuMauNeuChuaCo(bool& daTaoMoi, std::string& loi) {
         if (!ghiDanhSachSach(sach, loi)) return false;
     }
     if (docGiaMoi) {
-        std::vector<DocGia> docGia;
+        vector<DocGia> docGia;
         DocGia a = {"079000000001", "Nguyen Van An", "an@example.com", "0900000001", "Thuong"};
         DocGia b = {"079000000002", "Tran Thi Binh", "binh@example.com", "0900000002", "VIP"};
         DocGia c = {"079000000003", "Le Minh Chau", "chau@example.com", "0900000003", "Thuong"};
@@ -136,16 +138,16 @@ bool khoiTaoDuLieuMauNeuChuaCo(bool& daTaoMoi, std::string& loi) {
     daTaoMoi = true; loi.clear(); return true;
 }
 
-bool docDanhSachPhieuMuon(std::vector<PhieuMuon>& danhSach, std::string& loi,
-                          const std::string& duongDan) {
-    std::ifstream in;
+bool docDanhSachPhieuMuon(vector<PhieuMuon>& danhSach, string& loi,
+                          const string& duongDan) {
+    ifstream in;
     uint32_t count = 0;
     const char magic[8] = {'Q','L','T','V','P','M','0','1'};
     if (!moTepDoc(duongDan, magic, count, in)) {
         loi = "Khong doc duoc " + duongDan + " hoac tep khong dung dinh dang.";
         return false;
     }
-    std::vector<PhieuMuon> temp;
+    vector<PhieuMuon> temp;
     for (uint32_t i = 0; i < count; ++i) {
         PhieuMuon item;
         uint8_t daTra = 0;
@@ -165,14 +167,14 @@ bool docDanhSachPhieuMuon(std::vector<PhieuMuon>& danhSach, std::string& loi,
     return true;
 }
 
-bool ghiDanhSachPhieuMuon(const std::vector<PhieuMuon>& danhSach, std::string& loi,
-                          const std::string& duongDan) {
-    std::ofstream out;
+bool ghiDanhSachPhieuMuon(const vector<PhieuMuon>& danhSach, string& loi,
+                          const string& duongDan) {
+    ofstream out;
     const char magic[8] = {'Q','L','T','V','P','M','0','1'};
     if (!moTepGhi(duongDan, magic, static_cast<uint32_t>(danhSach.size()), out)) {
         loi = "Khong tao/ghi duoc tep " + duongDan + "."; return false;
     }
-    for (std::vector<PhieuMuon>::const_iterator it = danhSach.begin(); it != danhSach.end(); ++it) {
+    for (vector<PhieuMuon>::const_iterator it = danhSach.begin(); it != danhSach.end(); ++it) {
         const uint8_t daTra = it->daTra ? 1 : 0;
         if (!ghiChuoi(out, it->maPhieu) || !ghiChuoi(out, it->cmndCccd) ||
             !ghiChuoi(out, it->isbn) || !ghiChuoi(out, it->ngayMuon) ||
@@ -186,16 +188,16 @@ bool ghiDanhSachPhieuMuon(const std::vector<PhieuMuon>& danhSach, std::string& l
     loi.clear(); return true;
 }
 
-bool docLichSuGiaoDich(std::vector<GiaoDich>& danhSach, std::string& loi,
-                       const std::string& duongDan) {
-    std::ifstream in;
+bool docLichSuGiaoDich(vector<GiaoDich>& danhSach, string& loi,
+                       const string& duongDan) {
+    ifstream in;
     uint32_t count = 0;
     const char magic[8] = {'Q','L','T','V','G','D','0','1'};
     if (!moTepDoc(duongDan, magic, count, in)) {
         loi = "Khong doc duoc " + duongDan + " hoac tep khong dung dinh dang.";
         return false;
     }
-    std::vector<GiaoDich> temp;
+    vector<GiaoDich> temp;
     for (uint32_t i = 0; i < count; ++i) {
         GiaoDich item;
         if (!docChuoi(in, item.maGiaoDich) || !docChuoi(in, item.loaiGiaoDich) ||
@@ -209,14 +211,14 @@ bool docLichSuGiaoDich(std::vector<GiaoDich>& danhSach, std::string& loi,
     loi.clear(); return true;
 }
 
-bool ghiLichSuGiaoDich(const std::vector<GiaoDich>& danhSach, std::string& loi,
-                       const std::string& duongDan) {
-    std::ofstream out;
+bool ghiLichSuGiaoDich(const vector<GiaoDich>& danhSach, string& loi,
+                       const string& duongDan) {
+    ofstream out;
     const char magic[8] = {'Q','L','T','V','G','D','0','1'};
     if (!moTepGhi(duongDan, magic, static_cast<uint32_t>(danhSach.size()), out)) {
         loi = "Khong tao/ghi duoc tep " + duongDan + "."; return false;
     }
-    for (std::vector<GiaoDich>::const_iterator it = danhSach.begin(); it != danhSach.end(); ++it) {
+    for (vector<GiaoDich>::const_iterator it = danhSach.begin(); it != danhSach.end(); ++it) {
         if (!ghiChuoi(out, it->maGiaoDich) || !ghiChuoi(out, it->loaiGiaoDich) ||
             !ghiChuoi(out, it->doiTuong) || !ghiChuoi(out, it->thoiGian) ||
             !ghiChuoi(out, it->ghiChu)) {
@@ -226,8 +228,8 @@ bool ghiLichSuGiaoDich(const std::vector<GiaoDich>& danhSach, std::string& loi,
     loi.clear(); return true;
 }
 
-bool ghiNhatKy(const std::string& noiDung, std::string& loi, const std::string& duongDan) {
-    std::ofstream out(duongDan.c_str(), std::ios::app);
+bool ghiNhatKy(const string& noiDung, string& loi, const string& duongDan) {
+    ofstream out(duongDan.c_str(), ios::app);
     if (!out) { loi = "Khong mo duoc tep nhat ky " + duongDan + "."; return false; }
     out << noiDung << '\n';
     if (!out) { loi = "Khong ghi duoc tep nhat ky."; return false; }

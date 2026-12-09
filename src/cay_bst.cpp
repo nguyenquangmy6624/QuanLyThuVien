@@ -1,47 +1,68 @@
 #include "cay_bst.h"
 
-#include <algorithm>
-
 using namespace std;
 
-CayBSTSach::Nut::Nut(const Sach& sach) : duLieu(sach), trai(NULL), phai(NULL) {}
-CayBSTSach::CayBSTSach() : goc_(NULL), soLuong_(0) {}
-CayBSTSach::~CayBSTSach() { giaiPhong(goc_); }
-
-bool CayBSTSach::them(const Sach& sach) {
-    Nut** viTri = &goc_;
-    while (*viTri != NULL) {
-        if (sach.isbn == (*viTri)->duLieu.isbn) return false;
-        viTri = sach.isbn < (*viTri)->duLieu.isbn ? &(*viTri)->trai : &(*viTri)->phai;
-    }
-    *viTri = new Nut(sach);
-    ++soLuong_;
-    return true;
+CayBSTSach::CayBSTSach() {
+    goc = NULL;
+    soLuong = 0;
 }
 
-void CayBSTSach::chenTheoTrungVi(CayBSTSach& cay, const vector<Sach>& danhSach,
-                                      size_t dau, size_t cuoi) {
+CayBSTSach::~CayBSTSach() {
+    giaiPhong(goc);
+}
+
+// Them mot nut theo quy tac BST: nho hon sang trai, lon hon sang phai.
+NutBST* CayBSTSach::themNut(NutBST* nut, Sach sach, bool& themThanhCong) {
+    if (nut == NULL) {
+        NutBST* nutMoi = new NutBST;
+        nutMoi->duLieu = sach;
+        nutMoi->trai = NULL;
+        nutMoi->phai = NULL;
+        themThanhCong = true;
+        return nutMoi;
+    }
+
+    if (sach.isbn < nut->duLieu.isbn) {
+        nut->trai = themNut(nut->trai, sach, themThanhCong);
+    } else if (sach.isbn > nut->duLieu.isbn) {
+        nut->phai = themNut(nut->phai, sach, themThanhCong);
+    }
+
+    return nut;
+}
+
+bool CayBSTSach::them(const Sach& sach) {
+    bool themThanhCong = false;
+    goc = themNut(goc, sach, themThanhCong);
+    if (themThanhCong) soLuong++;
+    return themThanhCong;
+}
+
+// Danh sach dau vao da duoc sap xep tang dan.
+// Lay phan tu o giua lam goc de cay khong bi lech ve mot ben.
+void CayBSTSach::chenTheoTrungVi(const vector<Sach>& danhSach, int dau, int cuoi) {
     if (dau >= cuoi) return;
-    const size_t giua = dau + (cuoi - dau) / 2;
-    cay.them(danhSach[giua]);
-    chenTheoTrungVi(cay, danhSach, dau, giua);
-    chenTheoTrungVi(cay, danhSach, giua + 1, cuoi);
+
+    int giua = (dau + cuoi) / 2;
+    them(danhSach[giua]);
+
+    chenTheoTrungVi(danhSach, dau, giua);
+    chenTheoTrungVi(danhSach, giua + 1, cuoi);
 }
 
 void CayBSTSach::taoTuDanhSach(const vector<Sach>& danhSach) {
-    giaiPhong(goc_);
-    goc_ = NULL;
-    soLuong_ = 0;
-    vector<Sach> daSapXep(danhSach);
-    sort(daSapXep.begin(), daSapXep.end(), [](const Sach& a, const Sach& b) {
-        return a.isbn < b.isbn;
-    });
-    // Chen theo trung vi de tranh tao cay lech khi du lieu dau vao da duoc sap xep.
-    chenTheoTrungVi(*this, daSapXep, 0, daSapXep.size());
+    // Xoa cay cu truoc khi tao cay moi.
+    giaiPhong(goc);
+    goc = NULL;
+    soLuong = 0;
+
+    chenTheoTrungVi(danhSach, 0, static_cast<int>(danhSach.size()));
 }
 
-void CayBSTSach::duyetInOrder(Nut* nut, vector<Sach>& ketQua) {
+// In-order: duyet cay con trai, in nut hien tai, duyet cay con phai.
+void CayBSTSach::duyetInOrder(NutBST* nut, vector<Sach>& ketQua) const {
     if (nut == NULL) return;
+
     duyetInOrder(nut->trai, ketQua);
     ketQua.push_back(nut->duLieu);
     duyetInOrder(nut->phai, ketQua);
@@ -49,14 +70,17 @@ void CayBSTSach::duyetInOrder(Nut* nut, vector<Sach>& ketQua) {
 
 void CayBSTSach::duyetInOrder(vector<Sach>& ketQua) const {
     ketQua.clear();
-    duyetInOrder(goc_, ketQua);
+    duyetInOrder(goc, ketQua);
 }
 
-void CayBSTSach::giaiPhong(Nut* nut) {
+void CayBSTSach::giaiPhong(NutBST* nut) {
     if (nut == NULL) return;
+
     giaiPhong(nut->trai);
     giaiPhong(nut->phai);
     delete nut;
 }
 
-size_t CayBSTSach::kichThuoc() const { return soLuong_; }
+int CayBSTSach::kichThuoc() const {
+    return soLuong;
+}

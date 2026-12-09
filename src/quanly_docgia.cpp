@@ -2,7 +2,6 @@
 #include "bangbam_docgia.h"
 #include "luutru.h"
 
-#include <algorithm>
 #include <cctype>
 #include <iomanip>
 #include <fstream>
@@ -25,6 +24,19 @@ bool cmndHopLe(const string& cmnd) {
     for (string::const_iterator it = cmnd.begin(); it != cmnd.end(); ++it)
         if (!isdigit(static_cast<unsigned char>(*it))) return false;
     return true;
+}
+
+
+void sapXepDocGiaTheoCMND(vector<DocGia>& danhSach) {
+    for (int i = 0; i < (int)danhSach.size() - 1; i++) {
+        for (int j = i + 1; j < (int)danhSach.size(); j++) {
+            if (danhSach[i].cmndCccd > danhSach[j].cmndCccd) {
+                DocGia tam = danhSach[i];
+                danhSach[i] = danhSach[j];
+                danhSach[j] = tam;
+            }
+        }
+    }
 }
 
 void inDocGia(const DocGia& docGia) {
@@ -133,9 +145,7 @@ void menuQuanLyDocGia() {
         } else if (luaChon == "5") {
             vector<DocGia> danhSach;
             bang.toVector(danhSach);
-            sort(danhSach.begin(), danhSach.end(), [](const DocGia& a, const DocGia& b) {
-                return a.cmndCccd < b.cmndCccd;
-            });
+            sapXepDocGiaTheoCMND(danhSach);
             cout << "\nDANH SACH DOC GIA (HASH TABLE, SEPARATE CHAINING)\n";
             cout << left << setw(16) << "CMND/CCCD" << setw(28) << "Ho ten" << setw(24) << "Email" << "Loai the\n";
             cout << string(88, '-') << "\n";

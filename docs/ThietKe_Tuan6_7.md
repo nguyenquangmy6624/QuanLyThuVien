@@ -9,7 +9,7 @@ Tai lieu nay mo ta cac chuc nang moi duoc tich hop vao `QuanLyThuVien` theo chec
 - `CayAVL`: tra cuu sach theo ISBN va cap nhat so luong con.
 - `BangBamDocGia`: xac nhan doc gia theo CMND/CCCD.
 - `DanhSachPhieuMuon`: luu cac phieu muon bang danh sach lien ket don.
-- `MangDong<GiaoDich>`: ghi nhan tu dong cac su kien MUON_SACH va TRA_SACH.
+- `MangDong`: mang dong tu cai dat, luu cac su kien MUON_SACH va TRA_SACH. Lop nay chi luu `GiaoDich` de code de hoc.
 - File `.dat`: luu sach, doc gia, phieu muon va lich su giao dich.
 - File `.txt`: ghi nhat ky thao tac.
 
@@ -58,7 +58,7 @@ Day la gia dinh de trien khai, khong phai quy dinh bat buoc tu de bai. Neu giang
 
 - Moi sach la mot dinh, dinh luu ISBN va thong tin sach.
 - Hai dinh co mot canh vo huong neu hai sach co cung the loai.
-- Do thi su dung danh sach ke: `vector<vector<size_t>>`, moi danh sach con luu cac dinh ke cua mot sach.
+- Do thi su dung danh sach ke: `vector<vector<size_t>>`, moi vector con luu cac dinh ke cua mot sach.
 - Do thi duoc dung de goi y cac dau sach cung the loai voi ISBN nguoi dung chon.
 
 ### 2.2. BFS va DFS
@@ -109,10 +109,10 @@ Neu hai muc co cung so luot muon, khoa ISBN/CMND tang dan duoc dung lam tieu chi
 | Dem phieu dang muon cua mot doc gia | O(p), p la so phieu |
 | Them phieu vao cuoi LinkedList | O(1) |
 | Tim ma phieu trong LinkedList | O(p) |
-| Them giao dich vao Dynamic Array | O(1) amortized |
+| Them giao dich vao Dynamic Array | O(1) trung binh |
 | Xay dung do thi cung the loai theo cap sach | O(n^2 + E) trong cach cai dat hien tai |
 | BFS/DFS tren do thi | O(V + E) |
-| Tong hop thong ke | O(p log u) theo cac nhom du lieu co u khoa phan biet; sap xep Top 10 khong qua O(u log u) |
+| Tong hop thong ke | O(p*u + u^2) voi cach dem bang vector va sap xep doi cho don gian |
 
 Trong do `n` la so sach; `p` la so phieu; `V` la so dinh; `E` la so canh; `u` la so khoa/nhom phan biet.
 

@@ -53,7 +53,7 @@ bool napBangDocGia(BangBamDocGia& bang, string& loi) {
     return true;
 }
 
-bool napPhieuVaLichSu(DanhSachPhieuMuon& danhSach, MangDong<GiaoDich>& lichSu, string& loi) {
+bool napPhieuVaLichSu(DanhSachPhieuMuon& danhSach, MangDong& lichSu, string& loi) {
     vector<PhieuMuon> phieu;
     ifstream tepPhieu("data/phieumuon.dat", ios::binary);
     if (!tepPhieu.good()) {
@@ -77,13 +77,13 @@ bool napPhieuVaLichSu(DanhSachPhieuMuon& danhSach, MangDong<GiaoDich>& lichSu, s
 }
 
 bool luuToanBo(const CayAVL& caySach, const DanhSachPhieuMuon& danhSach,
-               const MangDong<GiaoDich>& lichSu, string& loi) {
+               const MangDong& lichSu, string& loi) {
     vector<Sach> sach;
     vector<PhieuMuon> phieu;
     vector<GiaoDich> giaoDich;
     caySach.duyetTangDan(sach);
     danhSach.toVector(phieu);
-    for (size_t i = 0; i < lichSu.kichThuoc(); ++i) giaoDich.push_back(lichSu[i]);
+    for (int i = 0; i < lichSu.kichThuoc(); ++i) giaoDich.push_back(lichSu[i]);
 
     if (!ghiDanhSachSach(sach, loi)) return false;
     if (!ghiDanhSachPhieuMuon(phieu, loi)) return false;
@@ -91,7 +91,7 @@ bool luuToanBo(const CayAVL& caySach, const DanhSachPhieuMuon& danhSach,
     return true;
 }
 
-void ghiGiaoDich(MangDong<GiaoDich>& lichSu, const string& loai,
+void ghiGiaoDich(MangDong& lichSu, const string& loai,
                  const string& maPhieu, const string& ghiChu) {
     GiaoDich gd;
     gd.maGiaoDich = taoMaGiaoDich(maPhieu, loai);
@@ -128,7 +128,7 @@ void menuMuonTra() {
     CayAVL caySach;
     BangBamDocGia bangDocGia;
     DanhSachPhieuMuon danhSachPhieu;
-    MangDong<GiaoDich> lichSu;
+    MangDong lichSu;
     string loi;
 
     if (!napCaySach(caySach, loi)) { cout << "Loi nap sach: " << loi << "\n"; return; }
@@ -199,7 +199,7 @@ void menuMuonTra() {
             else inPhieu(*p);
         } else if (chon == "5") {
             if (lichSu.rong()) cout << "Chua co giao dich.\n";
-            for (size_t i = 0; i < lichSu.kichThuoc(); ++i) {
+            for (int i = 0; i < lichSu.kichThuoc(); ++i) {
                 const GiaoDich& gd = lichSu[i];
                 cout << i + 1 << ". " << gd.maGiaoDich << " | " << gd.loaiGiaoDich
                      << " | " << gd.doiTuong << " | " << gd.thoiGian

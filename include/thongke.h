@@ -2,19 +2,24 @@
 #define THONGKE_H
 
 #include "cacstruct.h"
-#include <map>
 #include <string>
 #include <vector>
-#include <iosfwd>
 
-struct BaoCaoThongKe {
-    std::map<std::string, int> luotTheoThang;
-    std::map<std::string, int> luotTheoTheLoai;
-    std::map<std::string, int> luotTheoDocGia;
-    std::map<std::string, int> luotTheoISBN;
+// Moi dong thong ke gom mot khoa (thang, the loai, CMND hoac ISBN)
+// va so luot muon tuong ung.
+struct DongThongKe {
+    std::string khoa;
+    int soLuot;
 };
 
-// Moi ban ghi phieu muon duoc tinh la mot luot muon, ke ca phieu da tra.
+struct BaoCaoThongKe {
+    std::vector<DongThongKe> luotTheoThang;
+    std::vector<DongThongKe> luotTheoTheLoai;
+    std::vector<DongThongKe> luotTheoDocGia;
+    std::vector<DongThongKe> luotTheoISBN;
+};
+
+// Moi phieu muon duoc tinh la mot luot, ke ca phieu da tra.
 BaoCaoThongKe tongHopThongKe(const std::vector<PhieuMuon>& phieu,
                              const std::vector<Sach>& sach,
                              const std::vector<DocGia>& docGia);

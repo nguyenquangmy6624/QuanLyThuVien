@@ -9,7 +9,7 @@
 | 5 | LinkedList, Dynamic Array, File I/O | Hoan thanh va da chay test | include/danh_sach_phieumuon.h, include/mang_dong.h, tests/test_tuan5.cpp |
 | 6 | Muon sach, tra sach, tinh phat | Hoan thanh va da chay test | src/menu_muontra.cpp, src/nghiepvu_muontra.cpp, tests/test_tuan6.cpp |
 | 7 | Graph danh sach ke, BFS/DFS, thong ke Top 10 | Hoan thanh va da chay test | src/dothi_sach.cpp, src/thongke.cpp, src/goiysach.cpp, tests/test_tuan7.cpp |
-| 8 | CTDL tu tim hieu, tich hop, demo | Chua thuc hien | Can chot loai cay voi giang vien |
+| 8 | Cay Do-Den (Red-Black Tree), tich hop menu, demo | Hoan thanh va da chay test | include/cay_do_den.h, src/cay_do_den.cpp, src/menu_tuan8.cpp, tests/test_tuan8.cpp, docs/ThietKe_Tuan8.pdf |
 | 9 | Unit test day du, bang so sanh, user manual | Dang tiep tuc | Mo rong test va benchmark |
 | 10 | Bao cao, video, slide, nop bai | Chua thuc hien | Se bo sung |
 

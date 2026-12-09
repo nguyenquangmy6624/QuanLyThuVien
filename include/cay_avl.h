@@ -2,39 +2,43 @@
 #define CAY_AVL_H
 
 #include "cacstruct.h"
-#include <cstddef>
 #include <string>
 #include <vector>
 
-// Cay AVL tu cai dat, khoa sap xep la ISBN.
+// Moi nut trong cay AVL chua thong tin cua mot cuon sach.
+struct NutAVL {
+    Sach duLieu;
+    NutAVL* trai;
+    NutAVL* phai;
+    int chieuCao;
+};
+
+// Cay AVL quan ly sach theo ISBN.
 class CayAVL {
 private:
-    struct Nut {
-        Sach duLieu;
-        Nut* trai;
-        Nut* phai;
-        int chieuCao;
-        explicit Nut(const Sach& sach);
-    };
+    NutAVL* goc;
+    int soLuong;
 
-    Nut* goc_;
-    std::size_t soLuong_;
+    int layChieuCao(NutAVL* nut);
+    int tinhCanBang(NutAVL* nut);
+    int soLonHon(int a, int b) const;
 
-    static int chieuCao(Nut* nut);
-    static int heSoCanBang(Nut* nut);
-    static Nut* quayPhai(Nut* y);
-    static Nut* quayTrai(Nut* x);
-    static Nut* chenNut(Nut* nut, const Sach& sach, bool& thanhCong);
-    static Nut* timNut(Nut* nut, const std::string& isbn);
-    static Nut* nutNhoNhat(Nut* nut);
-    static Nut* xoaNut(Nut* nut, const std::string& isbn, bool& daXoa);
-    static void duyetInOrder(Nut* nut, std::vector<Sach>& ketQua);
-    static void giaiPhong(Nut* nut);
-    static bool kiemTraCanBang(Nut* nut, int& chieuCaoThucTe);
+    NutAVL* quayPhai(NutAVL* nut);
+    NutAVL* quayTrai(NutAVL* nut);
+    NutAVL* themNut(NutAVL* nut, Sach sach, bool& themThanhCong);
+    NutAVL* xoaNut(NutAVL* nut, std::string isbn, bool& xoaThanhCong);
+    NutAVL* timNut(NutAVL* nut, std::string isbn) const;
+    NutAVL* timNutNhoNhat(NutAVL* nut);
+
+    void duyetInOrder(NutAVL* nut, std::vector<Sach>& danhSach) const;
+    void giaiPhong(NutAVL* nut);
+    bool kiemTraCanBang(NutAVL* nut, int& chieuCaoThucTe) const;
 
 public:
     CayAVL();
     ~CayAVL();
+
+    // Khong sao chep cay vi cac nut dang duoc quan ly bang con tro.
     CayAVL(const CayAVL&) = delete;
     CayAVL& operator=(const CayAVL&) = delete;
 
@@ -42,8 +46,8 @@ public:
     bool capNhat(const Sach& sach);
     bool xoa(const std::string& isbn);
     const Sach* timKiem(const std::string& isbn) const;
-    void duyetTangDan(std::vector<Sach>& ketQua) const;
-    std::size_t kichThuoc() const;
+    void duyetTangDan(std::vector<Sach>& danhSach) const;
+    int kichThuoc() const;
     bool rong() const;
     bool cayCanBang() const;
     void xoaTatCa();

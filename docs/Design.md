@@ -1,108 +1,241 @@
-# Design - Thiet ke he thong QuanLyThuVien
+# DESIGN - THIẾT KẾ HỆ THỐNG QUẢN LÝ THƯ VIỆN
 
-**Pham vi:** kien truc module, menu/luong chinh, struct du lieu va mapping CTDL theo checklist 10 tuan.
+**Ngôn ngữ:** C++11 trở lên  
+**Giao diện:** Console menu  
+**Môi trường:** Visual Studio Code và g++  
+**Lưu trữ:** File nhị phân `.dat`, file văn bản `.txt`; không sử dụng cơ sở dữ liệu.
 
-## 1. Nguyen tac thiet ke
-- C++11 tro len; console menu; chia header trong `include/` va cai dat trong `src/`.
-- Khong su dung co so du lieu. File `.dat` luu du lieu chinh; `.txt` luu log/bao cao; CSV dung cho xuat bao cao.
-- Kiem tra du lieu va quyen tai cac diem xu ly, khong chi an muc menu.
-- Cac CTDL bat buoc duoc tu cai dat; khong dung container san de thay the CTDL ma bai yeu cau.
+## 1. Mục đích thiết kế
 
-## 2. Kien truc module hien tai
-| Module | Tep chinh | Trach nhiem |
+Tài liệu mô tả cách chia chương trình thành các module, dữ liệu chính, cách sử dụng cấu trúc dữ liệu và luồng xử lý của hệ thống. Thiết kế ưu tiên cách cài đặt phù hợp với sinh viên CNTT năm 2-3: dùng `struct`, con trỏ, hàm riêng, vòng lặp và câu lệnh `if/else`. Các cấu trúc dữ liệu mà đề bài yêu cầu vẫn được tự cài đặt, không thay bằng container có sẵn.
+
+## 2. Cấu trúc thư mục
+
+```text
+QuanLyThuVien/
+├── include/       # Khai bao struct, lop va ham (.h)
+├── src/           # Cai dat cac ham (.cpp)
+├── data/          # File .dat, log .txt, CSV va sao luu
+├── docs/          # SRS, Design, so do va huong dan
+├── tests/         # Chuong trinh kiem thu
+├── .vscode/       # Cau hinh build va test cho VS Code
+├── Makefile
+├── build.bat
+└── README.md
+```
+
+## 3. Sơ đồ module
+
+Sơ đồ dưới đây thể hiện các module chính và mối liên hệ giữa menu, nghiệp vụ, cấu trúc dữ liệu và lưu trữ.
+
+![Sơ đồ module hệ thống](sodolop.png)
+
+## 4. Các module và file chính
+
+| Module | File chính | Nhiệm vụ |
 |---|---|---|
-| Dieu phoi va menu | `src/main.cpp`, `src/menu.cpp` | Khoi dong, dang nhap, dieu phoi menu theo vai tro |
-| Dang nhap va phan quyen | `src/xacthuc.cpp`, `src/phanquyen.cpp` | Xac thuc tai khoan, doi mat khau, kiem tra quyen |
-| Luu tru | `src/luutru.cpp` | Doc/ghi file nhi phan sach, doc gia, phieu muon, giao dich; ghi log TXT |
-| Xuat CSV | `src/xuatcsv.cpp` | Xuat danh muc sach va doc gia |
-| Quan ly sach | `src/quanly_sach.cpp` | CRUD sach thong qua cay AVL; in danh muc bang BST |
-| Cay AVL | `src/cay_avl.cpp` | Chi muc sach theo ISBN, tu can bang sau them/xoa |
-| Cay BST | `src/cay_bst.cpp` | Duyet in-order danh muc ISBN tang dan |
-| Quan ly doc gia | `src/quanly_docgia.cpp` | CRUD doc gia thong qua Hash Table |
-| Hash Table | `src/bangbam_docgia.cpp` | Separate chaining, tu mo rong khi load factor dat nguong |
-| Phieu muon | `src/danh_sach_phieumuon.cpp`, `src/menu_muontra.cpp` | Danh sach lien ket don va quy trinh muon/tra |
-| Nghiep vu muon-tra | `src/nghiepvu_muontra.cpp` | Kiem tra rang buoc, ngay thang, ton kho va tien phat |
-| Do thi sach | `src/dothi_sach.cpp`, `src/goiysach.cpp` | Danh sach ke, goi y sach cung the loai bang BFS/DFS |
-| Thong ke | `src/thongke.cpp` | Tong hop theo thang/the loai/doc gia, Top 10, xuat TXT |
-| Lich su giao dich | `include/mang_dong.h` | Mang dong tu cai dat, tang suc chua khi can |
-| Demo Tuan 5 | `src/menu_tuan5.cpp` | Minh hoa LinkedList, Dynamic Array va luu/nap file |
+| Chương trình và menu | `src/main.cpp`, `src/menu.cpp` | Khởi động, đăng nhập và điều khiển menu |
+| Đăng nhập | `src/xacthuc.cpp` | Đọc tài khoản, đăng nhập, đổi mật khẩu |
+| Phân quyền | `src/phanquyen.cpp` | Kiểm tra quyền Admin, Thủ thư, Độc giả |
+| Quản lý sách | `src/quanly_sach.cpp` | Thêm, sửa, xóa, tìm sách qua AVL; liệt kê qua BST |
+| AVL | `src/cay_avl.cpp` | Lưu sách theo khóa ISBN và tự cân bằng |
+| BST | `src/cay_bst.cpp` | Duyệt In-order để in sách tăng dần theo ISBN |
+| Quản lý độc giả | `src/quanly_docgia.cpp` | Thêm, sửa, xóa, tìm độc giả qua Hash Table |
+| Hash Table | `src/bangbam_docgia.cpp` | Băm CMND/CCCD, xử lý va chạm bằng separate chaining |
+| Phiếu mượn | `src/danh_sach_phieumuon.cpp` | Danh sách liên kết đơn quản lý phiếu |
+| Mảng động | `src/mang_dong.cpp` | Lưu lịch sử giao dịch bằng `new[]` và `delete[]` |
+| Nghiệp vụ mượn-trả | `src/nghiepvu_muontra.cpp`, `src/menu_muontra.cpp` | Kiểm tra điều kiện mượn, trả sách và tính phạt |
+| Đồ thị sách | `src/dothi_sach.cpp`, `src/goiysach.cpp` | Gợi ý sách cùng thể loại bằng BFS/DFS |
+| Thống kê | `src/thongke.cpp` | Đếm lượt mượn, Top 10 và xuất TXT |
+| Lưu trữ | `src/luutru.cpp` | Đọc/ghi file nhị phân và ghi nhật ký |
+| CSV | `src/xuatcsv.cpp` | Xuất dữ liệu sách và độc giả ra CSV |
 
-## 3. Struct du lieu
-- `Sach`: ISBN, ten sach, tac gia, the loai, nam xuat ban, so luong tong, so luong con.
-- `DocGia`: CMND/CCCD, ho ten, email, so dien thoai, loai the.
-- `PhieuMuon`: ma phieu, CMND/CCCD, ISBN, ngay muon, ngay hen tra, ngay tra, trang thai da tra, tien phat.
-- `GiaoDich`: ma giao dich, loai giao dich, doi tuong, thoi gian va ghi chu.
+## 5. Các kiểu dữ liệu chính
 
-## 4. Map CTDL, ly do chon va do phuc tap
-| CTDL | Ap dung | Ly do | Do phuc tap muc tieu |
+Các kiểu dữ liệu được khai báo trong `include/cacstruct.h`.
+
+| Struct | Một số trường dữ liệu | Mục đích |
+|---|---|---|
+| `Sach` | ISBN, tên sách, tác giả, thể loại, năm xuất bản, số lượng tổng/còn | Lưu thông tin sách |
+| `DocGia` | CMND/CCCD, họ tên, email, số điện thoại, loại thẻ | Lưu thông tin độc giả |
+| `PhieuMuon` | Mã phiếu, CMND/CCCD, ISBN, ngày mượn, ngày hẹn trả, ngày trả, trạng thái, tiền phạt | Lưu một lần mượn sách |
+| `GiaoDich` | Mã giao dịch, loại giao dịch, đối tượng, thời gian, ghi chú | Lưu lịch sử thao tác |
+
+## 6. Cấu trúc dữ liệu, lý do chọn và độ phức tạp
+
+| Cấu trúc dữ liệu | Áp dụng | Lý do | Độ phức tạp chính |
 |---|---|---|---|
-| AVL | Quan ly sach theo ISBN | Tim kiem on dinh, cay tu can bang | Them/tim/xoa O(log n), duyet O(n) |
-| BST | In danh muc sach theo ISBN | In-order cho thu tu tang dan | Them/tim O(h), duyet O(n) |
-| Hash Table separate chaining | Quan ly doc gia theo CMND/CCCD | Tra cuu theo khoa dinh danh | Trung binh O(1), xau nhat O(n) |
-| LinkedList don | Danh sach phieu muon | Them cuoi O(1), kich thuoc linh hoat | Them cuoi O(1), tim/xoa O(n) |
-| Dynamic Array | Lich su giao dich | Truy cap theo chi so nhanh | Truy cap O(1), them cuoi amortized O(1), xoa giua O(n) |
-| File I/O | Luu tru sach/doc gia/phieu/giao dich | Dap ung yeu cau khong dung CSDL | Phu thuoc so byte/ban ghi, doc ghi tuan tu O(n) |
-| Do thi danh sach ke + BFS/DFS | Goi y sach cung the loai | Bieu dien lien ket sach cung the loai | Duyet O(V+E); xay dung do thi hien tai O(n^2 + E) |
-| CTDL cay tu tim hieu | Phan nang cao | Theo yeu cau muc CTDL tu tim hieu | Can chot loai cay cu the voi giang vien truoc khi code |
+| Cây AVL | Quản lý sách theo ISBN | Cây tự cân bằng, tìm kiếm ổn định | Thêm/tìm/xóa `O(log n)`, duyệt `O(n)` |
+| Cây BST | In danh mục sách theo ISBN | In-order cho kết quả tăng dần | Duyệt `O(n)`; thêm/tìm `O(h)` |
+| Hash Table - separate chaining | Quản lý độc giả theo CMND/CCCD | Tìm theo khóa định danh nhanh | Trung bình `O(1)`, xấu nhất `O(n)` |
+| Danh sách liên kết đơn | Danh sách phiếu mượn | Thêm cuối linh hoạt, không cần mảng cố định | Thêm cuối `O(1)`, tìm/xóa `O(n)` |
+| Dynamic Array | Lịch sử giao dịch | Tăng sức chứa khi đầy, truy cập theo chỉ số nhanh | Truy cập `O(1)`, thêm cuối trung bình khấu hao `O(1)` |
+| Đồ thị danh sách kề | Gợi ý sách cùng thể loại | Lưu liên kết giữa các sách và duyệt BFS/DFS | BFS/DFS `O(V + E)` |
+| File I/O | Lưu dữ liệu | Đáp ứng yêu cầu không dùng CSDL | Đọc/ghi tuần tự `O(n)` bản ghi |
 
-`n` la so sach/doc gia/ban ghi; `h` la chieu cao BST; `V` va `E` lan luot la so dinh va so canh cua do thi.
+Trong đó: `n` là số phần tử; `h` là chiều cao BST; `V` là số đỉnh và `E` là số cạnh của đồ thị.
 
-## 5. Tuan 3 - Quan ly sach
-- Cay AVL duoc dung lam chi muc chinh cho ISBN. Them sach tu choi ISBN trung; sua tim nut theo ISBN va cap nhat noi dung; xoa ho tro nut la, mot con va hai con.
-- Sau khi them/xoa, AVL cap nhat chieu cao va xu ly bon truong hop quay LL, RR, LR, RL.
-- BST duoc tao tu danh sach sach de duyet in-order va in danh muc tang dan theo ISBN.
-- Cac thao tac thay doi sach duoc ghi lai vao `data/nhatky/hoatdong.txt` va luu lai `data/sach.dat`.
+**Lưu ý về BST:** chương trình lấy danh sách sách và tạo BST để minh họa thao tác duyệt In-order. AVL vẫn là cấu trúc chính quản lý sách theo ISBN.
 
-## 6. Tuan 4 - Quan ly doc gia
-- Hash Table dung mang bucket va danh sach nut lien ket trong tung bucket (separate chaining).
-- Ham bam FNV-1a duoc dung cho khoa CMND/CCCD; bang bam tu mo rong khi load factor dat 0.75.
-- Ho tro them, tim, sua, xoa va liet ke doc gia. Du lieu duoc luu lai vao `data/docgia.dat`; thao tac duoc ghi log TXT.
+## 7. Tuần 3 - Quản lý sách bằng AVL và BST
 
-## 7. Tuan 5 - LinkedList, Dynamic Array va File I/O
-- `DanhSachPhieuMuon` tu cai dat nut lien ket don, co con tro dau/cuoi; them cuoi O(1), tim/xoa O(n).
-- `MangDong<T>` tu cai dat bang `new[]`/`delete[]`; tang suc chua gap doi, truy cap O(1), them cuoi amortized O(1).
-- `data/phieumuon.dat` luu phieu muon; `data/lichsugiaodich.dat` luu giao dich. File co ma nhan dang, version, so luong ban ghi; chuoi duoc ghi theo do dai truoc, khong ghi truc tiep struct co `std::string`.
-- Lop luu tru dung vector trung gian de chuyen du lieu vao/ra file; xu ly nghiep vu va thao tac CTDL van su dung cac CTDL tu cai dat noi tren.
-- Menu muc 10 la demo CTDL Tuan 5; chua phai quy trinh muon-tra hoan chinh. Quy tac muon sach, cap nhat so luong, tra sach va tinh phat duoc trien khai trong Tuan 6.
+### 7.1. Cây AVL
 
-## 8. Luu tru va bao mat
-- `data/sach.dat`, `data/docgia.dat`, `data/taikhoan.dat`, `data/phieumuon.dat`, `data/lichsugiaodich.dat`: file nhi phan.
-- `data/nhatky/hoatdong.txt`: nhat ky thao tac.
-- `data/saoluu/`: thu muc danh cho backup se hoan thien trong phan luu tru.
-- Tai khoan demo su dung ham bam FNV-1a de minh hoa; day khong phai giai phap bao mat mat khau cho he thong thuc te.
+- Mỗi nút `NutAVL` chứa một `Sach`, con trỏ trái, con trỏ phải và chiều cao.
+- Khi thêm, so sánh ISBN: nhỏ hơn đi trái, lớn hơn đi phải; ISBN trùng thì từ chối.
+- Sau khi thêm hoặc xóa, cập nhật chiều cao và tính hệ số cân bằng:
 
-## 9. Unit test va kiem thu
-- `tests/test_tuan3.cpp`: bon truong hop quay AVL, them/tim/sua/xoa, kiem tra can bang va BST in-order.
-- `tests/test_tuan4.cpp`: separate chaining, va cham bucket, tu mo rong, khoa trung, tim/sua/xoa.
-- `tests/test_tuan5.cpp`: LinkedList, Dynamic Array va doc/ghi file nhi phan round-trip.
-- `tests/test_tuan6.cpp`: rang buoc muon-tra, ton kho, gioi han muon, ngay thang va tien phat.
-- `tests/test_tuan7.cpp`: do thi, BFS/DFS va tong hop thong ke.
-- Chay tat ca test bang `tests/chaykiemthu.bat` tren Windows hoac `bash tests/chaykiemthu.sh` tren Linux/macOS/Git Bash.
+  `heSoCanBang = chieuCao(cayTrai) - chieuCao(cayPhai)`.
 
-## 10. Tuan 6 - Muon, tra sach va tinh phat
-- Menu 3 dung `DanhSachPhieuMuon` (LinkedList) de quan ly phieu; khi khoi dong menu, du lieu duoc doc tu `data/phieumuon.dat`.
-- Lap phieu kiem tra ma phieu khong trung, doc gia ton tai trong Hash Table, sach ton tai trong AVL, con sach trong kho, ngay ISO hop le va gioi han so phieu dang muon.
-- Moi doc gia duoc phep co toi da 3 phieu dang muon. Day la gia dinh nghiep vu de demo do de bai chua dua ra con so cu the.
-- Tra sach cap nhat trang thai phieu, ngay tra, cong lai ton kho; tien phat = so ngay qua han x 5.000 VND/ngay. Muc phat 5.000 VND/ngay la gia dinh co the thay doi theo quy dinh cua giang vien/thu vien.
-- Ngay duoc nhap theo YYYY-MM-DD; kiem tra ngay thang va nam nhuan bang ham tu cai dat, khong phu thuoc timezone.
-- Moi lan muon/tra tu dong them `GiaoDich` vao Dynamic Array va luu lai `data/lichsugiaodich.dat`; phieu luu tai `data/phieumuon.dat`, ton kho sach ghi lai `data/sach.dat`, thao tac ghi log TXT.
-- Khong cho xoa sach neu con phieu muon chua tra; khi sua tong so luong, giu nguyen so luong dang duoc muon va tinh lai so luong con.
+- Nếu cây lệch, xử lý bốn trường hợp: LL (quay phải), RR (quay trái), LR (quay trái con trái rồi quay phải nút gốc), RL (quay phải con phải rồi quay trái nút gốc).
+- Sửa sách: tìm nút theo ISBN và cập nhật các trường còn lại, không thay khóa ISBN.
+- Xóa sách: xử lý nút lá, nút có một con hoặc nút có hai con; sau đó cân bằng lại cây.
 
-## 11. Tuan 7 - Do thi, BFS/DFS va thong ke
-- Moi sach la mot dinh cua do thi; hai dinh co canh vo huong neu hai sach co cung the loai. Do thi duoc bieu dien bang danh sach ke.
-- BFS su dung hang doi; DFS su dung ngan xep. Ca hai bo qua sach goc va tra ve cac sach cung the loai co the di den tu dinh bat dau.
-- Do thi duoc xay dung lai tu danh sach sach moi lan vao menu goi y; xay dung O(n^2 + E), duyet BFS/DFS O(V+E).
-- Moi phieu muon la mot luot muon, khong phu thuoc da tra hay chua. Bao cao dem theo thang tu `ngayMuon`, theo the loai qua ISBN, theo doc gia qua CMND/CCCD.
-- Top 10 sach va doc gia duoc sap xep giam dan theo so luot muon; neu bang so luot thi sap xep theo khoa tang dan de ket qua on dinh.
-- Bao cao van ban duoc xuat ra `data/baocao_thongke.txt`.
+File cần xem: `include/cay_avl.h`, `src/cay_avl.cpp`, `src/quanly_sach.cpp`.
 
-## 12. Unit test va kiem thu cap nhat
-- `tests/test_tuan6.cpp`: ngay thang/nam nhuan, ngay qua han, lap phieu, ISBN/doc gia, ton kho, gioi han phieu dang muon, tra sach, tien phat va tra trung lan hai.
-- `tests/test_tuan7.cpp`: so dinh/canh do thi, BFS/DFS loc theo the loai va tong hop thong ke thang/the loai/doc gia/ISBN.
-- Chay toan bo bang `tests/chaykiemthu.bat` tren Windows hoac `bash tests/chaykiemthu.sh` tren Linux/macOS/Git Bash.
+### 7.2. Cây BST
 
-## 13. Phan chua trien khai
-CTDL tu tim hieu can duoc xac nhan loai cay cu the voi giang vien; benchmark hieu nang co bieu do, bao cao/video/slide va user manual day du van la cac phan tiep theo.
+- Mỗi nút chứa thông tin một sách và hai con trỏ trái/phải.
+- ISBN nhỏ hơn nút hiện tại đi sang trái; ISBN lớn hơn đi sang phải.
+- Duyệt In-order theo thứ tự **Trái -> Gốc -> Phải** để in ISBN tăng dần.
+- Khi tạo cây từ danh sách đã sắp xếp, chương trình chèn phần tử giữa trước để tránh tạo cây lệch hoàn toàn.
 
-## 14. Tuan 6 va Tuan 7 - Mo ta trien khai
-Chi tiet quy trinh muon-tra, gia dinh muc phat/gioi han muon, do thi danh sach ke, BFS/DFS, thong ke va cac tep test duoc trinh bay trong `docs/ThietKe_Tuan6_7.md`. So do luong nghiep vu: `docs/sodotuan6_7.png`.
+File cần xem: `include/cay_bst.h`, `src/cay_bst.cpp`.
+
+## 8. Tuần 4 - Quản lý độc giả bằng Hash Table
+
+- CMND/CCCD là khóa dùng để tính vị trí bucket.
+- Hàm băm dùng phép nhân 31 và cộng mã ký tự tiếp theo, sau mỗi bước lấy phần dư theo số bucket. Đây là công thức đơn giản để học cách băm chuỗi.
+- Mỗi bucket trỏ đến đầu một danh sách liên kết đơn. Nếu nhiều độc giả có cùng bucket, các nút được nối tiếp nhau trong danh sách đó. Đây là cách xử lý va chạm **separate chaining**.
+- Chương trình hỗ trợ thêm, tìm, cập nhật, xóa và liệt kê độc giả.
+- Khi hệ số tải đạt ngưỡng 0,75, bảng tăng số bucket và băm lại các nút.
+
+File cần xem: `include/bangbam_docgia.h`, `src/bangbam_docgia.cpp`, `src/quanly_docgia.cpp`.
+
+## 9. Tuần 5 - LinkedList, Dynamic Array và File I/O
+
+### 9.1. Danh sách liên kết đơn
+
+- Mỗi nút chứa một `PhieuMuon` và con trỏ `tiepTheo`.
+- Danh sách có con trỏ đầu và cuối.
+- Thêm cuối: nối nút mới vào sau nút cuối, sau đó cập nhật con trỏ cuối.
+- Tìm và xóa: duyệt từ đầu danh sách đến khi gặp mã phiếu.
+
+File cần xem: `include/danh_sach_phieumuon.h`, `src/danh_sach_phieumuon.cpp`.
+
+### 9.2. Dynamic Array
+
+- Lớp `MangDong` được viết riêng để lưu `GiaoDich`, không dùng template tổng quát.
+- `duLieu` trỏ tới vùng nhớ chứa các giao dịch; `soPhanTu` là số phần tử đang có; `sucChua` là số phần tử tối đa hiện tại.
+- Khi thêm mà mảng đã đầy, tạo mảng mới có sức chứa gấp đôi, dùng vòng `for` chép từng phần tử, giải phóng mảng cũ bằng `delete[]`, rồi chuyển con trỏ sang mảng mới.
+- Truy cập theo chỉ số `O(1)`; thêm cuối trung bình khấu hao `O(1)`; xóa một phần tử ở giữa `O(n)` do phải dịch các phần tử sau nó.
+
+File cần xem: `include/mang_dong.h`, `src/mang_dong.cpp`.
+
+### 9.3. File I/O
+
+| File | Nội dung |
+|---|---|
+| `data/sach.dat` | Danh sách sách |
+| `data/docgia.dat` | Danh sách độc giả |
+| `data/taikhoan.dat` | Tài khoản đăng nhập |
+| `data/phieumuon.dat` | Danh sách phiếu mượn |
+| `data/lichsugiaodich.dat` | Lịch sử giao dịch |
+| `data/nhatky/hoatdong.txt` | Nhật ký thao tác |
+
+Không ghi trực tiếp một `struct` có `std::string` bằng `write((char*)&struct, sizeof(struct))`, vì `string` quản lý vùng nhớ riêng. Chương trình ghi độ dài chuỗi trước, sau đó ghi nội dung chuỗi; khi đọc thì lấy độ dài và đọc lại nội dung.
+
+Trong module lưu trữ có thể dùng `vector` làm vùng đệm để chuyển dữ liệu đọc/ghi. Việc này không thay thế các cấu trúc dữ liệu chính mà đề bài yêu cầu tự cài đặt.
+
+## 10. Tuần 6 - Mượn sách, trả sách và tính phạt
+
+### 10.1. Lập phiếu mượn
+
+1. Nhập mã phiếu, CMND/CCCD, ISBN, ngày mượn và ngày hẹn trả.
+2. Kiểm tra trường bắt buộc và mã phiếu không trùng.
+3. Kiểm tra ngày đúng định dạng `YYYY-MM-DD`, ngày hợp lệ và năm nhuận.
+4. Tìm độc giả trong Hash Table và tìm sách trong AVL.
+5. Từ chối nếu độc giả/sách không tồn tại, sách hết hoặc vượt giới hạn phiếu đang mượn.
+6. Nếu hợp lệ, trừ một cuốn khỏi số lượng còn, thêm phiếu vào LinkedList, thêm giao dịch vào Dynamic Array và lưu file.
+
+### 10.2. Trả sách và tính phạt
+
+1. Tìm phiếu theo mã; từ chối nếu không tồn tại hoặc đã trả.
+2. Kiểm tra ngày trả không trước ngày mượn.
+3. Tính số ngày trễ so với ngày hẹn trả.
+4. Tiền phạt = số ngày trễ x mức phạt mỗi ngày.
+5. Đánh dấu phiếu đã trả, ghi ngày trả và tiền phạt; cộng lại một cuốn vào kho.
+6. Ghi giao dịch trả sách, cập nhật các file `.dat` và ghi log `.txt`.
+
+### 10.3. Giả định cần xác nhận
+
+Do đề bài chưa quy định mức phạt và số phiếu tối đa, bản demo tạm dùng tối đa **3 phiếu đang mượn/độc giả** và mức phạt **5.000 VND/ngày quá hạn**. Đây là giả định triển khai, không phải quy định bắt buộc của giảng viên. Có thể chỉnh tại `include/nghiepvu_muontra.h`.
+
+## 11. Tuần 7 - Đồ thị, BFS/DFS và thống kê
+
+### 11.1. Đồ thị sách
+
+- Mỗi sách là một đỉnh.
+- Hai sách cùng thể loại có một cạnh vô hướng nối với nhau.
+- Đồ thị dùng danh sách kề để lưu các đỉnh liên quan.
+- Khi người dùng nhập ISBN, chương trình bắt đầu duyệt từ đỉnh của sách đó và gợi ý các sách cùng thể loại.
+
+### 11.2. BFS và DFS
+
+- BFS duyệt theo chiều rộng. Chương trình dùng một `vector` làm hàng đợi: biến `dauHang` cho biết phần tử tiếp theo cần xử lý; phần tử mới được thêm ở cuối.
+- DFS duyệt theo chiều sâu. Chương trình dùng một `vector` làm ngăn xếp: lấy phần tử cuối bằng `back()` và bỏ ra bằng `pop_back()`.
+- Cả hai cách đều có mảng đánh dấu `daTham` để không duyệt lặp một đỉnh.
+- Độ phức tạp BFS/DFS trên danh sách kề là `O(V + E)`.
+
+### 11.3. Thống kê và Top 10
+
+- Mỗi phiếu mượn được tính là một lượt mượn.
+- Thống kê theo tháng dựa trên `ngayMuon`; theo thể loại dựa trên ISBN; theo độc giả dựa trên CMND/CCCD.
+- Chương trình gom số lượt bằng một danh sách `vector<DongThongKe>` và các vòng lặp tìm khóa đã có.
+- Top 10 được sắp xếp giảm dần bằng hai vòng `for` và thao tác đổi chỗ. Cách này dễ đọc, dễ giải thích; độ phức tạp sắp xếp là `O(u^2)`, với `u` là số nhóm thống kê khác nhau.
+- Báo cáo được ghi vào `data/baocao_thongke.txt`.
+
+Sơ đồ luồng nghiệp vụ:
+
+![Sơ đồ Tuần 6 và Tuần 7](sodotuan6_7.png)
+
+## 12. Đăng nhập, phân quyền và xuất CSV
+
+- Tài khoản có ba vai trò: Admin, Thủ thư và Độc giả.
+- `src/xacthuc.cpp` xử lý đăng nhập và đổi mật khẩu; `src/phanquyen.cpp` kiểm tra quyền truy cập.
+- `src/xuatcsv.cpp` xuất danh sách sách và độc giả ra CSV.
+- Cơ chế băm mật khẩu FNV-1a hiện tại chỉ phục vụ minh họa trong đồ án, không phải giải pháp bảo mật cho hệ thống thực tế.
+
+## 13. Kiểm thử
+
+| File test | Nội dung kiểm thử |
+|---|---|
+| `tests/test_tinh_nang.cpp` | Phân quyền và xuất CSV |
+| `tests/test_tuan3.cpp` | AVL, bốn trường hợp quay, thêm/tìm/sửa/xóa và BST In-order |
+| `tests/test_tuan4.cpp` | Hash Table, va chạm, separate chaining, mở rộng bảng, CRUD |
+| `tests/test_tuan5.cpp` | LinkedList, Dynamic Array và đọc/ghi file nhị phân |
+| `tests/test_tuan6.cpp` | Ngày tháng, mượn/trả, tồn kho, giới hạn và tiền phạt |
+| `tests/test_tuan7.cpp` | Đồ thị, BFS/DFS, thống kê và Top 10 |
+| `tests/test_tuan8.cpp` | Cây Đỏ-Đen: thêm, tìm, xóa, In-order và kiểm tra tính chất màu |
+
+Chạy toàn bộ test trên Windows bằng `tests\\chaykiemthu.bat`; trên Linux/WSL/Git Bash bằng `bash tests/chaykiemthu.sh`.
+
+## 14. Phần chưa hoàn thành
+
+- Tuần 8: đã chọn Cây Đỏ-Đen (Red-Black Tree) trong danh sách gợi ý của đề bài; AVL vẫn là cây quản lý sách bắt buộc, Cây Đỏ-Đen là cấu trúc bổ sung để demo và so sánh.
+- Tuần 9: cần hoàn thiện user manual, bảng so sánh và đo hiệu năng chi tiết kèm biểu đồ.
+- Tuần 10: báo cáo tổng kết, video, slide và hồ sơ nộp.
+- Sao lưu tự động theo ngày cần được hoàn thiện và kiểm thử riêng.
+
+## 15. Phong cách code
+
+- Ưu tiên cách viết dễ đọc ở mức sinh viên CNTT năm 2-3: `struct`, con trỏ, hàm riêng, `if/else`, `for`, `while`.
+- Tên biến/hàm rõ nghĩa; có chú thích ở thuật toán AVL, Hash Table, LinkedList, Dynamic Array, BFS/DFS và lưu file.
+- Có thể dùng `using namespace std;` trong file `.cpp` để code gọn; không đặt lệnh này trong file `.h`.
+- Hạn chế template tổng quát, lambda và kỹ thuật nâng cao nếu không cần thiết.
+- Không đơn giản hóa bằng cách thay các CTDL bắt buộc bằng `vector`, `map`, `unordered_map` hoặc thư viện có sẵn.
+
+
+## Bo sung Tuan 8 - Cay Do-Den (Red-Black Tree)
+
+Du an bo sung Cay Do-Den tu cai dat tu dau de lam chi muc thu nghiem cho sach theo ISBN. AVL van la chi muc chinh theo yeu cau bat buoc; Cay Do-Den duoc nap tu cung danh sach sach va co menu demo rieng de so sanh. Xem chi tiet tai [ThietKe_Tuan8.md](ThietKe_Tuan8.md) va [Demo_Tuan8.md](Demo_Tuan8.md).

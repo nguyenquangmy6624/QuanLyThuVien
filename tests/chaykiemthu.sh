@@ -8,10 +8,12 @@ g++ $CXXFLAGS tests/test_tuan3.cpp src/cay_avl.cpp src/cay_bst.cpp -o build/test
 ./build/test_tuan3
 g++ $CXXFLAGS tests/test_tuan4.cpp src/bangbam_docgia.cpp -o build/test_tuan4
 ./build/test_tuan4
-g++ $CXXFLAGS tests/test_tuan5.cpp src/danh_sach_phieumuon.cpp src/luutru.cpp -o build/test_tuan5
+g++ $CXXFLAGS tests/test_tuan5.cpp src/danh_sach_phieumuon.cpp src/mang_dong.cpp src/luutru.cpp -o build/test_tuan5
 ./build/test_tuan5
 g++ $CXXFLAGS tests/test_tuan6.cpp src/nghiepvu_muontra.cpp src/cay_avl.cpp src/bangbam_docgia.cpp src/danh_sach_phieumuon.cpp -o build/test_tuan6
 ./build/test_tuan6
 g++ $CXXFLAGS tests/test_tuan7.cpp src/dothi_sach.cpp src/thongke.cpp src/luutru.cpp -o build/test_tuan7
 ./build/test_tuan7
+g++ $CXXFLAGS tests/test_tuan8.cpp src/cay_do_den.cpp -o build/test_tuan8
+./build/test_tuan8
 echo "TAT CA KIEM THU DA DAT."

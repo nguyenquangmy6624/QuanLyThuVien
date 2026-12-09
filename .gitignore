@@ -1,27 +1,19 @@
-# Build outputs
+# Tep bien dich
 build/
 *.exe
 *.o
 *.obj
 
-# VS Code cache
+# Cache VS Code
 .vscode/ipch/
 
-# Runtime binary data (keep source-controlled .gitkeep files)
-/data/sach.dat
-/data/docgia.dat
-/data/taikhoan.dat
-/data/phieumuon.dat
-/data/lichsugiaodich.dat
+# Du lieu nhap/xuat khi chay chuong trinh (giu cac file .gitkeep)
+/data/*.dat
 /data/test_*.dat
-/data/phieumuon.dat
-/data/lichsugiaodich.dat
 /data/saoluu/*
 !/data/saoluu/.gitkeep
 /data/nhatky/*.txt
 
-# Generated CSV exports
+# Bao cao va CSV sinh ra khi chay
 /data/xuat_*.csv
-
-# Bao cao thong ke duoc tao khi chay chuong trinh
 /data/baocao_thongke.txt

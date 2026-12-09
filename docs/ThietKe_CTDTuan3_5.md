@@ -42,7 +42,7 @@ Tài liệu ghi rõ cấu trúc dữ liệu được dùng ở đâu, lý do l�
 - Độ phức tạp: thêm cuối O(1) nhờ lưu con trỏ cuối; tìm/xóa O(n); duyệt O(n).
 
 ### Mảng động lịch sử giao dịch
-- Tệp: `include/mang_dong.h`.
+- Tệp: `include/mang_dong.h`, `src/mang_dong.cpp`.
 - Tự cài đặt bằng `new[]` và `delete[]`, không dùng `std::vector` làm bộ nhớ bên trong.
 - Khi đầy, sức chứa tăng gấp đôi; hỗ trợ thêm cuối, truy cập theo chỉ số, xóa tại vị trí.
 - Độ phức tạp: truy cập O(1); thêm cuối O(1) trung bình khấu hao; xóa tại vị trí O(n) do phải dịch phần tử.

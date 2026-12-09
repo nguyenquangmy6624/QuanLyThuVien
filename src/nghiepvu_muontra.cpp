@@ -1,68 +1,96 @@
 #include "nghiepvu_muontra.h"
 
 #include <cstdlib>
-#include <sstream>
+#include <vector>
+
+using namespace std;
 
 namespace {
-bool tachNgay(const std::string& ngay, int& nam, int& thang, int& ngayTrongThang) {
+// Tach chuoi YYYY-MM-DD thanh nam, thang, ngay va kiem tra ngay hop le.
+bool tachNgay(const string& ngay, int& nam, int& thang, int& ngayTrongThang) {
     if (ngay.size() != 10 || ngay[4] != '-' || ngay[7] != '-') return false;
-    for (std::size_t i = 0; i < ngay.size(); ++i) {
+
+    for (int i = 0; i < 10; i++) {
         if (i == 4 || i == 7) continue;
         if (ngay[i] < '0' || ngay[i] > '9') return false;
     }
-    nam = std::atoi(ngay.substr(0, 4).c_str());
-    thang = std::atoi(ngay.substr(5, 2).c_str());
-    ngayTrongThang = std::atoi(ngay.substr(8, 2).c_str());
+
+    nam = atoi(ngay.substr(0, 4).c_str());
+    thang = atoi(ngay.substr(5, 2).c_str());
+    ngayTrongThang = atoi(ngay.substr(8, 2).c_str());
+
     if (nam < 1 || thang < 1 || thang > 12) return false;
-    static const int SO_NGAY[] = {31,28,31,30,31,30,31,31,30,31,30,31};
-    int toiDa = SO_NGAY[thang - 1];
-    const bool namNhuan = (nam % 400 == 0) || (nam % 4 == 0 && nam % 100 != 0);
-    if (thang == 2 && namNhuan) toiDa = 29;
-    return ngayTrongThang >= 1 && ngayTrongThang <= toiDa;
+
+    int soNgayTrongThang[12] = {31,28,31,30,31,30,31,31,30,31,30,31};
+    bool namNhuan = (nam % 400 == 0) || (nam % 4 == 0 && nam % 100 != 0);
+    if (namNhuan) soNgayTrongThang[1] = 29;
+
+    if (ngayTrongThang < 1 || ngayTrongThang > soNgayTrongThang[thang - 1]) return false;
+    return true;
 }
 
-// Chuyen ngay duong lich thanh so ngay tu mot moc co dinh (khong phu thuoc timezone).
-long long ngayThuTu(int nam, unsigned thang, unsigned ngay) {
-    nam -= thang <= 2;
-    const int era = (nam >= 0 ? nam : nam - 399) / 400;
-    const unsigned yoe = static_cast<unsigned>(nam - era * 400);
-    const unsigned doy = (153 * (thang + (thang > 2 ? -3 : 9)) + 2) / 5 + ngay - 1;
-    const unsigned doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    return static_cast<long long>(era) * 146097 + static_cast<long long>(doe);
+// Doi ngay thanh tong so ngay tinh tu ngay 01/01/0001.
+// Cach tinh: so ngay cua cac nam truoc + so ngay cua cac thang truoc + ngay hien tai.
+long long ngayThanhSo(int nam, int thang, int ngay) {
+    long long soNamTruoc = nam - 1;
+    long long tong = soNamTruoc * 365;
+
+    // Cong them ngay cua cac nam nhuan truoc do.
+    tong += soNamTruoc / 4 - soNamTruoc / 100 + soNamTruoc / 400;
+
+    int soNgayTrongThang[12] = {31,28,31,30,31,30,31,31,30,31,30,31};
+    bool namNhuan = (nam % 400 == 0) || (nam % 4 == 0 && nam % 100 != 0);
+    if (namNhuan) soNgayTrongThang[1] = 29;
+
+    for (int i = 0; i < thang - 1; i++) {
+        tong += soNgayTrongThang[i];
+    }
+
+    tong += ngay;
+    return tong;
 }
 }
 
 namespace NghiepVuMuonTra {
 
-bool ngayHopLe(const std::string& ngayISO) {
+bool ngayHopLe(const string& ngayISO) {
     int nam = 0, thang = 0, ngay = 0;
     return tachNgay(ngayISO, nam, thang, ngay);
 }
 
-int soSanhNgay(const std::string& ngayA, const std::string& ngayB) {
+int soSanhNgay(const string& ngayA, const string& ngayB) {
     int namA = 0, thangA = 0, ngayATrongThang = 0;
     int namB = 0, thangB = 0, ngayBTrongThang = 0;
-    if (!tachNgay(ngayA, namA, thangA, ngayATrongThang) ||
-        !tachNgay(ngayB, namB, thangB, ngayBTrongThang)) return 0;
-    const long long a = ngayThuTu(namA, static_cast<unsigned>(thangA), static_cast<unsigned>(ngayATrongThang));
-    const long long b = ngayThuTu(namB, static_cast<unsigned>(thangB), static_cast<unsigned>(ngayBTrongThang));
-    return a < b ? -1 : (a > b ? 1 : 0);
+
+    if (!tachNgay(ngayA, namA, thangA, ngayATrongThang)) return 0;
+    if (!tachNgay(ngayB, namB, thangB, ngayBTrongThang)) return 0;
+
+    long long a = ngayThanhSo(namA, thangA, ngayATrongThang);
+    long long b = ngayThanhSo(namB, thangB, ngayBTrongThang);
+
+    if (a < b) return -1;
+    if (a > b) return 1;
+    return 0;
 }
 
-int tinhSoNgayQuaHan(const std::string& ngayHenTra, const std::string& ngayTra) {
-    if (!ngayHopLe(ngayHenTra) || !ngayHopLe(ngayTra) || soSanhNgay(ngayTra, ngayHenTra) <= 0) return 0;
-    int namA = 0, thangA = 0, ngayA = 0, namB = 0, thangB = 0, ngayB = 0;
-    tachNgay(ngayHenTra, namA, thangA, ngayA);
-    tachNgay(ngayTra, namB, thangB, ngayB);
-    return static_cast<int>(ngayThuTu(namB, static_cast<unsigned>(thangB), static_cast<unsigned>(ngayB)) -
-                            ngayThuTu(namA, static_cast<unsigned>(thangA), static_cast<unsigned>(ngayA)));
+int tinhSoNgayQuaHan(const string& ngayHenTra, const string& ngayTra) {
+    if (!ngayHopLe(ngayHenTra) || !ngayHopLe(ngayTra)) return 0;
+    if (soSanhNgay(ngayTra, ngayHenTra) <= 0) return 0;
+
+    int namHen, thangHen, ngayHen;
+    int namTra, thangTra, ngayTraTrongThang;
+    tachNgay(ngayHenTra, namHen, thangHen, ngayHen);
+    tachNgay(ngayTra, namTra, thangTra, ngayTraTrongThang);
+
+    return (int)(ngayThanhSo(namTra, thangTra, ngayTraTrongThang) -
+                 ngayThanhSo(namHen, thangHen, ngayHen));
 }
 
 bool lapPhieuMuon(const PhieuMuon& thongTin,
                   CayAVL& caySach,
                   const BangBamDocGia& bangDocGia,
                   DanhSachPhieuMuon& danhSachPhieu,
-                  std::string& loi) {
+                  string& loi) {
     if (thongTin.maPhieu.empty() || thongTin.cmndCccd.empty() || thongTin.isbn.empty()) {
         loi = "Ma phieu, CMND/CCCD va ISBN khong duoc de trong."; return false;
     }
@@ -87,13 +115,13 @@ bool lapPhieuMuon(const PhieuMuon& thongTin,
     }
 
     int soPhieuDangMuon = 0;
-    std::vector<PhieuMuon> cacPhieu;
+    vector<PhieuMuon> cacPhieu;
     danhSachPhieu.toVector(cacPhieu);
-    for (std::vector<PhieuMuon>::const_iterator it = cacPhieu.begin(); it != cacPhieu.end(); ++it) {
+    for (vector<PhieuMuon>::const_iterator it = cacPhieu.begin(); it != cacPhieu.end(); ++it) {
         if (it->cmndCccd == thongTin.cmndCccd && !it->daTra) ++soPhieuDangMuon;
     }
     if (soPhieuDangMuon >= SO_PHIEU_DANG_MUON_TOI_DA) {
-        loi = "Doc gia da dat gioi han " + std::to_string(SO_PHIEU_DANG_MUON_TOI_DA) + " phieu dang muon.";
+        loi = "Doc gia da dat gioi han " + to_string(SO_PHIEU_DANG_MUON_TOI_DA) + " phieu dang muon.";
         return false;
     }
 
@@ -112,12 +140,12 @@ bool lapPhieuMuon(const PhieuMuon& thongTin,
     return true;
 }
 
-bool traSach(const std::string& maPhieu,
-             const std::string& ngayTra,
+bool traSach(const string& maPhieu,
+             const string& ngayTra,
              CayAVL& caySach,
              DanhSachPhieuMuon& danhSachPhieu,
              double& tienPhat,
-             std::string& loi) {
+             string& loi) {
     tienPhat = 0.0;
     if (!ngayHopLe(ngayTra)) {
         loi = "Ngay tra phai dung dinh dang YYYY-MM-DD va la ngay hop le."; return false;

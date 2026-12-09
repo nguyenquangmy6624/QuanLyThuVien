@@ -12,13 +12,14 @@ BangBamDocGia::BangBamDocGia(size_t sucChuaBanDau)
 
 BangBamDocGia::~BangBamDocGia() { xoaTatCa(); delete[] buckets_; }
 
+// Ham bam don gian: lan luot nhan 31 roi cong ma ASCII cua tung ky tu.
+// Cuoi cung lay chia du cho so bucket de ra vi tri trong bang.
 size_t BangBamDocGia::bam(const string& khoa) const {
-    unsigned long long hash = 14695981039346656037ULL;
-    for (string::const_iterator it = khoa.begin(); it != khoa.end(); ++it) {
-        hash ^= static_cast<unsigned char>(*it);
-        hash *= 1099511628211ULL;
+    unsigned long long giaTri = 0;
+    for (size_t i = 0; i < khoa.size(); i++) {
+        giaTri = (giaTri * 31 + (unsigned char)khoa[i]) % sucChua_;
     }
-    return static_cast<size_t>(hash % sucChua_);
+    return (size_t)giaTri;
 }
 
 void BangBamDocGia::doiSucChua(size_t sucChuaMoi) {
@@ -28,12 +29,12 @@ void BangBamDocGia::doiSucChua(size_t sucChuaMoi) {
         Nut* hienTai = buckets_[i];
         while (hienTai != NULL) {
             Nut* tiep = hienTai->tiepTheo;
-            unsigned long long hash = 14695981039346656037ULL;
-            for (string::const_iterator it = hienTai->duLieu.cmndCccd.begin(); it != hienTai->duLieu.cmndCccd.end(); ++it) {
-                hash ^= static_cast<unsigned char>(*it);
-                hash *= 1099511628211ULL;
+            unsigned long long giaTri = 0;
+            const string& khoa = hienTai->duLieu.cmndCccd;
+            for (size_t j = 0; j < khoa.size(); j++) {
+                giaTri = (giaTri * 31 + (unsigned char)khoa[j]) % sucChuaMoi;
             }
-            size_t viTri = static_cast<size_t>(hash % sucChuaMoi);
+            size_t viTri = (size_t)giaTri;
             hienTai->tiepTheo = bangMoi[viTri];
             bangMoi[viTri] = hienTai;
             hienTai = tiep;

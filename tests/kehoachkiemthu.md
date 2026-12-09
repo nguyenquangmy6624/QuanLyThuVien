@@ -7,6 +7,7 @@
 - `test_tuan5.cpp`: LinkedList them/tim/xoa; Dynamic Array tang suc chua/truy cap/xoa; ghi-doc file nhi phan phieu muon va lich su giao dich.
 - `test_tuan6.cpp`: ngay hop le/khong hop le, nam nhuan, tinh ngay qua han, lap phieu, ton kho, gioi han phieu dang muon, tra sach va tinh phat.
 - `test_tuan7.cpp`: do thi danh sach ke, so dinh/canh, BFS/DFS loc sach cung the loai va tong hop thong ke thang/the loai/doc gia/ISBN.
+- `test_tuan8.cpp`: Cay Do-Den tu cai dat; chen theo nhieu thu tu, tu choi ISBN trung, tim, duyet In-order, xoa theo nhieu thu tu va kiem tra mau/con tro cha sau moi thao tac.
 
 ## Chua kiem thu (se lam o cac tuan sau)
 - File: tep bi cat/hong, phuc hoi backup va dong bo du lieu khi chuong trinh tat dot ngot.

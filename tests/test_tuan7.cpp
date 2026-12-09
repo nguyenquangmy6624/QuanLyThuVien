@@ -5,6 +5,13 @@
 #include <iostream>
 #include <vector>
 
+int timSoLuot(const std::vector<DongThongKe>& danhSach, const std::string& khoa) {
+    for (int i = 0; i < (int)danhSach.size(); i++) {
+        if (danhSach[i].khoa == khoa) return danhSach[i].soLuot;
+    }
+    return -1;
+}
+
 int main() {
     std::vector<Sach> sach;
     sach.push_back(Sach{"9780000000001", "C++ Co ban", "A", "Lap trinh", 2024, 4, 4});
@@ -35,12 +42,12 @@ int main() {
     phieu.push_back(PhieuMuon{"PM003", "079000000002", "9780000000004", "2026-12-01", "2026-12-10", "", false, 0.0});
 
     const BaoCaoThongKe bc = tongHopThongKe(phieu, sach, docGia);
-    assert(bc.luotTheoThang.find("2026-11") != bc.luotTheoThang.end() && bc.luotTheoThang.find("2026-11")->second == 2);
-    assert(bc.luotTheoThang.find("2026-12") != bc.luotTheoThang.end() && bc.luotTheoThang.find("2026-12")->second == 1);
-    assert(bc.luotTheoTheLoai.find("Lap trinh") != bc.luotTheoTheLoai.end() && bc.luotTheoTheLoai.find("Lap trinh")->second == 2);
-    assert(bc.luotTheoTheLoai.find("Toan hoc") != bc.luotTheoTheLoai.end() && bc.luotTheoTheLoai.find("Toan hoc")->second == 1);
-    assert(bc.luotTheoDocGia.find("079000000001") != bc.luotTheoDocGia.end() && bc.luotTheoDocGia.find("079000000001")->second == 2);
-    assert(bc.luotTheoISBN.find("9780000000001") != bc.luotTheoISBN.end() && bc.luotTheoISBN.find("9780000000001")->second == 1);
+    assert(timSoLuot(bc.luotTheoThang, "2026-11") == 2);
+    assert(timSoLuot(bc.luotTheoThang, "2026-12") == 1);
+    assert(timSoLuot(bc.luotTheoTheLoai, "Lap trinh") == 2);
+    assert(timSoLuot(bc.luotTheoTheLoai, "Toan hoc") == 1);
+    assert(timSoLuot(bc.luotTheoDocGia, "079000000001") == 2);
+    assert(timSoLuot(bc.luotTheoISBN, "9780000000001") == 1);
 
     std::cout << "[PASS] Tuan 7: do thi danh sach ke, BFS/DFS, thong ke thang/the loai/doc gia va du lieu Top 10.\n";
     return 0;

@@ -1,22 +1,25 @@
 #include "dothi_sach.h"
 
-#include <queue>
+using namespace std;
 
-std::size_t DoThiSach::timViTriISBN(const std::string& isbn) const {
-    for (std::size_t i = 0; i < danhSachSach_.size(); ++i)
+// Tim vi tri cua sach trong mang danh sach sach.
+size_t DoThiSach::timViTriISBN(const string& isbn) const {
+    for (size_t i = 0; i < danhSachSach_.size(); i++) {
         if (danhSachSach_[i].isbn == isbn) return i;
+    }
     return danhSachSach_.size();
 }
 
-void DoThiSach::xayDung(const std::vector<Sach>& danhSachSach) {
+// Moi sach la mot dinh. Hai sach cung the loai thi co mot canh noi voi nhau.
+void DoThiSach::xayDung(const vector<Sach>& danhSachSach) {
     danhSachSach_ = danhSachSach;
-    danhSachKe_.assign(danhSachSach_.size(), std::vector<std::size_t>());
+    danhSachKe_.clear();
+    danhSachKe_.resize(danhSachSach_.size());
 
-    // Noi canh vo huong giua moi cap sach co cung the loai.
-    for (std::size_t i = 0; i < danhSachSach_.size(); ++i) {
-        for (std::size_t j = i + 1; j < danhSachSach_.size(); ++j) {
-            if (!danhSachSach_[i].theLoai.empty() &&
-                danhSachSach_[i].theLoai == danhSachSach_[j].theLoai) {
+    for (int i = 0; i < (int)danhSachSach_.size(); i++) {
+        for (int j = i + 1; j < (int)danhSachSach_.size(); j++) {
+            if (danhSachSach_[i].theLoai == danhSachSach_[j].theLoai &&
+                danhSachSach_[i].theLoai != "") {
                 danhSachKe_[i].push_back(j);
                 danhSachKe_[j].push_back(i);
             }
@@ -24,55 +27,76 @@ void DoThiSach::xayDung(const std::vector<Sach>& danhSachSach) {
     }
 }
 
-bool DoThiSach::goiYBFS(const std::string& isbn, std::vector<Sach>& ketQua) const {
+// BFS: su dung vector lam hang doi. Bien dauHang cho biet vi tri can lay tiep.
+bool DoThiSach::goiYBFS(const string& isbn, vector<Sach>& ketQua) const {
     ketQua.clear();
-    const std::size_t batDau = timViTriISBN(isbn);
+    size_t batDau = timViTriISBN(isbn);
     if (batDau == danhSachSach_.size()) return false;
 
-    std::vector<bool> daTham(danhSachSach_.size(), false);
-    std::queue<std::size_t> hangDoi;
-    daTham[batDau] = true;
-    hangDoi.push(batDau);
+    vector<int> daTham(danhSachSach_.size(), 0);
+    vector<size_t> hangDoi;
+    int dauHang = 0;
 
-    while (!hangDoi.empty()) {
-        const std::size_t u = hangDoi.front();
-        hangDoi.pop();
+    hangDoi.push_back(batDau);
+    daTham[batDau] = 1;
+
+    while (dauHang < (int)hangDoi.size()) {
+        size_t u = hangDoi[dauHang];
+        dauHang++;
+
         if (u != batDau) ketQua.push_back(danhSachSach_[u]);
-        for (std::size_t i = 0; i < danhSachKe_[u].size(); ++i) {
-            const std::size_t v = danhSachKe_[u][i];
-            if (!daTham[v]) { daTham[v] = true; hangDoi.push(v); }
+
+        for (int i = 0; i < (int)danhSachKe_[u].size(); i++) {
+            size_t v = danhSachKe_[u][i];
+            if (daTham[v] == 0) {
+                daTham[v] = 1;
+                hangDoi.push_back(v);
+            }
         }
     }
+
     return true;
 }
 
-bool DoThiSach::goiYDFS(const std::string& isbn, std::vector<Sach>& ketQua) const {
+// DFS: su dung vector nhu mot ngan xep, lay phan tu cuoi cung ra truoc.
+bool DoThiSach::goiYDFS(const string& isbn, vector<Sach>& ketQua) const {
     ketQua.clear();
-    const std::size_t batDau = timViTriISBN(isbn);
+    size_t batDau = timViTriISBN(isbn);
     if (batDau == danhSachSach_.size()) return false;
 
-    std::vector<bool> daTham(danhSachSach_.size(), false);
-    std::vector<std::size_t> nganXep;
+    vector<int> daTham(danhSachSach_.size(), 0);
+    vector<size_t> nganXep;
+
     nganXep.push_back(batDau);
-    daTham[batDau] = true;
+    daTham[batDau] = 1;
 
     while (!nganXep.empty()) {
-        const std::size_t u = nganXep.back();
+        size_t u = nganXep.back();
         nganXep.pop_back();
+
         if (u != batDau) ketQua.push_back(danhSachSach_[u]);
-        // Dua theo thu tu nguoc de ket qua tuong doi on dinh voi BFS.
-        for (std::size_t i = danhSachKe_[u].size(); i > 0; --i) {
-            const std::size_t v = danhSachKe_[u][i - 1];
-            if (!daTham[v]) { daTham[v] = true; nganXep.push_back(v); }
+
+        // Duyet nguoc danh sach ke de thu tu hien thi de theo doi hon.
+        for (int i = (int)danhSachKe_[u].size() - 1; i >= 0; i--) {
+            size_t v = danhSachKe_[u][i];
+            if (daTham[v] == 0) {
+                daTham[v] = 1;
+                nganXep.push_back(v);
+            }
         }
     }
+
     return true;
 }
 
-std::size_t DoThiSach::soDinh() const { return danhSachSach_.size(); }
+size_t DoThiSach::soDinh() const {
+    return danhSachSach_.size();
+}
 
-std::size_t DoThiSach::soCanh() const {
-    std::size_t tongBac = 0;
-    for (std::size_t i = 0; i < danhSachKe_.size(); ++i) tongBac += danhSachKe_[i].size();
-    return tongBac / 2;
+size_t DoThiSach::soCanh() const {
+    size_t tong = 0;
+    for (int i = 0; i < (int)danhSachKe_.size(); i++) {
+        tong += danhSachKe_[i].size();
+    }
+    return tong / 2; // Moi canh vo huong duoc dem o ca hai dinh.
 }

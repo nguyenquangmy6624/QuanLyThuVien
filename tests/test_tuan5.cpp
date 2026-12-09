@@ -30,13 +30,13 @@ int main() {
     danhSach.themCuoi(p2);
 
     // Kiem thu Dynamic Array: tu tang suc chua, truy cap, xoa phan tu.
-    MangDong<GiaoDich> lichSu(1);
+    MangDong lichSu(1);
     for (int i = 0; i < 25; ++i) {
         GiaoDich gd = {"GD" + to_string(i), "THEM", "PM", "2026-11-07", "Ghi chu"};
         lichSu.themCuoi(gd);
     }
     assert(lichSu.kichThuoc() == 25);
-    assert(lichSu.sucChua() >= 25);
+    assert(lichSu.sucChuaHienTai() >= 25);
     assert(lichSu[24].maGiaoDich == "GD24");
     assert(lichSu.xoaTai(0));
     assert(lichSu.kichThuoc() == 24);
@@ -53,7 +53,7 @@ int main() {
     assert(phieuDoc[0].maPhieu == "PM001");
 
     vector<GiaoDich> gdGhi;
-    for (size_t i = 0; i < lichSu.kichThuoc(); ++i) gdGhi.push_back(lichSu[i]);
+    for (int i = 0; i < lichSu.kichThuoc(); ++i) gdGhi.push_back(lichSu[i]);
     assert(ghiLichSuGiaoDich(gdGhi, loi, "data/test_lichsu.dat"));
     vector<GiaoDich> gdDoc;
     assert(docLichSuGiaoDich(gdDoc, loi, "data/test_lichsu.dat"));

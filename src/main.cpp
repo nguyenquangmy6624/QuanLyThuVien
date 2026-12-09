@@ -8,18 +8,21 @@
 #include "menu_muontra.h"
 #include "thongke.h"
 #include "goiysach.h"
+#include "menu_tuan8.h"
 
 #include <iostream>
 #include <string>
 
+using namespace std;
+
 namespace {
 void hienThiChuaHoanThanh(const char* tenPhan) {
-    std::cout << "[CHUA HOAN THANH] Phan " << tenPhan << " se duoc xay dung theo checklist cac tuan tiep theo.\n";
+    cout << "[CHUA HOAN THANH] Phan " << tenPhan << " se duoc xay dung theo checklist cac tuan tiep theo.\n";
 }
 
 bool kiemTraQuyenTruocKhiThucThi(VaiTro vaiTro, ChucNang chucNang) {
     if (!coQuyen(vaiTro, chucNang)) {
-        std::cout << "Tu choi truy cap: vai tro " << tenVaiTro(vaiTro) << " khong co quyen cho chuc nang nay.\n";
+        cout << "Tu choi truy cap: vai tro " << tenVaiTro(vaiTro) << " khong co quyen cho chuc nang nay.\n";
         return false;
     }
     return true;
@@ -28,22 +31,22 @@ bool kiemTraQuyenTruocKhiThucThi(VaiTro vaiTro, ChucNang chucNang) {
 
 int main() {
     bool daTaoTaiKhoanMoi = false;
-    std::string loiDuLieu;
+    string loiDuLieu;
     bool daTaoDuLieuMau = false;
     if (!khoiTaoDuLieuMauNeuChuaCo(daTaoDuLieuMau, loiDuLieu)) {
-        std::cerr << "Khong khoi tao duoc du lieu sach/doc gia: " << loiDuLieu << "\n";
+        cerr << "Khong khoi tao duoc du lieu sach/doc gia: " << loiDuLieu << "\n";
         return 1;
     }
     if (daTaoDuLieuMau) {
-        std::cout << "Da tao du lieu sach/doc gia mau trong data/*.dat.\n";
+        cout << "Da tao du lieu sach/doc gia mau trong data/*.dat.\n";
     }
 
     if (!khoiTaoTaiKhoanNeuChuaCo(daTaoTaiKhoanMoi)) {
-        std::cerr << "Khong khoi tao/doc duoc tai khoan trong data/taikhoan.dat.\n";
+        cerr << "Khong khoi tao/doc duoc tai khoan trong data/taikhoan.dat.\n";
         return 1;
     }
     if (daTaoTaiKhoanMoi) {
-        std::cout << "Da tao tai khoan demo lan dau (hay doi mat khau sau khi dang nhap):\n"
+        cout << "Da tao tai khoan demo lan dau (hay doi mat khau sau khi dang nhap):\n"
                   << "  admin / Admin123! (Admin)\n"
                   << "  thuthu / ThuThu123! (Thu thu)\n"
                   << "  docgia / DocGia123! (Doc gia)\n";
@@ -88,16 +91,19 @@ int main() {
                 case 11:
                     if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::TimKiem)) menuGoiYSach();
                     break;
+                case 12:
+                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::TimKiem)) menuDemoCayDoDen();
+                    break;
                 case 9:
                     dangTrongPhien = false;
-                    std::cout << "Da dang xuat.\n";
+                    cout << "Da dang xuat.\n";
                     break;
                 case 0:
                     dangChay = false;
-                    std::cout << "Da thoat chuong trinh.\n";
+                    cout << "Da thoat chuong trinh.\n";
                     break;
                 default:
-                    std::cout << "Lua chon khong hop le. Vui long nhap lai.\n";
+                    cout << "Lua chon khong hop le. Vui long nhap lai.\n";
                     break;
             }
         }

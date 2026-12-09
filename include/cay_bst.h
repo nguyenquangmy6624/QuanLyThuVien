@@ -2,32 +2,37 @@
 #define CAY_BST_H
 
 #include "cacstruct.h"
-#include <cstddef>
 #include <vector>
 
-// Cay BST dung rieng cho thao tac liet ke sach tang dan bang in-order.
+// Moi nut BST luu mot cuon sach.
+struct NutBST {
+    Sach duLieu;
+    NutBST* trai;
+    NutBST* phai;
+};
+
+// BST dung de liet ke danh muc sach tang dan theo ISBN.
 class CayBSTSach {
 private:
-    struct Nut {
-        Sach duLieu;
-        Nut* trai;
-        Nut* phai;
-        explicit Nut(const Sach& sach);
-    };
-    Nut* goc_;
-    std::size_t soLuong_;
-    static void giaiPhong(Nut* nut);
-    static void duyetInOrder(Nut* nut, std::vector<Sach>& ketQua);
-    static void chenTheoTrungVi(CayBSTSach& cay, const std::vector<Sach>& danhSach, std::size_t dau, std::size_t cuoi);
+    NutBST* goc;
+    int soLuong;
+
+    NutBST* themNut(NutBST* nut, Sach sach, bool& themThanhCong);
+    void chenTheoTrungVi(const std::vector<Sach>& danhSach, int dau, int cuoi);
+    void duyetInOrder(NutBST* nut, std::vector<Sach>& ketQua) const;
+    void giaiPhong(NutBST* nut);
+
 public:
     CayBSTSach();
     ~CayBSTSach();
+
     CayBSTSach(const CayBSTSach&) = delete;
     CayBSTSach& operator=(const CayBSTSach&) = delete;
+
     bool them(const Sach& sach);
     void taoTuDanhSach(const std::vector<Sach>& danhSach);
     void duyetInOrder(std::vector<Sach>& ketQua) const;
-    std::size_t kichThuoc() const;
+    int kichThuoc() const;
 };
 
 #endif

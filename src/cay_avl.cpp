@@ -1,164 +1,273 @@
 #include "cay_avl.h"
-
-#include <algorithm>
+#include <iostream>
 
 using namespace std;
 
-CayAVL::Nut::Nut(const Sach& sach)
-    : duLieu(sach), trai(NULL), phai(NULL), chieuCao(1) {}
-
-CayAVL::CayAVL() : goc_(NULL), soLuong_(0) {}
-CayAVL::~CayAVL() { xoaTatCa(); }
-
-int CayAVL::chieuCao(Nut* nut) { return nut == NULL ? 0 : nut->chieuCao; }
-int CayAVL::heSoCanBang(Nut* nut) {
-    return nut == NULL ? 0 : chieuCao(nut->trai) - chieuCao(nut->phai);
+// Khoi tao cay rong.
+CayAVL::CayAVL() {
+    goc = NULL;
+    soLuong = 0;
 }
 
-CayAVL::Nut* CayAVL::quayPhai(Nut* y) {
-    Nut* x = y->trai;
-    Nut* t2 = x->phai;
-    x->phai = y;
-    y->trai = t2;
-    y->chieuCao = 1 + max(chieuCao(y->trai), chieuCao(y->phai));
-    x->chieuCao = 1 + max(chieuCao(x->trai), chieuCao(x->phai));
-    return x;
+// Khi ket thuc, giai phong toan bo cac nut da cap phat.
+CayAVL::~CayAVL() {
+    xoaTatCa();
 }
 
-CayAVL::Nut* CayAVL::quayTrai(Nut* x) {
-    Nut* y = x->phai;
-    Nut* t2 = y->trai;
-    y->trai = x;
-    x->phai = t2;
-    x->chieuCao = 1 + max(chieuCao(x->trai), chieuCao(x->phai));
-    y->chieuCao = 1 + max(chieuCao(y->trai), chieuCao(y->phai));
-    return y;
+// Cay rong co chieu cao bang 0.
+int CayAVL::layChieuCao(NutAVL* nut) {
+    if (nut == NULL) return 0;
+    return nut->chieuCao;
 }
 
-CayAVL::Nut* CayAVL::chenNut(Nut* nut, const Sach& sach, bool& thanhCong) {
+int CayAVL::soLonHon(int a, int b) const {
+    if (a > b) return a;
+    return b;
+}
+
+// He so can bang = chieu cao cay con trai - chieu cao cay con phai.
+int CayAVL::tinhCanBang(NutAVL* nut) {
+    if (nut == NULL) return 0;
+    return layChieuCao(nut->trai) - layChieuCao(nut->phai);
+}
+
+// Quay phai dung cho truong hop mat can bang LL.
+NutAVL* CayAVL::quayPhai(NutAVL* nut) {
+    NutAVL* nutMoi = nut->trai;
+    NutAVL* cayPhu = nutMoi->phai;
+
+    nutMoi->phai = nut;
+    nut->trai = cayPhu;
+
+    nut->chieuCao = 1 + soLonHon(layChieuCao(nut->trai), layChieuCao(nut->phai));
+    nutMoi->chieuCao = 1 + soLonHon(layChieuCao(nutMoi->trai), layChieuCao(nutMoi->phai));
+
+    return nutMoi;
+}
+
+// Quay trai dung cho truong hop mat can bang RR.
+NutAVL* CayAVL::quayTrai(NutAVL* nut) {
+    NutAVL* nutMoi = nut->phai;
+    NutAVL* cayPhu = nutMoi->trai;
+
+    nutMoi->trai = nut;
+    nut->phai = cayPhu;
+
+    nut->chieuCao = 1 + soLonHon(layChieuCao(nut->trai), layChieuCao(nut->phai));
+    nutMoi->chieuCao = 1 + soLonHon(layChieuCao(nutMoi->trai), layChieuCao(nutMoi->phai));
+
+    return nutMoi;
+}
+
+// Them sach vao cay. Neu ISBN da ton tai thi khong them nua.
+NutAVL* CayAVL::themNut(NutAVL* nut, Sach sach, bool& themThanhCong) {
     if (nut == NULL) {
-        thanhCong = true;
-        return new Nut(sach);
+        NutAVL* nutMoi = new NutAVL;
+        nutMoi->duLieu = sach;
+        nutMoi->trai = NULL;
+        nutMoi->phai = NULL;
+        nutMoi->chieuCao = 1;
+        themThanhCong = true;
+        return nutMoi;
     }
-    if (sach.isbn < nut->duLieu.isbn) nut->trai = chenNut(nut->trai, sach, thanhCong);
-    else if (sach.isbn > nut->duLieu.isbn) nut->phai = chenNut(nut->phai, sach, thanhCong);
-    else return nut;
 
-    nut->chieuCao = 1 + max(chieuCao(nut->trai), chieuCao(nut->phai));
-    const int canBang = heSoCanBang(nut);
-    if (canBang > 1 && sach.isbn < nut->trai->duLieu.isbn) return quayPhai(nut);
-    if (canBang < -1 && sach.isbn > nut->phai->duLieu.isbn) return quayTrai(nut);
+    if (sach.isbn < nut->duLieu.isbn) {
+        nut->trai = themNut(nut->trai, sach, themThanhCong);
+    } else if (sach.isbn > nut->duLieu.isbn) {
+        nut->phai = themNut(nut->phai, sach, themThanhCong);
+    } else {
+        // ISBN trung nhau.
+        return nut;
+    }
+
+    // Cap nhat chieu cao sau khi them nut.
+    nut->chieuCao = 1 + soLonHon(layChieuCao(nut->trai), layChieuCao(nut->phai));
+    int canBang = tinhCanBang(nut);
+
+    // Truong hop LL: lech trai va nut moi nam ben trai.
+    if (canBang > 1 && sach.isbn < nut->trai->duLieu.isbn) {
+        return quayPhai(nut);
+    }
+
+    // Truong hop RR: lech phai va nut moi nam ben phai.
+    if (canBang < -1 && sach.isbn > nut->phai->duLieu.isbn) {
+        return quayTrai(nut);
+    }
+
+    // Truong hop LR: lech trai nhung nut moi nam ben phai cua con trai.
     if (canBang > 1 && sach.isbn > nut->trai->duLieu.isbn) {
         nut->trai = quayTrai(nut->trai);
         return quayPhai(nut);
     }
+
+    // Truong hop RL: lech phai nhung nut moi nam ben trai cua con phai.
     if (canBang < -1 && sach.isbn < nut->phai->duLieu.isbn) {
         nut->phai = quayPhai(nut->phai);
         return quayTrai(nut);
     }
+
     return nut;
 }
 
-CayAVL::Nut* CayAVL::timNut(Nut* nut, const string& isbn) {
-    while (nut != NULL) {
-        if (isbn == nut->duLieu.isbn) return nut;
-        nut = isbn < nut->duLieu.isbn ? nut->trai : nut->phai;
-    }
-    return NULL;
-}
-
-CayAVL::Nut* CayAVL::nutNhoNhat(Nut* nut) {
-    while (nut != NULL && nut->trai != NULL) nut = nut->trai;
-    return nut;
-}
-
-CayAVL::Nut* CayAVL::xoaNut(Nut* nut, const string& isbn, bool& daXoa) {
+// Tim sach theo ISBN bang cach di tu goc xuong nhanh trai/phai.
+NutAVL* CayAVL::timNut(NutAVL* nut, string isbn) const {
     if (nut == NULL) return NULL;
-    if (isbn < nut->duLieu.isbn) nut->trai = xoaNut(nut->trai, isbn, daXoa);
-    else if (isbn > nut->duLieu.isbn) nut->phai = xoaNut(nut->phai, isbn, daXoa);
-    else {
-        daXoa = true;
-        if (nut->trai == NULL || nut->phai == NULL) {
-            Nut* con = nut->trai != NULL ? nut->trai : nut->phai;
+    if (isbn == nut->duLieu.isbn) return nut;
+
+    if (isbn < nut->duLieu.isbn) {
+        return timNut(nut->trai, isbn);
+    }
+    return timNut(nut->phai, isbn);
+}
+
+// Tim nut co ISBN nho nhat trong mot cay con.
+NutAVL* CayAVL::timNutNhoNhat(NutAVL* nut) {
+    while (nut != NULL && nut->trai != NULL) {
+        nut = nut->trai;
+    }
+    return nut;
+}
+
+// Xoa sach khoi cay va can bang lai neu can.
+NutAVL* CayAVL::xoaNut(NutAVL* nut, string isbn, bool& xoaThanhCong) {
+    if (nut == NULL) return NULL;
+
+    if (isbn < nut->duLieu.isbn) {
+        nut->trai = xoaNut(nut->trai, isbn, xoaThanhCong);
+    } else if (isbn > nut->duLieu.isbn) {
+        nut->phai = xoaNut(nut->phai, isbn, xoaThanhCong);
+    } else {
+        xoaThanhCong = true;
+
+        // Truong hop nut khong co con trai.
+        if (nut->trai == NULL) {
+            NutAVL* nutCon = nut->phai;
             delete nut;
-            return con;
+            return nutCon;
         }
-        Nut* keTiep = nutNhoNhat(nut->phai);
-        nut->duLieu = keTiep->duLieu;
-        bool boQuaDem = false;
-        nut->phai = xoaNut(nut->phai, keTiep->duLieu.isbn, boQuaDem);
+
+        // Truong hop nut khong co con phai.
+        if (nut->phai == NULL) {
+            NutAVL* nutCon = nut->trai;
+            delete nut;
+            return nutCon;
+        }
+
+        // Truong hop co hai con: lay nut nho nhat ben cay con phai thay the.
+        NutAVL* nutThayThe = timNutNhoNhat(nut->phai);
+        nut->duLieu = nutThayThe->duLieu;
+        bool daXoaNutThayThe = false;
+        nut->phai = xoaNut(nut->phai, nutThayThe->duLieu.isbn, daXoaNutThayThe);
     }
 
     if (nut == NULL) return NULL;
-    nut->chieuCao = 1 + max(chieuCao(nut->trai), chieuCao(nut->phai));
-    const int canBang = heSoCanBang(nut);
-    if (canBang > 1 && heSoCanBang(nut->trai) >= 0) return quayPhai(nut);
-    if (canBang > 1 && heSoCanBang(nut->trai) < 0) {
+
+    // Cap nhat chieu cao va kiem tra can bang sau khi xoa.
+    nut->chieuCao = 1 + soLonHon(layChieuCao(nut->trai), layChieuCao(nut->phai));
+    int canBang = tinhCanBang(nut);
+
+    if (canBang > 1 && tinhCanBang(nut->trai) >= 0) {
+        return quayPhai(nut);
+    }
+    if (canBang > 1 && tinhCanBang(nut->trai) < 0) {
         nut->trai = quayTrai(nut->trai);
         return quayPhai(nut);
     }
-    if (canBang < -1 && heSoCanBang(nut->phai) <= 0) return quayTrai(nut);
-    if (canBang < -1 && heSoCanBang(nut->phai) > 0) {
+    if (canBang < -1 && tinhCanBang(nut->phai) <= 0) {
+        return quayTrai(nut);
+    }
+    if (canBang < -1 && tinhCanBang(nut->phai) > 0) {
         nut->phai = quayPhai(nut->phai);
         return quayTrai(nut);
     }
+
     return nut;
 }
 
-void CayAVL::duyetInOrder(Nut* nut, vector<Sach>& ketQua) {
+// Duyet cay theo thu tu: trai - goc - phai.
+void CayAVL::duyetInOrder(NutAVL* nut, vector<Sach>& danhSach) const {
     if (nut == NULL) return;
-    duyetInOrder(nut->trai, ketQua);
-    ketQua.push_back(nut->duLieu);
-    duyetInOrder(nut->phai, ketQua);
+    duyetInOrder(nut->trai, danhSach);
+    danhSach.push_back(nut->duLieu);
+    duyetInOrder(nut->phai, danhSach);
 }
 
-void CayAVL::giaiPhong(Nut* nut) {
+// Giai phong cac nut theo thu tu hau tu: trai - phai - goc.
+void CayAVL::giaiPhong(NutAVL* nut) {
     if (nut == NULL) return;
     giaiPhong(nut->trai);
     giaiPhong(nut->phai);
     delete nut;
 }
 
-bool CayAVL::kiemTraCanBang(Nut* nut, int& chieuCaoThucTe) {
-    if (nut == NULL) { chieuCaoThucTe = 0; return true; }
-    int caoTrai = 0, caoPhai = 0;
-    if (!kiemTraCanBang(nut->trai, caoTrai) || !kiemTraCanBang(nut->phai, caoPhai)) return false;
-    chieuCaoThucTe = 1 + max(caoTrai, caoPhai);
-    return (caoTrai - caoPhai <= 1 && caoPhai - caoTrai <= 1 && nut->chieuCao == chieuCaoThucTe);
+// Kiem tra cay co can bang va chieu cao luu trong tung nut co dung khong.
+bool CayAVL::kiemTraCanBang(NutAVL* nut, int& chieuCaoThucTe) const {
+    if (nut == NULL) {
+        chieuCaoThucTe = 0;
+        return true;
+    }
+
+    int caoTrai = 0;
+    int caoPhai = 0;
+
+    if (!kiemTraCanBang(nut->trai, caoTrai)) return false;
+    if (!kiemTraCanBang(nut->phai, caoPhai)) return false;
+
+    chieuCaoThucTe = 1 + soLonHon(caoTrai, caoPhai);
+    int lech = caoTrai - caoPhai;
+    if (lech < -1 || lech > 1) return false;
+    if (nut->chieuCao != chieuCaoThucTe) return false;
+
+    return true;
 }
 
 bool CayAVL::them(const Sach& sach) {
-    bool thanhCong = false;
-    goc_ = chenNut(goc_, sach, thanhCong);
-    if (thanhCong) ++soLuong_;
-    return thanhCong;
+    bool themThanhCong = false;
+    goc = themNut(goc, sach, themThanhCong);
+    if (themThanhCong) soLuong++;
+    return themThanhCong;
 }
 
 bool CayAVL::capNhat(const Sach& sach) {
-    Nut* nut = timNut(goc_, sach.isbn);
+    NutAVL* nut = timNut(goc, sach.isbn);
     if (nut == NULL) return false;
     nut->duLieu = sach;
     return true;
 }
 
 bool CayAVL::xoa(const string& isbn) {
-    bool daXoa = false;
-    goc_ = xoaNut(goc_, isbn, daXoa);
-    if (daXoa) --soLuong_;
-    return daXoa;
+    bool xoaThanhCong = false;
+    goc = xoaNut(goc, isbn, xoaThanhCong);
+    if (xoaThanhCong) soLuong--;
+    return xoaThanhCong;
 }
 
 const Sach* CayAVL::timKiem(const string& isbn) const {
-    Nut* nut = timNut(goc_, isbn);
-    return nut == NULL ? NULL : &nut->duLieu;
+    NutAVL* nut = timNut(goc, isbn);
+    if (nut == NULL) return NULL;
+    return &nut->duLieu;
 }
 
-void CayAVL::duyetTangDan(vector<Sach>& ketQua) const {
-    ketQua.clear();
-    duyetInOrder(goc_, ketQua);
+void CayAVL::duyetTangDan(vector<Sach>& danhSach) const {
+    danhSach.clear();
+    duyetInOrder(goc, danhSach);
 }
 
-size_t CayAVL::kichThuoc() const { return soLuong_; }
-bool CayAVL::rong() const { return goc_ == NULL; }
-bool CayAVL::cayCanBang() const { int cao = 0; return kiemTraCanBang(goc_, cao); }
-void CayAVL::xoaTatCa() { giaiPhong(goc_); goc_ = NULL; soLuong_ = 0; }
+int CayAVL::kichThuoc() const {
+    return soLuong;
+}
+
+bool CayAVL::rong() const {
+    return goc == NULL;
+}
+
+bool CayAVL::cayCanBang() const {
+    int chieuCaoThucTe = 0;
+    return kiemTraCanBang(goc, chieuCaoThucTe);
+}
+
+void CayAVL::xoaTatCa() {
+    giaiPhong(goc);
+    goc = NULL;
+    soLuong = 0;
+}
