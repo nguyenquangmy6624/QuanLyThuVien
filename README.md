@@ -163,7 +163,6 @@ Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là t
 - [`docs/sodolop.png`](docs/sodolop.png): Sơ đồ thiết kế.
 - [`docs/SRS.md`](docs/SRS.md): Bản SRS dạng Markdown.
 - [`docs/Design.md`](docs/Design.md): Bản thiết kế dạng Markdown.
-- [`docs/huongdansudung_dangnhap_csv.md`](docs/huongdansudung_dangnhap_csv.md): Hướng dẫn đăng nhập, phân quyền và xuất CSV.
 - [`docs/ThietKe_CTDTuan3_5.md`](docs/ThietKe_CTDTuan3_5.md): Thiết kế các CTDL Tuần 3–5.
 - [`docs/ThietKe_Tuan6_7.md`](docs/ThietKe_Tuan6_7.md): Nghiệp vụ mượn-trả, quy tắc tính phạt, Graph BFS/DFS và thống kê Tuần 6–7.
 - [`docs/sodotuan6_7.png`](docs/sodotuan6_7.png): Sơ đồ luồng mượn/trả, gợi ý sách và thống kê.
