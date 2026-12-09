@@ -1,0 +1,51 @@
+﻿ISBN,Ten sach,Tac gia,The loai,Nam xuat ban,So luong tong,So luong con
+9786040000019,The C Programming Language,Brian W. Kernighan,Lap trinh,2010,4,4
+9786040000026,C++ Primer,Stanley B. Lippman,Lap trinh,2011,5,5
+9786040000033,Clean Code,Robert C. Martin,Ky thuat phan mem,2012,6,6
+9786040000040,Code Complete,Steve McConnell,Ky thuat phan mem,2013,7,7
+9786040000057,Introduction to Algorithms,Thomas H. Cormen,Cau truc du lieu,2014,8,8
+9786040000064,Data Structures and Algorithms in C++,Michael T. Goodrich,Cau truc du lieu,2015,4,4
+9786040000071,Algorithms in C,Robert Sedgewick,Cau truc du lieu,2016,5,5
+9786040000088,Programming Principles and Practice Using C++,Bjarne Stroustrup,Lap trinh,2017,6,6
+9786040000095,Effective C++,Scott Meyers,Lap trinh,2018,7,7
+9786040000101,The C++ Programming Language,Bjarne Stroustrup,Lap trinh,2019,8,8
+9786040000118,Operating System Concepts,Abraham Silberschatz,He dieu hanh,2020,4,3
+9786040000125,Modern Operating Systems,Andrew S. Tanenbaum,He dieu hanh,2021,5,4
+9786040000132,Computer Networks,Andrew S. Tanenbaum,Mang may tinh,2022,6,5
+9786040000149,TCP IP Illustrated,W. Richard Stevens,Mang may tinh,2023,7,6
+9786040000156,Database System Concepts,Abraham Silberschatz,Co so du lieu,2024,8,7
+9786040000163,Fundamentals of Database Systems,Ramez Elmasri,Co so du lieu,2010,4,3
+9786040000170,Design Patterns,Erich Gamma,Ky thuat phan mem,2011,5,4
+9786040000187,Refactoring,Martin Fowler,Ky thuat phan mem,2012,6,5
+9786040000194,Software Engineering,Ian Sommerville,Ky thuat phan mem,2013,7,6
+9786040000200,The Pragmatic Programmer,Andrew Hunt,Ky thuat phan mem,2014,8,7
+9786040000217,HTML and CSS,Brian W. Kernighan,Lap trinh Web,2015,4,4
+9786040000224,JavaScript The Good Parts,Stanley B. Lippman,Lap trinh Web,2016,5,5
+9786040000231,Eloquent JavaScript,Robert C. Martin,Lap trinh Web,2017,6,6
+9786040000248,Learning PHP MySQL JavaScript,Steve McConnell,Co so du lieu,2018,7,7
+9786040000255,Learning Python,Thomas H. Cormen,Lap trinh,2019,8,8
+9786040000262,Python Crash Course,Michael T. Goodrich,Lap trinh,2020,4,4
+9786040000279,Artificial Intelligence A Modern Approach,Robert Sedgewick,Tri tue nhan tao,2021,5,5
+9786040000286,Machine Learning,Bjarne Stroustrup,Tri tue nhan tao,2022,6,6
+9786040000293,Deep Learning,Scott Meyers,Tri tue nhan tao,2023,7,7
+9786040000309,Computer Vision,Bjarne Stroustrup,Tri tue nhan tao,2024,8,8
+9786040000316,Computer Organization,Abraham Silberschatz,Phan cung,2010,4,4
+9786040000323,Computer Architecture,Andrew S. Tanenbaum,Phan cung,2011,5,5
+9786040000330,Digital Logic Design,Andrew S. Tanenbaum,Phan cung,2012,6,6
+9786040000347,Discrete Mathematics,W. Richard Stevens,Toan tin,2013,7,7
+9786040000354,Calculus,Abraham Silberschatz,Toan tin,2014,8,8
+9786040000361,Linear Algebra,Ramez Elmasri,Toan tin,2015,4,4
+9786040000378,Probability and Statistics,Erich Gamma,Toan tin,2016,5,5
+9786040000385,Computer Security,Martin Fowler,An ninh mang,2017,6,6
+9786040000392,Cryptography and Network Security,Ian Sommerville,An ninh mang,2018,7,7
+9786040000408,Operating Systems in Depth,Andrew Hunt,He dieu hanh,2019,8,8
+9786040000415,Git Pro,Brian W. Kernighan,Cong cu phat trien,2020,4,4
+9786040000422,Version Control with Git,Stanley B. Lippman,Cong cu phat trien,2021,5,5
+9786040000439,Introduction to Linux,Robert C. Martin,He dieu hanh,2022,6,6
+9786040000446,Linux Command Line and Shell Scripting,Steve McConnell,He dieu hanh,2023,7,7
+9786040000453,Web Application Security,Thomas H. Cormen,An ninh mang,2024,8,8
+9786040000460,Software Testing,Michael T. Goodrich,Kiem thu phan mem,2010,4,4
+9786040000477,Agile Software Development,Robert Sedgewick,Ky thuat phan mem,2011,5,5
+9786040000484,UML Distilled,Bjarne Stroustrup,Phan tich thiet ke,2012,6,6
+9786040000491,Human Computer Interaction,Scott Meyers,Phan tich thiet ke,2013,7,7
+9786040000507,Information Systems,Bjarne Stroustrup,He thong thong tin,2014,8,8

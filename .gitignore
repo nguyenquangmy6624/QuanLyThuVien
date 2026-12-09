@@ -17,3 +17,9 @@ build/
 # Bao cao va CSV sinh ra khi chay
 /data/xuat_*.csv
 /data/baocao_thongke.txt
+
+# Du lieu mau chinh thuc cua do an (can commit de may khac mo len co san data)
+!/data/sach.dat
+!/data/docgia.dat
+!/data/phieumuon.dat
+!/data/lichsugiaodich.dat

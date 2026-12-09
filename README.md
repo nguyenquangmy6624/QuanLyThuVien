@@ -20,7 +20,7 @@ QuanLyThuVien/
 ├── data/          # File .dat, log .txt, CSV và sao lưu
 │   ├── nhatky/
 │   └── saoluu/
-├── docs/          # SRS, Design, sơ đồ và hướng dẫn
+├── docs/          # SRS, Design, sơ đồ và tài liệu thiết kế
 ├── tests/         # Unit tests và test cases
 ├── .vscode/       # Cấu hình VS Code
 ├── Makefile
@@ -71,7 +71,20 @@ QuanLyThuVien/
 - Hạn chế template tổng quát và lambda. Dynamic Array là lớp riêng lưu `GiaoDich`, giúp dễ theo dõi cách cấp phát `new[]`, sao chép và `delete[]`.
 - Dùng `using namespace std;` trong một số file `.cpp` để code ngắn hơn; không dùng trong file `.h`.
 
-## 5. Chức năng mở rộng
+## 5. Du lieu mau kem theo
+
+Du an da kem san bo du lieu de demo va kiem thu:
+- `data/sach.dat`: 50 dau sach.
+- `data/docgia.dat`: 20 doc gia (toan bo thong tin la du lieu gia lap).
+- `data/phieumuon.dat`: 30 phieu muon, gom 20 phieu da tra va 10 phieu dang muon.
+- `data/lichsugiaodich.dat`: 50 ban ghi giao dich (30 luot muon va 20 luot tra).
+- `data/mau_sach.csv`, `data/mau_docgia.csv`, `data/mau_phieumuon.csv`: ban de doc bang Excel.
+
+Trong 10 phieu dang muon co 2 phieu qua han tinh den ngay 09/12/2026 de demo tra sach va tinh tien phat; 8 phieu con lai chua den han. So luong con cua sach da tru tuong ung voi cac phieu dang muon.
+
+**Luu y:** Cac file `.dat` mau duoc dua len GitHub de may khac clone project cung co du lieu demo. File `data/taikhoan.dat` khong duoc dua len Git; chuong trinh tu tao tai khoan demo trong lan chay dau neu chua co file. Sao luu thu muc `data/` neu ban da co du lieu rieng truoc khi thay the.
+
+## 6. Chức năng mở rộng
 
 - Đăng nhập và đổi mật khẩu.
 - Phân quyền theo vai trò **Admin / Thủ thư / Độc giả**.
@@ -88,7 +101,7 @@ QuanLyThuVien/
 
 > Tài khoản demo được tạo khi chưa có `data/taikhoan.dat`: `admin / Admin123!`, `thuthu / ThuThu123!`, `docgia / DocGia123!`. Hãy đổi mật khẩu sau lần đăng nhập đầu tiên. Cơ chế băm mật khẩu hiện tại chỉ nhằm minh họa đồ án, không dùng cho hệ thống thực tế.
 
-## 6. Các mục menu đã triển khai
+## 7. Các mục menu đã triển khai
 
 | Lựa chọn | Chức năng | Trạng thái |
 |---|---|---|
@@ -104,7 +117,7 @@ QuanLyThuVien/
 
 Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là thống kê/báo cáo Tuần 7; mục 11 là gợi ý sách bằng Graph BFS/DFS; mục 12 là demo Cây Đỏ-Đen của Tuần 8. Mục 10 vẫn là demo riêng các CTDL Tuần 5. Sao lưu theo ngày và các phần nâng cao còn lại sẽ được hoàn thiện ở các tuần sau.
 
-## 7. Cấu trúc dữ liệu theo đề bài
+## 8. Cấu trúc dữ liệu theo đề bài
 
 | Cấu trúc dữ liệu | Phạm vi áp dụng |
 |---|---|
@@ -117,7 +130,7 @@ Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là t
 | Cây Đỏ-Đen (Red-Black Tree) | CTDL tự tìm hiểu Tuần 8; demo thêm/tìm/xóa/duyệt, so sánh với AVL |
 | File I/O | Lưu dữ liệu bằng `.dat`, log và báo cáo bằng `.txt` |
 
-## 8. Checklist tiến độ theo tuần
+## 9. Checklist tiến độ theo tuần
 
 Đánh dấu `[x]` khi nội dung đã hoàn thành và được kiểm tra; để `[ ]` nếu chưa hoàn thành.
 
@@ -134,7 +147,7 @@ Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là t
 | **Tuần 9** | [ ] Unit test đầy đủ · [ ] Bảng so sánh · [ ] User manual | Bộ kiểm thử tự động, so sánh độ phức tạp/hiệu năng, hướng dẫn sử dụng |
 | **Tuần 10** | [ ] Báo cáo · [ ] Video · [ ] Slide · [ ] Nộp và ký | Hoàn thiện hồ sơ và sản phẩm nộp cuối kỳ |
 
-## 9. Mục tiêu điểm cộng
+## 10. Mục tiêu điểm cộng
 
 | Yêu cầu điểm cộng | Tiến độ |
 |---|---|
@@ -143,7 +156,7 @@ Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là t
 | Đo hiệu năng chi tiết và biểu đồ | Chưa thực hiện; sẽ bổ sung sau khi có các CTDL để đo |
 | Code sạch và unit test tự động | Đã có test ban đầu; cần mở rộng bao phủ các module |
 
-## 10. Tài liệu dự án
+## 11. Tài liệu dự án
 
 - [`docs/SRS.pdf`](docs/SRS.pdf): Đặc tả yêu cầu phần mềm.
 - [`docs/Design.pdf`](docs/Design.pdf): Tài liệu thiết kế.
@@ -153,13 +166,10 @@ Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là t
 - [`docs/huongdansudung_dangnhap_csv.md`](docs/huongdansudung_dangnhap_csv.md): Hướng dẫn đăng nhập, phân quyền và xuất CSV.
 - [`docs/ThietKe_CTDTuan3_5.md`](docs/ThietKe_CTDTuan3_5.md): Thiết kế các CTDL Tuần 3–5.
 - [`docs/ThietKe_Tuan6_7.md`](docs/ThietKe_Tuan6_7.md): Nghiệp vụ mượn-trả, quy tắc tính phạt, Graph BFS/DFS và thống kê Tuần 6–7.
-- [`docs/HuongDan_Code_CoBan_Tuan1_7.md`](docs/HuongDan_Code_CoBan_Tuan1_7.md): Hướng dẫn đọc code theo từng tuần, dành cho sinh viên năm 2–3.
-- [`docs/HuongDan_Code_CoBan_Tuan1_7.pdf`](docs/HuongDan_Code_CoBan_Tuan1_7.pdf): Bản PDF của hướng dẫn đọc code cơ bản Tuần 1–7.
 - [`docs/sodotuan6_7.png`](docs/sodotuan6_7.png): Sơ đồ luồng mượn/trả, gợi ý sách và thống kê.
 - [`docs/ThietKe_Tuan8.md`](docs/ThietKe_Tuan8.md): Định nghĩa, nguyên lý, độ phức tạp và so sánh Cây Đỏ-Đen với AVL.
 - [`docs/ThietKe_Tuan8.pdf`](docs/ThietKe_Tuan8.pdf): Bản PDF tài liệu thiết kế Tuần 8.
 - [`docs/Demo_Tuan8.md`](docs/Demo_Tuan8.md): Các bước demo Cây Đỏ-Đen từ menu chính.
-- [`docs/HuongDan_Code_Tuan8.md`](docs/HuongDan_Code_Tuan8.md): Giải thích code Red-Black Tree và câu hỏi bảo vệ thường gặp.
 
 ---
 
