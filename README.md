@@ -1,5 +1,6 @@
 # QuanLyThuVien — Đồ án C++ quản lý thư viện
-
+**Sinh viên thực hiện:** Nguyễn Quang Mỹ  
+**Giảng viên hướng dẫn:** Lương An Vinh
 Ứng dụng quản lý thư viện viết bằng **C++11 trở lên**, giao diện console menu. Dự án được thực hiện theo checklist 10 tuần dưới sự hướng dẫn của giảng viên.
 
 ## 1. Mục tiêu và ràng buộc
@@ -79,17 +80,17 @@ QuanLyThuVien/
 - Hạn chế template tổng quát và lambda. Dynamic Array là lớp riêng lưu `GiaoDich`, giúp dễ theo dõi cách cấp phát `new[]`, sao chép và `delete[]`.
 - Dùng `using namespace std;` trong một số file `.cpp` để code ngắn hơn; không dùng trong file `.h`.
 
-## 5. Du lieu mau kem theo
+## 5. Dữ liệu mẫu kèm theo
 
-Du an da kem san bo du lieu de demo va kiem thu:
-- `data/sach.dat`: 50 dau sach.
-- `data/docgia.dat`: 20 doc gia (toan bo thong tin la du lieu gia lap).
-- `data/phieumuon.dat`: 30 phieu muon, gom 20 phieu da tra va 10 phieu dang muon.
-- `data/lichsugiaodich.dat`: 50 ban ghi giao dich (30 luot muon va 20 luot tra).
+Dự án đã kèm theo toàn bộ dữ liệu và demo sẵn : 
+- `data/sach.dat`: 50 đầu sách.
+- `data/docgia.dat`: 20 đọc giả (tất cả thông tin là dữ liệu giả).
+- `data/phieumuon.dat`: 30 phiếu mượn, gom 20 phiếu đã trả và 10 phiếu đang mượn.
+- `data/lichsugiaodich.dat`: 50 bản ghi giao dịch (30 lượt mượn và 20 lượt trả).
 
-Trong 10 phieu dang muon co 2 phieu qua han tinh den ngay 09/12/2026 de demo tra sach va tinh tien phat; 8 phieu con lai chua den han. So luong con cua sach da tru tuong ung voi cac phieu dang muon.
+Trong 10 phiếu đang mượn có 2 phiếu quá hạn tính đến ngày 09/12/2026 để minh họa chức năng trả sách và tính tiền phạt; 8 phiếu còn lại chưa đến hạn. Số lượng sách còn trong kho đã được trừ tương ứng với các phiếu đang mượn.
 
-**Luu y:** Cac file `.dat` mau duoc dua len GitHub de may khac clone project cung co du lieu demo. File `data/taikhoan.dat` khong duoc dua len Git; chuong trinh tu tao tai khoan demo trong lan chay dau neu chua co file. Sao luu thu muc `data/` neu ban da co du lieu rieng truoc khi thay the.
+**Lưu ý:** Các tệp `.dat` mẫu được đưa lên GitHub để máy khác khi tải dự án cũng có dữ liệu minh họa. Tệp `data/taikhoan.dat` không được đưa lên Git; chương trình sẽ tự tạo tài khoản mẫu trong lần chạy đầu tiên nếu tệp này chưa tồn tại. Hãy sao lưu thư mục `data/` nếu bạn đã có dữ liệu riêng trước khi thay thế.
 
 ## 6. Chức năng mở rộng
 
