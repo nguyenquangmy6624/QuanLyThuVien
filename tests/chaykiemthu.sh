@@ -18,4 +18,6 @@ g++ $CXXFLAGS tests/test_tuan8.cpp src/cay_do_den.cpp -o build/test_tuan8
 ./build/test_tuan8
 g++ $CXXFLAGS tests/test_du_lieu_mau.cpp src/luutru.cpp -o build/test_du_lieu_mau
 ./build/test_du_lieu_mau
-echo "TAT CA KIEM THU DA DAT."
+g++ $CXXFLAGS tests/test_tuan9.cpp src/cay_avl.cpp src/cay_do_den.cpp src/bangbam_docgia.cpp src/phanquyen.cpp -o build/test_tuan9
+./build/test_tuan9
+echo "TAT CA KIEM THU TU TINH NANG DEN TUAN 9 DA DAT."

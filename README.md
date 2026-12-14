@@ -65,6 +65,14 @@ QuanLyThuVien/
    bash tests/chaykiemthu.sh
    ```
 
+6. Chạy benchmark Tuần 9 trên Windows:
+
+   ```powershell
+   .\tests\benchmark_tuan9.bat 10000
+   ```
+
+   Trên Linux/Git Bash: `bash tests/benchmark_tuan9.sh 10000`. Kết quả được ghi vào `data/ketqua_benchmark_tuan9.csv`.
+
 ## 4. Phong cách code
 - Code được viết theo mức sinh viên CNTT năm 2–3: `struct`, con trỏ, hàm, vòng lặp và `if/else`.
 - Có chú thích tiếng Việt không dấu ở các đoạn thuật toán quan trọng.
@@ -114,7 +122,7 @@ Trong 10 phieu dang muon co 2 phieu qua han tinh den ngay 09/12/2026 de demo tra
 | 11 | Gợi ý sách cùng thể loại bằng Graph BFS/DFS | Đã triển khai |
 | 12 | Demo Cây Đỏ-Đen: thêm, tìm, xóa, duyệt và kiểm tra tính chất màu | Đã triển khai Tuần 8 |
 
-Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là thống kê/báo cáo Tuần 7; mục 11 là gợi ý sách bằng Graph BFS/DFS; mục 12 là demo Cây Đỏ-Đen của Tuần 8. Các CTDL Tuần 5 (LinkedList, Dynamic Array và File I/O) vẫn được giữ và sử dụng trong nghiệp vụ mượn-trả/lịch sử giao dịch, đồng thời được kiểm thử riêng bằng `tests/test_tuan5.cpp`; chỉ bỏ menu demo riêng của Tuần 5 để tránh trùng chức năng. Sao lưu theo ngày và các phần nâng cao còn lại sẽ được hoàn thiện ở các tuần sau.
+Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là thống kê/báo cáo Tuần 7; mục 11 là gợi ý sách bằng Graph BFS/DFS; mục 12 là demo Cây Đỏ-Đen của Tuần 8. Các CTDL Tuần 5 (LinkedList, Dynamic Array và File I/O) vẫn được giữ và sử dụng trong nghiệp vụ mượn-trả/lịch sử giao dịch, đồng thời được kiểm thử riêng bằng `tests/test_tuan5.cpp`; chỉ bỏ menu demo riêng của Tuần 5 để tránh trùng chức năng. Sao lưu theo ngày và các phần nâng cao còn lại được ghi nhận riêng trong kế hoạch hoàn thiện.
 
 ## 8. Cấu trúc dữ liệu theo đề bài
 
@@ -143,19 +151,30 @@ Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là t
 | **Tuần 6** | [x] Mượn sách · [x] Trả sách · [x] Tính phạt | `src/menu_muontra.cpp`, `src/nghiepvu_muontra.cpp`, `tests/test_tuan6.cpp` |
 | **Tuần 7** | [x] Graph · [x] BFS/DFS · [x] Thống kê Top 10 | `src/dothi_sach.cpp`, `src/thongke.cpp`, `src/goiysach.cpp`, `tests/test_tuan7.cpp` |
 | **Tuần 8** | [x] CTDL mới tự tìm hiểu: Cây Đỏ-Đen · [x] Tích hợp menu · [x] Demo | `include/cay_do_den.h`, `src/cay_do_den.cpp`, `src/menu_tuan8.cpp`, `tests/test_tuan8.cpp`, `docs/ThietKe_Tuan8.pdf` |
-| **Tuần 9** | [ ] Unit test đầy đủ · [ ] Bảng so sánh · [ ] User manual | Bộ kiểm thử tự động, so sánh độ phức tạp/hiệu năng, hướng dẫn sử dụng |
+| **Tuần 9** | [x] Unit test mở rộng · [x] Bảng so sánh · [x] User manual | `tests/test_tuan9.cpp`, `tests/benchmark_tuan9.cpp`, `docs/BangSoSanh_CTDL_Tuan9.md`, `docs/HuongDanSuDung.md` |
 | **Tuần 10** | [ ] Báo cáo · [ ] Video · [ ] Slide · [ ] Nộp và ký | Hoàn thiện hồ sơ và sản phẩm nộp cuối kỳ |
 
-## 10. Mục tiêu điểm cộng
+## 10. Tài liệu và kiểm thử Tuần 9
+
+- `tests/test_tuan9.cpp`: kiểm thử mở rộng, đối chiếu kết quả AVL/Red-Black, kiểm tra Hash Table và phân quyền.
+- `tests/chaykiemthu.bat` / `tests/chaykiemthu.sh`: chạy toàn bộ bộ kiểm thử từ tính năng đăng nhập/CSV đến Tuần 9.
+- `tests/benchmark_tuan9.cpp`: đo thời gian thêm và tìm kiếm của AVL, Red-Black Tree và Hash Table.
+- `tests/benchmark_tuan9.bat` / `tests/benchmark_tuan9.sh`: chạy benchmark; kết quả xuất ra `data/ketqua_benchmark_tuan9.csv`.
+- `docs/BangSoSanh_CTDL_Tuan9.md`: bảng so sánh độ phức tạp và nhận xét.
+- `docs/HuongDanSuDung.md`: hướng dẫn biên dịch, chạy, đăng nhập, chức năng, dữ liệu, kiểm thử và benchmark.
+
+**Lưu ý:** thời gian benchmark thay đổi theo máy, compiler và tải hệ thống. Hãy chạy benchmark trên máy dùng để demo và sử dụng kết quả CSV của máy đó trong báo cáo cuối cùng.
+
+## 11. Mục tiêu điểm cộng
 
 | Yêu cầu điểm cộng | Tiến độ |
 |---|---|
 | Đăng nhập và phân quyền | Đã có phiên bản ban đầu |
 | Xuất báo cáo CSV | Đã có phiên bản ban đầu |
-| Đo hiệu năng chi tiết và biểu đồ | Chưa thực hiện; sẽ bổ sung sau khi có các CTDL để đo |
-| Code sạch và unit test tự động | Đã có test ban đầu; cần mở rộng bao phủ các module |
+| Đo hiệu năng chi tiết | Đã có benchmark AVL/Red-Black/Hash Table; chạy trên máy demo để lấy số liệu riêng |
+| Code sạch và unit test tự động | Đã có bộ test tự động đến Tuần 9; tiếp tục rà soát trước khi nộp |
 
-## 11. Tài liệu dự án
+## 12. Tài liệu dự án
 
 - [`docs/SRS.pdf`](docs/SRS.pdf): Đặc tả yêu cầu phần mềm.
 - [`docs/Design.pdf`](docs/Design.pdf): Tài liệu thiết kế.
