@@ -15,10 +15,6 @@
 using namespace std;
 
 namespace {
-void hienThiChuaHoanThanh(const char* tenPhan) {
-    cout << "[CHUA HOAN THANH] Phan " << tenPhan << " se duoc xay dung theo checklist cac tuan tiep theo.\n";
-}
-
 bool kiemTraQuyenTruocKhiThucThi(VaiTro vaiTro, ChucNang chucNang) {
     if (!coQuyen(vaiTro, chucNang)) {
         cout << "Tu choi truy cap: vai tro " << tenVaiTro(vaiTro) << " khong co quyen cho chuc nang nay.\n";
@@ -76,7 +72,11 @@ int main() {
                     if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::TimKiem)) menuTimKiemSach();
                     break;
                 case 6:
-                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::LuuTru)) hienThiChuaHoanThanh("luu tru va sao luu");
+                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::LuuTru)) {
+                        string loiSaoLuu;
+                        if (saoLuuDuLieuTheoNgay(loiSaoLuu)) cout << loiSaoLuu << "\n";
+                        else cout << "Sao luu that bai: " << loiSaoLuu << "\n";
+                    }
                     break;
                 case 7:
                     if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::XuatCSV)) menuXuatCSV();

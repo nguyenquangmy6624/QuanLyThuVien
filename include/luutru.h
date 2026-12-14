@@ -27,4 +27,7 @@ bool ghiNhatKy(const std::string& noiDung, std::string& loi,
 // Tao file .dat mau neu chua co. Khong ghi de len file da ton tai.
 bool khoiTaoDuLieuMauNeuChuaCo(bool& daTaoMoi, std::string& loi);
 
+// Sao luu cac tep du lieu quan trong vao data/saoluu theo ngay hien tai.
+bool saoLuuDuLieuTheoNgay(std::string& loi);
+
 #endif

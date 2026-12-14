@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <fstream>
 #include <limits>
+#include <ctime>
 
 using namespace std;
 
@@ -234,5 +235,67 @@ bool ghiNhatKy(const string& noiDung, string& loi, const string& duongDan) {
     out << noiDung << '\n';
     if (!out) { loi = "Khong ghi duoc tep nhat ky."; return false; }
     loi.clear();
+    return true;
+}
+
+
+bool saoLuuDuLieuTheoNgay(string& loi) {
+    time_t bayGio = time(NULL);
+    tm* ngay = localtime(&bayGio);
+    if (ngay == NULL) {
+        loi = "Khong lay duoc ngay hien tai de sao luu.";
+        return false;
+    }
+
+    char ngayThang[16];
+    strftime(ngayThang, sizeof(ngayThang), "%Y%m%d", ngay);
+
+    const char* tenTep[] = {
+        "sach.dat", "docgia.dat", "phieumuon.dat",
+        "lichsugiaodich.dat", "taikhoan.dat"
+    };
+    int soTepDaSaoLuu = 0;
+
+    for (int i = 0; i < 5; ++i) {
+        ifstream tepGoc((string("data/") + tenTep[i]).c_str(), ios::binary);
+        if (!tepGoc) {
+            if (i == 4) continue; // Tep tai khoan co the chua duoc tao.
+            loi = string("Khong mo duoc tep du lieu ") + tenTep[i] + ".";
+            return false;
+        }
+
+        string tenBanSao = string("data/saoluu/") + tenTep[i];
+        size_t viTri = tenBanSao.find(".dat");
+        tenBanSao.insert(viTri, string("_") + ngayThang);
+
+        ofstream tepDich(tenBanSao.c_str(), ios::binary | ios::trunc);
+        if (!tepDich) {
+            loi = "Khong tao duoc tep sao luu trong data/saoluu/.";
+            return false;
+        }
+
+        char boDem[4096];
+        while (tepGoc) {
+            tepGoc.read(boDem, sizeof(boDem));
+            streamsize soByte = tepGoc.gcount();
+            if (soByte > 0) tepDich.write(boDem, soByte);
+        }
+        if (!tepGoc.eof() || !tepDich) {
+            loi = string("Loi khi sao luu tep ") + tenTep[i] + ".";
+            return false;
+        }
+        tepDich.close();
+        if (!tepDich) {
+            loi = string("Khong ghi hoan tat tep sao luu ") + tenTep[i] + ".";
+            return false;
+        }
+        ++soTepDaSaoLuu;
+    }
+
+    if (soTepDaSaoLuu == 0) {
+        loi = "Khong co tep nao duoc sao luu.";
+        return false;
+    }
+    loi = string("Da sao luu ") + to_string(soTepDaSaoLuu) + " tep vao data/saoluu/ (" + ngayThang + ").";
     return true;
 }

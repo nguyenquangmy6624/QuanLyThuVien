@@ -41,7 +41,7 @@ Chương trình có các vai trò được khai báo trong module phân quyền:
 - **Thủ thư:** thực hiện nghiệp vụ thư viện, thống kê và xuất CSV; không có quyền thao tác lưu trữ trực tiếp.
 - **Độc giả:** chỉ được tra cứu sách.
 
-Tài khoản và mật khẩu mẫu (nếu có) phải xem trong dữ liệu/tệp xác thực hiện hành của project; không tự ý thay đổi file tài khoản khi chưa sao lưu.
+Nếu chạy lần đầu và chưa có `data/taikhoan.dat`, chương trình tự tạo tài khoản demo: `admin / Admin123!`, `thuthu / ThuThu123!`, `docgia / DocGia123!`. Hãy đổi mật khẩu sau khi đăng nhập lần đầu. File tài khoản không được đưa lên Git.
 
 ## 5. Các nhóm chức năng chính
 
@@ -50,8 +50,9 @@ Tài khoản và mật khẩu mẫu (nếu có) phải xem trong dữ liệu/t�
 3. **Mượn – trả sách:** lập phiếu mượn, kiểm tra độc giả/sách/ngày/số lượng, trả sách và tính phạt quá hạn.
 4. **Thống kê – báo cáo:** thống kê theo tháng, thể loại, độc giả; xem Top 10 sách/độc giả và xuất báo cáo.
 5. **Gợi ý sách:** tìm sách cùng thể loại bằng BFS/DFS và chức năng liên quan được tích hợp trong menu.
-6. **Cây Đỏ-Đen:** mở phần demo cấu trúc dữ liệu tuần 8 để thêm, tìm, xóa và duyệt cây.
-7. **Xuất CSV:** xuất dữ liệu được phép theo vai trò đăng nhập.
+6. **Lưu trữ và sao lưu:** Admin chọn menu 6 để sao lưu các file `.dat` theo ngày vào `data/saoluu/`.
+7. **Cây Đỏ-Đen:** mở mục 12 để thêm, tìm, xóa, duyệt cây và kiểm tra tính chất cân bằng.
+8. **Xuất CSV:** xuất dữ liệu được phép theo vai trò đăng nhập.
 
 Tên và số thứ tự menu có thể thay đổi theo phiên bản; hãy đọc lựa chọn hiển thị trực tiếp trên Console.
 
@@ -59,7 +60,8 @@ Tên và số thứ tự menu có thể thay đổi theo phiên bản; hãy đ�
 
 - File `.dat` nằm trong thư mục `data/` là dữ liệu lưu trữ của chương trình.
 - Log và báo cáo văn bản được ghi trong các thư mục/tệp tương ứng dưới `data/`.
-- Thư mục `data/saoluu/` dùng lưu bản sao lưu theo chức năng được tích hợp.
+- Admin chọn menu `6. Luu tru va sao luu du lieu` để sao lưu. File được tạo trong `data/saoluu/` với hậu tố ngày, ví dụ `sach_20261214.dat`.
+- Bản sao lưu gồm sách, độc giả, phiếu mượn, lịch sử giao dịch và file tài khoản nếu file tài khoản tồn tại.
 - Trước khi thử nghiệm thêm/xóa hàng loạt, hãy sao chép thư mục `data/` sang nơi khác.
 
 Không xóa hoặc sửa trực tiếp file `.dat` khi chương trình đang chạy.
@@ -72,7 +74,7 @@ Tại Terminal PowerShell:
 .\tests\chaykiemthu.bat
 ```
 
-Khi tất cả kiểm thử thành công, cuối màn hình hiển thị `TAT CA KIEM THU DA DAT.`. Nếu một test thất bại, ghi lại tên test và thông báo lỗi trước khi sửa mã nguồn.
+Khi tất cả kiểm thử thành công, cuối màn hình hiển thị `TAT CA KIEM THU TU TINH NANG DEN TUAN 9 DA DAT.`. Bộ test cũng kiểm tra sao lưu dữ liệu theo ngày. Nếu một test thất bại, ghi lại tên test và thông báo lỗi trước khi sửa mã nguồn.
 
 ## 8. Đo hiệu năng và bảng so sánh
 

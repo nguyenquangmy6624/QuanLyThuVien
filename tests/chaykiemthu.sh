@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -e
-mkdir -p build data
+mkdir -p build data/nhatky data/saoluu
 CXXFLAGS="-std=c++11 -Wall -Wextra -pedantic -Iinclude"
 g++ $CXXFLAGS tests/test_tinh_nang.cpp src/phanquyen.cpp src/xuatcsv.cpp src/luutru.cpp -o build/test_tinh_nang
 ./build/test_tinh_nang
@@ -20,4 +20,6 @@ g++ $CXXFLAGS tests/test_du_lieu_mau.cpp src/luutru.cpp -o build/test_du_lieu_ma
 ./build/test_du_lieu_mau
 g++ $CXXFLAGS tests/test_tuan9.cpp src/cay_avl.cpp src/cay_do_den.cpp src/bangbam_docgia.cpp src/phanquyen.cpp -o build/test_tuan9
 ./build/test_tuan9
+g++ $CXXFLAGS tests/test_sao_luu.cpp src/luutru.cpp -o build/test_sao_luu
+./build/test_sao_luu
 echo "TAT CA KIEM THU TU TINH NANG DEN TUAN 9 DA DAT."

@@ -21,7 +21,7 @@ int showMainMenu(VaiTro vaiTro) {
     cout << "8. Doi mat khau\n";
     cout << "9. Dang xuat\n";
     if (coQuyen(vaiTro, ChucNang::TimKiem)) cout << "11. Goi y sach cung the loai (Graph BFS/DFS)\n";
-    if (coQuyen(vaiTro, ChucNang::TimKiem)) cout << "12. Demo CTDL tu tim hieu: Cay Do-Den (Red-Black Tree)\n";
+    if (coQuyen(vaiTro, ChucNang::TimKiem)) cout << "12. Cay Do-Den (Red-Black Tree)\n";
     cout << "0. Thoat chuong trinh\n";
     cout << "--------------------------------------------\n";
     cout << "Nhap lua chon: ";

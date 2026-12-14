@@ -65,7 +65,7 @@ Ca hai deu dam bao chieu cao O(log n). AVL thuong co cay can bang chat hon, nen 
 
 ## 6. Tich hop vao chuong trinh
 
-Them muc menu chinh **12. Demo CTDL tu tim hieu: Cay Do-Den (Red-Black Tree)**.
+Them muc menu chinh **12. Cay Do-Den (Red-Black Tree)**.
 
 Khi mo muc nay:
 
