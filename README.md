@@ -1,6 +1,4 @@
 # QuanLyThuVien — Đồ án C++ quản lý thư viện
-#Sinh viên thực hiện : Nguyễn Quang Mỹ
-#GV hướng dẫn : Lương An Vinh
 
 Ứng dụng quản lý thư viện viết bằng **C++11 trở lên**, giao diện console menu. Dự án được thực hiện theo checklist 10 tuần dưới sự hướng dẫn của giảng viên.
 
