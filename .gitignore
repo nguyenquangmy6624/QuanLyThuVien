@@ -1,0 +1,26 @@
+# Tep bien dich
+build/
+*.exe
+*.o
+*.obj
+*.gch
+
+# Cache VS Code
+.vscode/ipch/
+
+# Du lieu nhap/xuat khi chay chuong trinh (giu cac file .gitkeep)
+/data/*.dat
+/data/test_*.dat
+/data/saoluu/*
+!/data/saoluu/.gitkeep
+/data/nhatky/*.txt
+
+# Bao cao va CSV sinh ra khi chay
+/data/xuat_*.csv
+/data/baocao_thongke.txt
+
+# Du lieu mau chinh thuc cua do an (can commit de may khac mo len co san data)
+!/data/sach.dat
+!/data/docgia.dat
+!/data/phieumuon.dat
+!/data/lichsugiaodich.dat

@@ -1,7 +1,9 @@
 # QuanLyThuVien — Đồ án C++ quản lý thư viện
+
 **Sinh viên thực hiện:** Nguyễn Quang Mỹ  
 **Giảng viên hướng dẫn:** Lương An Vinh
-- Ứng dụng quản lý thư viện viết bằng **C++11 trở lên**, giao diện console menu. Dự án được thực hiện theo checklist 10 tuần dưới sự hướng dẫn của giảng viên.
+
+Ứng dụng quản lý thư viện viết bằng **C++11 trở lên**, giao diện console menu. Dự án được thực hiện theo checklist 10 tuần dưới sự hướng dẫn của giảng viên.
 
 ## 1. Mục tiêu và ràng buộc
 
@@ -82,13 +84,14 @@ QuanLyThuVien/
 
 ## 5. Dữ liệu mẫu kèm theo
 
-Dự án đã kèm theo toàn bộ dữ liệu và demo sẵn : 
+Dự án đã có sẵn bộ dữ liệu mẫu để phục vụ việc chạy thử và kiểm thử:
+
 - `data/sach.dat`: 50 đầu sách.
-- `data/docgia.dat`: 20 đọc giả (tất cả thông tin là dữ liệu giả).
-- `data/phieumuon.dat`: 30 phiếu mượn, gom 20 phiếu đã trả và 10 phiếu đang mượn.
+- `data/docgia.dat`: 20 độc giả (toàn bộ thông tin đều là dữ liệu giả lập).
+- `data/phieumuon.dat`: 30 phiếu mượn, gồm 20 phiếu đã trả và 10 phiếu đang mượn.
 - `data/lichsugiaodich.dat`: 50 bản ghi giao dịch (30 lượt mượn và 20 lượt trả).
 
-Trong 10 phiếu đang mượn có 2 phiếu quá hạn tính đến ngày 09/12/2026 để minh họa chức năng trả sách và tính tiền phạt; 8 phiếu còn lại chưa đến hạn. Số lượng sách còn trong kho đã được trừ tương ứng với các phiếu đang mượn.
+Trong 10 phiếu đang mượn, có 9 phiếu đã quá hạn và 1 phiếu có ngày hẹn trả 22/12/2026 (tính đến ngày 21/12/2026). Dữ liệu này dùng để minh họa chức năng trả sách và tính tiền phạt. Số lượng sách còn trong kho đã được trừ tương ứng với các phiếu đang mượn.
 
 **Lưu ý:** Các tệp `.dat` mẫu được đưa lên GitHub để máy khác khi tải dự án cũng có dữ liệu minh họa. Tệp `data/taikhoan.dat` không được đưa lên Git; chương trình sẽ tự tạo tài khoản mẫu trong lần chạy đầu tiên nếu tệp này chưa tồn tại. Hãy sao lưu thư mục `data/` nếu bạn đã có dữ liệu riêng trước khi thay thế.
 
@@ -102,13 +105,13 @@ Trong 10 phiếu đang mượn có 2 phiếu quá hạn tính đến ngày 09/12
 - Có LinkedList tự cài đặt quản lý danh sách phiếu mượn, Dynamic Array tự cài đặt lưu lịch sử giao dịch.
 - Nghiệp vụ mượn/trả: kiểm tra độc giả, ISBN, tồn kho, giới hạn số phiếu đang mượn; cập nhật tồn kho và tính phạt quá hạn.
 - Đồ thị danh sách kề liên kết các sách cùng thể loại, hỗ trợ gợi ý bằng BFS/DFS.
-- Cây Đỏ-Đen (Red-Black Tree) tự cài đặt từ đầu, dùng làm chỉ mục thử nghiệm và demo so sánh với AVL.
+- Cây Đỏ-Đen (Red-Black Tree) tự cài đặt từ đầu, dùng làm cấu trúc bổ sung để thao tác và so sánh với AVL.
 - Thống kê lượt mượn theo tháng/thể loại/độc giả, Top 10 sách và độc giả; xuất báo cáo TXT.
 - Đọc/ghi file nhị phân `.dat` cho sách, độc giả, phiếu mượn và lịch sử giao dịch; ghi log `.txt`.
 - Sao lưu các file dữ liệu quan trọng theo ngày vào `data/saoluu/` bằng menu 6 (chỉ Admin được sử dụng).
 - Unit test tự động cho đăng nhập/quyền và CSV, AVL/BST, Hash Table, LinkedList, Dynamic Array, File I/O, nghiệp vụ mượn/trả, tính phạt, Graph BFS/DFS và tổng hợp thống kê.
 
-> Tài khoản demo được tạo khi chưa có `data/taikhoan.dat`: `admin / Admin123!`, `thuthu / ThuThu123!`, `docgia / DocGia123!`. Hãy đổi mật khẩu sau lần đăng nhập đầu tiên. Cơ chế băm mật khẩu hiện tại chỉ nhằm minh họa đồ án, không dùng cho hệ thống thực tế.
+> Tài khoản demo được tự tạo khi chưa có `data/taikhoan.dat`: `admin / Admin123!`, `thuthu / ThuThu123!`, `docgia / DocGia123!`. Tệp tài khoản không được đóng gói để mỗi máy tự tạo tài khoản ban đầu. Hãy đổi mật khẩu sau lần đăng nhập đầu tiên. Cơ chế băm mật khẩu hiện tại chỉ nhằm minh họa đồ án, không dùng cho hệ thống thực tế.
 
 ## 7. Các mục menu đã triển khai
 
@@ -124,7 +127,7 @@ Trong 10 phiếu đang mượn có 2 phiếu quá hạn tính đến ngày 09/12
 | 11 | Gợi ý sách cùng thể loại bằng Graph BFS/DFS | Đã triển khai |
 | 12 | Cây Đỏ-Đen: thêm, tìm, xóa, duyệt và kiểm tra tính chất màu | Đã triển khai Tuần 8 |
 
-Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là thống kê/báo cáo Tuần 7; mục 11 là gợi ý sách bằng Graph BFS/DFS; mục 12 là phần thao tác và minh họa Cây Đỏ-Đen của Tuần 8. Các CTDL Tuần 5 (LinkedList, Dynamic Array và File I/O) vẫn được giữ và sử dụng trong nghiệp vụ mượn-trả/lịch sử giao dịch, đồng thời được kiểm thử riêng bằng `tests/test_tuan5.cpp`; chỉ bỏ menu minh họa riêng của Tuần 5 để tránh trùng chức năng. Sao lưu theo ngày được thực hiện từ menu 6; các bản sao được đặt tên theo ngày trong `data/saoluu/`.
+Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là thống kê/báo cáo Tuần 7; mục 11 là gợi ý sách bằng Graph BFS/DFS; mục 12 là phần thao tác với Cây Đỏ-Đen của Tuần 8. Các CTDL Tuần 5 (LinkedList, Dynamic Array và File I/O) vẫn được giữ và sử dụng trong nghiệp vụ mượn-trả/lịch sử giao dịch, đồng thời được kiểm thử riêng bằng `tests/test_tuan5.cpp`; chỉ bỏ menu minh họa riêng của Tuần 5 để tránh trùng chức năng. Sao lưu theo ngày được thực hiện từ menu 6; các bản sao được đặt tên theo ngày trong `data/saoluu/`.
 
 ## 8. Cấu trúc dữ liệu theo đề bài
 
@@ -152,7 +155,7 @@ Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là t
 | **Tuần 5** | [x] LinkedList · [x] Dynamic Array · [x] File I/O | `include/danh_sach_phieumuon.h`, `include/mang_dong.h`, `src/mang_dong.cpp`, file `.dat` cho phiếu mượn/lịch sử và `tests/test_tuan5.cpp` |
 | **Tuần 6** | [x] Mượn sách · [x] Trả sách · [x] Tính phạt | `src/menu_muontra.cpp`, `src/nghiepvu_muontra.cpp`, `tests/test_tuan6.cpp` |
 | **Tuần 7** | [x] Graph · [x] BFS/DFS · [x] Thống kê Top 10 | `src/dothi_sach.cpp`, `src/thongke.cpp`, `src/goiysach.cpp`, `tests/test_tuan7.cpp` |
-| **Tuần 8** | [x] CTDL mới tự tìm hiểu: Cây Đỏ-Đen · [x] Tích hợp menu · [x] Demo | `include/cay_do_den.h`, `src/cay_do_den.cpp`, `src/menu_tuan8.cpp`, `tests/test_tuan8.cpp`, `docs/ThietKe_Tuan8.md` |
+| **Tuần 8** | [x] CTDL mới tự tìm hiểu: Cây Đỏ-Đen · [x] Tích hợp menu · [x] Kiểm tra | `include/cay_do_den.h`, `src/cay_do_den.cpp`, `src/menu_tuan8.cpp`, `tests/test_tuan8.cpp`, `docs/ThietKe_Tuan8.md` |
 | **Tuần 9** | [x] Unit test mở rộng · [x] Bảng so sánh · [x] User manual | `tests/test_tuan9.cpp`, `tests/benchmark_tuan9.cpp`, `docs/BangSoSanh_CTDL_Tuan9.md`, `docs/HuongDanSuDung.md` |
 | **Tuần 10** | [ ] Báo cáo · [ ] Video · [ ] Slide · [ ] Nộp và ký | Hoàn thiện hồ sơ và sản phẩm nộp cuối kỳ |
 
@@ -182,8 +185,8 @@ Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là t
 - [`docs/SRS.pdf`](docs/SRS.pdf): Đặc tả yêu cầu phần mềm.
 - [`docs/Design.pdf`](docs/Design.pdf): Tài liệu thiết kế tổng thể.
 - [`docs/sodolop.png`](docs/sodolop.png): Sơ đồ lớp/module.
-- [`docs/ThietKe_Tuan8.md`](docs/ThietKe_Tuan8.md): Giải thích CTDL tự tìm hiểu Red-Black Tree.
+- [`docs/ThietKe_Tuan8.md`](docs/ThietKe_Tuan8.md): Thiết kế và nguyên lý Cây Đỏ-Đen.
 - [`docs/BangSoSanh_CTDL_Tuan9.md`](docs/BangSoSanh_CTDL_Tuan9.md): Bảng so sánh CTDL và ghi chú benchmark.
-- [`docs/HuongDanSuDung.md`](docs/HuongDanSuDung.md): Hướng dẫn cài đặt, chạy và demo.
+- [`docs/HuongDanSuDung.md`](docs/HuongDanSuDung.md): Hướng dẫn cài đặt, đăng nhập, chạy chức năng và kiểm thử.
 
 Các ghi chú thiết kế theo từng tuần, sơ đồ xuất trùng định dạng và tài liệu demo riêng đã được gộp hoặc loại bỏ để tránh lặp nội dung. Checklist tiến độ chính được giữ tại README này.
