@@ -89,10 +89,12 @@ bool DoThiSach::goiYDFS(const string& isbn, vector<Sach>& ketQua) const {
     return true;
 }
 
+// Chuc nang: Tra ve so luong sach (so dinh) trong do thi.
 size_t DoThiSach::soDinh() const {
     return danhSachSach_.size();
 }
 
+// Chuc nang: Dem so canh cua do thi de hien thi thong tin cau truc.
 size_t DoThiSach::soCanh() const {
     size_t tong = 0;
     for (int i = 0; i < (int)danhSachKe_.size(); i++) {

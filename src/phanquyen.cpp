@@ -1,5 +1,6 @@
 #include "phanquyen.h"
 
+// Chuc nang: Tra ve ten de hien thi cua vai tro dang dang nhap.
 const char* tenVaiTro(VaiTro vaiTro) {
     switch (vaiTro) {
         case VaiTro::Admin: return "Admin";
@@ -9,6 +10,7 @@ const char* tenVaiTro(VaiTro vaiTro) {
     }
 }
 
+// Chuc nang: Kiem tra vai tro co duoc phep truy cap chuc nang duoc yeu cau hay khong.
 bool coQuyen(VaiTro vaiTro, ChucNang chucNang) {
     if (vaiTro == VaiTro::Admin) {
         return true;

@@ -19,6 +19,7 @@ string nhapDongDocGia(const string& loiDan) {
     return giaTri;
 }
 
+// Chuc nang: Kiem tra CMND/CCCD co 9 hoac 12 chu so.
 bool cmndHopLe(const string& cmnd) {
     if (cmnd.size() != 9 && cmnd.size() != 12) return false;
     for (string::const_iterator it = cmnd.begin(); it != cmnd.end(); ++it)
@@ -47,6 +48,7 @@ void inDocGia(const DocGia& docGia) {
          << "Loai the: " << docGia.loaiThe << "\n";
 }
 
+// Chuc nang: Doc doc gia tu tep va nap vao Hash Table bang separate chaining.
 bool napBangBam(BangBamDocGia& bang, string& loi) {
     vector<DocGia> danhSach;
     if (!docDanhSachDocGia(danhSach, loi)) return false;
@@ -56,6 +58,7 @@ bool napBangBam(BangBamDocGia& bang, string& loi) {
     return true;
 }
 
+// Chuc nang: Chuyen bang bam ve danh sach, ghi file doc gia va ghi nhat ky.
 bool luuBangBam(const BangBamDocGia& bang, const string& hanhDong, const string& khoa) {
     vector<DocGia> danhSach;
     string loi;
@@ -68,6 +71,7 @@ bool luuBangBam(const BangBamDocGia& bang, const string& hanhDong, const string&
     return true;
 }
 
+// Chuc nang: Dem so phieu chua tra cua mot doc gia de kiem tra rang buoc xoa/sua.
 bool demPhieuDangMuonCuaDocGia(const string& cmndCccd, int& soPhieuDangMuon, string& loi) {
     soPhieuDangMuon = 0;
     ifstream tepPhieu("data/phieumuon.dat", ios::binary);
@@ -80,6 +84,7 @@ bool demPhieuDangMuonCuaDocGia(const string& cmndCccd, int& soPhieuDangMuon, str
     return true;
 }
 
+// Chuc nang: Nhap va kiem tra thong tin doc gia, bao gom CMND/CCCD va loai the.
 bool nhapThongTinDocGia(DocGia& docGia, bool nhapKhoa) {
     if (nhapKhoa) {
         docGia.cmndCccd = nhapDongDocGia("CMND/CCCD (9 hoac 12 chu so): ");
@@ -99,6 +104,7 @@ bool nhapThongTinDocGia(DocGia& docGia, bool nhapKhoa) {
 }
 }
 
+// Chuc nang: Menu them, sua, xoa, tim va thong ke doc gia bang Hash Table.
 void menuQuanLyDocGia() {
     BangBamDocGia bang;
     string loi;

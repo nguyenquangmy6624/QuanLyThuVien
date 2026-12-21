@@ -8,6 +8,7 @@
 
 using namespace std;
 
+// Chuc nang: Xu ly dau phay va dau ngoac kep de mot truong duoc ghi dung dinh dang CSV.
 string chuanHoaTruongCSV(const string& giaTri) {
     bool canQuote = giaTri.find_first_of(",\"\r\n") != string::npos;
     if (!canQuote) return giaTri;
@@ -35,6 +36,7 @@ bool moTepCSV(const string& path, ofstream& out, string& loi) {
 }
 }
 
+// Chuc nang: Doc danh sach sach va xuat thanh tep CSV ma Excel co the doc duoc.
 bool xuatSachCSV(const string& duongDan, string& loi) {
     vector<Sach> sach;
     if (!docDanhSachSach(sach, loi)) return false;
@@ -50,6 +52,7 @@ bool xuatSachCSV(const string& duongDan, string& loi) {
     loi.clear(); return true;
 }
 
+// Chuc nang: Doc danh sach doc gia va xuat thanh tep CSV.
 bool xuatDocGiaCSV(const string& duongDan, string& loi) {
     vector<DocGia> docGia;
     if (!docDanhSachDocGia(docGia, loi)) return false;
@@ -65,6 +68,7 @@ bool xuatDocGiaCSV(const string& duongDan, string& loi) {
     loi.clear(); return true;
 }
 
+// Chuc nang: Hien thi menu cho phep xuat sach, doc gia hoac ca hai danh sach ra CSV.
 void menuXuatCSV() {
     cout << "\n========== XUAT DU LIEU CSV ==========\n";
     cout << "1. Xuat danh muc sach -> data/xuat_sach.csv\n";

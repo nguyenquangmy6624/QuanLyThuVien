@@ -39,6 +39,7 @@ string chuanHoaISBN(const string& isbn) {
     return so;
 }
 
+// Chuc nang: Kiem tra ISBN sau khi bo dau gach va khoang trang; chap nhan ISBN 10 hoac 13 chu so.
 bool isbnHopLe(const string& isbn) {
     const string so = chuanHoaISBN(isbn);
     return so.size() == 10 || so.size() == 13;
@@ -53,6 +54,7 @@ void hienThiSach(const Sach& sach) {
          << "So luong tong/con: " << sach.soLuongTong << "/" << sach.soLuongCon << "\n";
 }
 
+// Chuc nang: Doc sach tu file va dua tung sach vao AVL de quan ly theo ISBN.
 bool napCaySach(CayAVL& cay, string& loi) {
     vector<Sach> danhSach;
     if (!docDanhSachSach(danhSach, loi)) return false;
@@ -62,6 +64,7 @@ bool napCaySach(CayAVL& cay, string& loi) {
     return true;
 }
 
+// Chuc nang: Duyet AVL, ghi lai danh sach sach va ghi nhat ky thao tac.
 bool luuCaySach(const CayAVL& cay, const string& hanhDong, const string& isbn) {
     vector<Sach> danhSach;
     string loi;
@@ -89,6 +92,7 @@ bool demSoPhieuDangMuon(const string& isbn, int& soPhieuDangMuon, string& loi) {
     return true;
 }
 
+// Chuc nang: Nhap va kiem tra cac truong thong tin sach truoc khi them hoac sua.
 bool nhapThongTinSach(Sach& sach, bool nhapISBN) {
     if (nhapISBN) {
         sach.isbn = nhapDong("ISBN (10 hoac 13 chu so, co the co dau -): ");
@@ -113,6 +117,7 @@ bool nhapThongTinSach(Sach& sach, bool nhapISBN) {
     return true;
 }
 
+// Chuc nang: Tao BST tu danh sach sach va in In-order theo ISBN tang dan.
 void inDanhMucBangBST(const vector<Sach>& danhSach) {
     CayBSTSach bst;
     bst.taoTuDanhSach(danhSach);
@@ -128,6 +133,7 @@ void inDanhMucBangBST(const vector<Sach>& danhSach) {
 }
 }
 
+// Chuc nang: Menu them, sua, xoa, tim sach bang AVL va in danh muc bang BST.
 void menuQuanLySach() {
     CayAVL cay;
     string loi;
@@ -194,6 +200,7 @@ void menuQuanLySach() {
 }
 
 
+// Chuc nang: Tim mot cuon sach theo ISBN tu danh sach da nap vao cay AVL.
 void menuTimKiemSach() {
     CayAVL cay;
     string loi;

@@ -60,7 +60,8 @@ int main() {
     assert(gdDoc.size() == 24);
     assert(gdDoc[0].maGiaoDich == "GD1");
 
-    // Kiem thu file log van ban TXT.
+    // Kiem thu file log van ban TXT. Xoa file cu de moi lan chay test deu doc dung dong dau.
+    std::remove("data/test_nhatky.txt");
     assert(ghiNhatKy("TEST_LOG_TUAN5", loi, "data/test_nhatky.txt"));
     ifstream logFile("data/test_nhatky.txt");
     string dongLog;

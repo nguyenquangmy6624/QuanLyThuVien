@@ -13,15 +13,15 @@ Tài liệu mô tả cách chia chương trình thành các module, dữ liệu 
 
 ```text
 QuanLyThuVien/
-├── include/       # Khai bao struct, lop va ham (.h)
-├── src/           # Cai dat cac ham (.cpp)
-├── data/          # File .dat, log .txt, CSV va sao luu
-├── docs/          # SRS, Design, so do va huong dan
-├── tests/         # Chuong trinh kiem thu
-├── .vscode/       # Cau hinh build va test cho VS Code
-├── Makefile
-├── build.bat
-└── README.md
+|-- include/       # Khai bao struct, lop va ham (.h)
+|-- src/           # Cai dat cac ham (.cpp)
+|-- data/          # File .dat, log .txt, CSV va sao luu
+|-- docs/          # SRS, Design, so do va huong dan
+|-- tests/         # Chuong trinh kiem thu
+|-- .vscode/       # Cau hinh build va test cho VS Code
+|-- Makefile
+|-- build.bat
+`-- README.md
 ```
 
 ## 3. Sơ đồ module
@@ -217,20 +217,22 @@ Sơ đồ luồng nghiệp vụ:
 | `tests/test_tuan6.cpp` | Ngày tháng, mượn/trả, tồn kho, giới hạn và tiền phạt |
 | `tests/test_tuan7.cpp` | Đồ thị, BFS/DFS, thống kê và Top 10 |
 | `tests/test_tuan8.cpp` | Cây Đỏ-Đen: thêm, tìm, xóa, In-order và kiểm tra tính chất màu |
+| `tests/test_tuan9.cpp` | Đối chiếu kết quả AVL/Red-Black, mở rộng Hash Table và phân quyền |
+| `tests/test_sao_luu.cpp` | Kiểm tra sao lưu các file dữ liệu theo ngày |
 
 Chạy toàn bộ test trên Windows bằng `tests\\chaykiemthu.bat`; trên Linux/WSL/Git Bash bằng `bash tests/chaykiemthu.sh`.
 
-## 14. Phần chưa hoàn thành
+## 14. Tiến độ và phần còn lại
 
-- Tuần 8: đã chọn Cây Đỏ-Đen (Red-Black Tree) trong danh sách gợi ý của đề bài; AVL vẫn là cây quản lý sách bắt buộc, Cây Đỏ-Đen là cấu trúc bổ sung để demo và so sánh.
-- Tuần 9: cần hoàn thiện user manual, bảng so sánh và đo hiệu năng chi tiết kèm biểu đồ.
-- Tuần 10: báo cáo tổng kết, video, slide và hồ sơ nộp.
-- Sao lưu tự động theo ngày cần được hoàn thiện và kiểm thử riêng.
+- Tuần 8: đã cài đặt Cây Đỏ-Đen từ đầu; AVL vẫn là cây quản lý sách chính, Cây Đỏ-Đen là cấu trúc tự tìm hiểu bổ sung để thao tác và so sánh.
+- Tuần 9: đã có unit test mở rộng, bảng so sánh CTDL, benchmark và User Manual. Cần chạy benchmark lại trên máy Windows dùng để bảo vệ để lấy số liệu thực nghiệm cuối cùng.
+- Tuần 10: đang hoàn thiện báo cáo đồ án, video demo, slide bảo vệ và hồ sơ nộp.
+- Sao lưu dữ liệu theo ngày đã được triển khai trong `src/luutru.cpp` và có kiểm thử riêng.
 
 ## 15. Phong cách code
 
 - Ưu tiên cách viết dễ đọc ở mức sinh viên CNTT năm 2-3: `struct`, con trỏ, hàm riêng, `if/else`, `for`, `while`.
-- Tên biến/hàm rõ nghĩa; có chú thích ở thuật toán AVL, Hash Table, LinkedList, Dynamic Array, BFS/DFS và lưu file.
+- Tên biến/hàm rõ nghĩa; có chú thích `//` ngay trước các hàm xử lý chính để giải thích mục đích và luồng nghiệp vụ khi đọc code.
 - Có thể dùng `using namespace std;` trong file `.cpp` để code gọn; không đặt lệnh này trong file `.h`.
 - Hạn chế template tổng quát, lambda và kỹ thuật nâng cao nếu không cần thiết.
 - Không đơn giản hóa bằng cách thay các CTDL bắt buộc bằng `vector`, `map`, `unordered_map` hoặc thư viện có sẵn.
@@ -238,4 +240,4 @@ Chạy toàn bộ test trên Windows bằng `tests\\chaykiemthu.bat`; trên Linu
 
 ## Bo sung Tuan 8 - Cay Do-Den (Red-Black Tree)
 
-Du an bo sung Cay Do-Den tu cai dat tu dau de lam chi muc thu nghiem cho sach theo ISBN. AVL van la chi muc chinh theo yeu cau bat buoc; Cay Do-Den duoc nap tu cung danh sach sach va co menu demo rieng de so sanh. Xem chi tiet tai [ThietKe_Tuan8.md](ThietKe_Tuan8.md) va [Demo_Tuan8.md](Demo_Tuan8.md).
+Du an bo sung Cay Do-Den tu cai dat tu dau de lam chi muc thu nghiem cho sach theo ISBN. AVL van la chi muc chinh theo yeu cau bat buoc; Cay Do-Den duoc nap tu cung danh sach sach va co muc menu rieng de thao tac va so sanh. Xem chi tiet tai [ThietKe_Tuan8.md](ThietKe_Tuan8.md) va [HuongDanSuDung.md](HuongDanSuDung.md).

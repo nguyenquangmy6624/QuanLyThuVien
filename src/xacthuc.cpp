@@ -23,6 +23,7 @@ struct BanGhiTaiKhoan {
     VaiTro vaiTro;
 };
 
+// Chuc nang: Nhap mat khau va an ky tu khi go tren terminal neu moi truong ho tro.
 string nhapMatKhauAn() {
     string password;
 #ifdef _WIN32
@@ -77,6 +78,7 @@ uint64_t bamMatKhau(const string& username, const string& password) {
     return hash;
 }
 
+// Ham phu: Ghi danh sach tai khoan vao file nhi phan.
 bool ghiDanhSachTaiKhoan(const vector<BanGhiTaiKhoan>& list) {
     ofstream out(FILE_TAI_KHOAN, ios::binary | ios::trunc);
     if (!out) return false;
@@ -95,6 +97,7 @@ bool ghiDanhSachTaiKhoan(const vector<BanGhiTaiKhoan>& list) {
     return true;
 }
 
+// Ham phu: Doc danh sach tai khoan tu file nhi phan.
 bool docDanhSachTaiKhoan(vector<BanGhiTaiKhoan>& list) {
     ifstream in(FILE_TAI_KHOAN, ios::binary);
     if (!in) return false;
@@ -122,6 +125,7 @@ bool docDanhSachTaiKhoan(vector<BanGhiTaiKhoan>& list) {
 }
 }
 
+// Chuc nang: Tao 3 tai khoan mau khi chua co tep tai khoan; neu da co thi doc tep hien tai.
 bool khoiTaoTaiKhoanNeuChuaCo(bool& daTaoMoi) {
     daTaoMoi = false;
     ifstream exists(FILE_TAI_KHOAN, ios::binary);
@@ -140,6 +144,7 @@ bool khoiTaoTaiKhoanNeuChuaCo(bool& daTaoMoi) {
     return true;
 }
 
+// Chuc nang: Kiem tra ten dang nhap va mat khau, gioi han 3 lan thu va tra ve vai tro.
 bool dangNhap(TaiKhoanDangNhap& taiKhoanHienTai) {
     vector<BanGhiTaiKhoan> accounts;
     if (!docDanhSachTaiKhoan(accounts)) {
@@ -169,6 +174,7 @@ bool dangNhap(TaiKhoanDangNhap& taiKhoanHienTai) {
     return false;
 }
 
+// Chuc nang: Kiem tra mat khau cu, xac nhan mat khau moi va ghi lai tep tai khoan.
 bool doiMatKhauTaiKhoan(const TaiKhoanDangNhap& taiKhoanHienTai) {
     vector<BanGhiTaiKhoan> accounts;
     if (!docDanhSachTaiKhoan(accounts)) {

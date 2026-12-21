@@ -2,6 +2,7 @@
 
 using namespace std;
 
+// Chuc nang: Khoi tao cay Do-Den rong.
 CayDoDen::CayDoDen() {
     goc = NULL;
     soLuong = 0;
@@ -332,6 +333,7 @@ bool CayDoDen::them(const Sach& sach) {
     return true;
 }
 
+// Chuc nang: Tim sach theo ISBN trong cay Do-Den.
 const Sach* CayDoDen::timKiem(const string& isbn) const {
     NutDoDen* nut = timNut(isbn);
     if (nut == NULL) return NULL;
@@ -395,6 +397,7 @@ bool CayDoDen::xoa(const string& isbn) {
     return true;
 }
 
+// Chuc nang: Lay sach theo ISBN tang dan bang duyet In-order.
 void CayDoDen::duyetTangDan(vector<Sach>& ketQua) const {
     ketQua.clear();
     duyetInOrder(goc, ketQua);
@@ -410,6 +413,7 @@ bool CayDoDen::kiemTraConTroCha(NutDoDen* nut, NutDoDen* cha) const {
     return kiemTraConTroCha(nut->trai, nut) && kiemTraConTroCha(nut->phai, nut);
 }
 
+// Chuc nang: Kiem tra thu tu ISBN, mau goc, mau cac node va so node Den tren cac nhanh.
 bool CayDoDen::kiemTraCay() const {
     if (goc == NULL) return soLuong == 0;
     if (goc->cha != NULL || goc->mauDo == true) return false;

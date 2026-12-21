@@ -5,6 +5,7 @@
 
 using namespace std;
 
+// Chuc nang: Hien thi cac chuc nang ma vai tro hien tai duoc phep su dung va nhan lua chon.
 int showMainMenu(VaiTro vaiTro) {
     int choice = -1;
     cout << "\n============================================\n";

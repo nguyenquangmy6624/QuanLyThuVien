@@ -17,6 +17,7 @@ bool tepTonTai(const string& path) {
     return file.good();
 }
 
+// Ham phu: Ghi do dai chuoi truoc, sau do ghi noi dung chuoi vao file nhi phan.
 bool ghiChuoi(ostream& out, const string& value) {
     if (value.size() > 1024 * 1024) return false;
     uint32_t length = static_cast<uint32_t>(value.size());
@@ -25,6 +26,7 @@ bool ghiChuoi(ostream& out, const string& value) {
     return static_cast<bool>(out);
 }
 
+// Ham phu: Doc do dai chuoi va doc dung so byte noi dung tu file nhi phan.
 bool docChuoi(istream& in, string& value) {
     uint32_t length = 0;
     in.read(reinterpret_cast<char*>(&length), sizeof(length));
@@ -56,6 +58,7 @@ bool moTepDoc(const string& path, const char expectedMagic[8], uint32_t& count, 
 }
 }
 
+// Chuc nang: Doc danh sach sach tu tep nhi phan data/sach.dat va kiem tra dinh dang tep.
 bool docDanhSachSach(vector<Sach>& danhSach, string& loi) {
     ifstream in;
     uint32_t count = 0;
@@ -75,6 +78,7 @@ bool docDanhSachSach(vector<Sach>& danhSach, string& loi) {
     danhSach.swap(temp); loi.clear(); return true;
 }
 
+// Chuc nang: Ghi danh sach sach xuong data/sach.dat.
 bool ghiDanhSachSach(const vector<Sach>& danhSach, string& loi) {
     ofstream out;
     const char magic[8] = {'Q','L','T','V','S','A','C','H'};
@@ -90,6 +94,7 @@ bool ghiDanhSachSach(const vector<Sach>& danhSach, string& loi) {
     loi.clear(); return true;
 }
 
+// Chuc nang: Doc danh sach doc gia tu tep nhi phan data/docgia.dat.
 bool docDanhSachDocGia(vector<DocGia>& danhSach, string& loi) {
     ifstream in;
     uint32_t count = 0;
@@ -104,6 +109,7 @@ bool docDanhSachDocGia(vector<DocGia>& danhSach, string& loi) {
     danhSach.swap(temp); loi.clear(); return true;
 }
 
+// Chuc nang: Ghi danh sach doc gia xuong data/docgia.dat.
 bool ghiDanhSachDocGia(const vector<DocGia>& danhSach, string& loi) {
     ofstream out;
     const char magic[8] = {'Q','L','T','V','D','O','C','G'};
@@ -114,6 +120,7 @@ bool ghiDanhSachDocGia(const vector<DocGia>& danhSach, string& loi) {
     loi.clear(); return true;
 }
 
+// Chuc nang: Tao bo sach va doc gia mau neu cac tep du lieu chinh chua ton tai.
 bool khoiTaoDuLieuMauNeuChuaCo(bool& daTaoMoi, string& loi) {
     daTaoMoi = false;
     bool sachMoi = !tepTonTai("data/sach.dat");
@@ -139,6 +146,7 @@ bool khoiTaoDuLieuMauNeuChuaCo(bool& daTaoMoi, string& loi) {
     daTaoMoi = true; loi.clear(); return true;
 }
 
+// Chuc nang: Doc cac phieu muon tu tep nhi phan theo dung thu tu cac truong.
 bool docDanhSachPhieuMuon(vector<PhieuMuon>& danhSach, string& loi,
                           const string& duongDan) {
     ifstream in;
@@ -168,6 +176,7 @@ bool docDanhSachPhieuMuon(vector<PhieuMuon>& danhSach, string& loi,
     return true;
 }
 
+// Chuc nang: Ghi danh sach phieu muon xuong tep nhi phan.
 bool ghiDanhSachPhieuMuon(const vector<PhieuMuon>& danhSach, string& loi,
                           const string& duongDan) {
     ofstream out;
@@ -189,6 +198,7 @@ bool ghiDanhSachPhieuMuon(const vector<PhieuMuon>& danhSach, string& loi,
     loi.clear(); return true;
 }
 
+// Chuc nang: Nap lich su muon/tra tu tep nhi phan vao danh sach trong bo nho.
 bool docLichSuGiaoDich(vector<GiaoDich>& danhSach, string& loi,
                        const string& duongDan) {
     ifstream in;
@@ -212,6 +222,7 @@ bool docLichSuGiaoDich(vector<GiaoDich>& danhSach, string& loi,
     loi.clear(); return true;
 }
 
+// Chuc nang: Luu toan bo lich su giao dich xuong tep nhi phan.
 bool ghiLichSuGiaoDich(const vector<GiaoDich>& danhSach, string& loi,
                        const string& duongDan) {
     ofstream out;
@@ -229,6 +240,7 @@ bool ghiLichSuGiaoDich(const vector<GiaoDich>& danhSach, string& loi,
     loi.clear(); return true;
 }
 
+// Chuc nang: Ghi them mot dong vao tep nhat ky hoat dong dang van ban.
 bool ghiNhatKy(const string& noiDung, string& loi, const string& duongDan) {
     ofstream out(duongDan.c_str(), ios::app);
     if (!out) { loi = "Khong mo duoc tep nhat ky " + duongDan + "."; return false; }
@@ -239,6 +251,7 @@ bool ghiNhatKy(const string& noiDung, string& loi, const string& duongDan) {
 }
 
 
+// Chuc nang: Sao chep cac tep du lieu chinh vao thu muc saoluu voi ten kem ngay hien tai.
 bool saoLuuDuLieuTheoNgay(string& loi) {
     time_t bayGio = time(NULL);
     tm* ngay = localtime(&bayGio);

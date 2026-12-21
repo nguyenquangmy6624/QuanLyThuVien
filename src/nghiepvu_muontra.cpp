@@ -53,11 +53,13 @@ long long ngayThanhSo(int nam, int thang, int ngay) {
 
 namespace NghiepVuMuonTra {
 
+// Chuc nang: Kiem tra ngay theo dinh dang YYYY-MM-DD, bao gom so ngay cua thang va nam nhuan.
 bool ngayHopLe(const string& ngayISO) {
     int nam = 0, thang = 0, ngay = 0;
     return tachNgay(ngayISO, nam, thang, ngay);
 }
 
+// Chuc nang: So sanh hai ngay de biet ngay nao truoc, sau hoac bang nhau.
 int soSanhNgay(const string& ngayA, const string& ngayB) {
     int namA = 0, thangA = 0, ngayATrongThang = 0;
     int namB = 0, thangB = 0, ngayBTrongThang = 0;
@@ -73,6 +75,7 @@ int soSanhNgay(const string& ngayA, const string& ngayB) {
     return 0;
 }
 
+// Chuc nang: Tinh so ngay tre giua ngay hen tra va ngay tra thuc te.
 int tinhSoNgayQuaHan(const string& ngayHenTra, const string& ngayTra) {
     if (!ngayHopLe(ngayHenTra) || !ngayHopLe(ngayTra)) return 0;
     if (soSanhNgay(ngayTra, ngayHenTra) <= 0) return 0;
@@ -86,6 +89,7 @@ int tinhSoNgayQuaHan(const string& ngayHenTra, const string& ngayTra) {
                  ngayThanhSo(namHen, thangHen, ngayHen));
 }
 
+// Chuc nang: Kiem tra ma phieu, doc gia, sach, ngay va ton kho; neu hop le thi tru mot sach va them phieu.
 bool lapPhieuMuon(const PhieuMuon& thongTin,
                   CayAVL& caySach,
                   const BangBamDocGia& bangDocGia,
@@ -140,6 +144,7 @@ bool lapPhieuMuon(const PhieuMuon& thongTin,
     return true;
 }
 
+// Chuc nang: Tim phieu dang muon, tinh tien phat, danh dau da tra va cong lai ton kho.
 bool traSach(const string& maPhieu,
              const string& ngayTra,
              CayAVL& caySach,

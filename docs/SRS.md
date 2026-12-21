@@ -161,10 +161,10 @@ QuanLyThuVien/
 
 - [x] Tạo cấu trúc thư mục dự án.
 - [x] Viết SRS bản đầu tiên và xuất PDF.
-- [ ] Khởi tạo Git, tạo commit đầu tiên bằng danh tính Git của sinh viên.
-- [ ] Tạo repository trên GitHub và push mã nguồn lên remote.
+- [x] Khởi tạo Git và tạo commit đầu tiên.
+- [x] Tạo repository trên GitHub và push mã nguồn lên remote.
 
-Hai bước Git cuối cần thực hiện bằng tài khoản của sinh viên; tài liệu hướng dẫn lệnh nằm trong `docs/huongdandangit.md`.
+Việc commit và push được thực hiện bằng tài khoản GitHub của sinh viên; các lệnh cập nhật cơ bản được ghi trong README.md.
 
 
 ## Yeu cau diem cong can theo duoi

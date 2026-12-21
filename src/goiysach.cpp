@@ -20,6 +20,7 @@ void inDanhSachGoiY(const vector<Sach>& danhSach) {
 }
 }
 
+// Chuc nang: Hien thi menu chon sach goc va thuat toan BFS hoac DFS de goi y sach.
 void menuGoiYSach() {
     vector<Sach> sach;
     string loi;

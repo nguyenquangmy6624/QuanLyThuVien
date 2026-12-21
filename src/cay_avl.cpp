@@ -221,6 +221,7 @@ bool CayAVL::kiemTraCanBang(NutAVL* nut, int& chieuCaoThucTe) const {
     return true;
 }
 
+// Chuc nang: Ham cong khai them sach theo ISBN va cap nhat goc sau khi can bang.
 bool CayAVL::them(const Sach& sach) {
     bool themThanhCong = false;
     goc = themNut(goc, sach, themThanhCong);
@@ -228,6 +229,7 @@ bool CayAVL::them(const Sach& sach) {
     return themThanhCong;
 }
 
+// Chuc nang: Cap nhat thong tin sach da ton tai ma khong thay doi ISBN.
 bool CayAVL::capNhat(const Sach& sach) {
     NutAVL* nut = timNut(goc, sach.isbn);
     if (nut == NULL) return false;
@@ -235,6 +237,7 @@ bool CayAVL::capNhat(const Sach& sach) {
     return true;
 }
 
+// Chuc nang: Xoa sach theo ISBN va giu cay AVL can bang.
 bool CayAVL::xoa(const string& isbn) {
     bool xoaThanhCong = false;
     goc = xoaNut(goc, isbn, xoaThanhCong);
@@ -242,12 +245,14 @@ bool CayAVL::xoa(const string& isbn) {
     return xoaThanhCong;
 }
 
+// Chuc nang: Tim sach theo ISBN va tra ve con tro den du lieu neu tim thay.
 const Sach* CayAVL::timKiem(const string& isbn) const {
     NutAVL* nut = timNut(goc, isbn);
     if (nut == NULL) return NULL;
     return &nut->duLieu;
 }
 
+// Chuc nang: Lay toan bo sach theo ISBN tang dan bang duyet In-order.
 void CayAVL::duyetTangDan(vector<Sach>& danhSach) const {
     danhSach.clear();
     duyetInOrder(goc, danhSach);
@@ -261,6 +266,7 @@ bool CayAVL::rong() const {
     return goc == NULL;
 }
 
+// Chuc nang: Kiem tra cay co thoa dieu kien chenh lech chieu cao cua AVL hay khong.
 bool CayAVL::cayCanBang() const {
     int chieuCaoThucTe = 0;
     return kiemTraCanBang(goc, chieuCaoThucTe);

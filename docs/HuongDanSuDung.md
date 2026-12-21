@@ -51,7 +51,7 @@ Nếu chạy lần đầu và chưa có `data/taikhoan.dat`, chương trình t�
 4. **Thống kê – báo cáo:** thống kê theo tháng, thể loại, độc giả; xem Top 10 sách/độc giả và xuất báo cáo.
 5. **Gợi ý sách:** tìm sách cùng thể loại bằng BFS/DFS và chức năng liên quan được tích hợp trong menu.
 6. **Lưu trữ và sao lưu:** Admin chọn menu 6 để sao lưu các file `.dat` theo ngày vào `data/saoluu/`.
-7. **Cây Đỏ-Đen:** mở mục 12 để thêm, tìm, xóa, duyệt cây và kiểm tra tính chất cân bằng.
+7. **Cây Đỏ-Đen:** mở mục 12 để thêm, tìm, xóa, duyệt cây, kiểm tra tính chất cân bằng và so sánh với AVL.
 8. **Xuất CSV:** xuất dữ liệu được phép theo vai trò đăng nhập.
 
 Tên và số thứ tự menu có thể thay đổi theo phiên bản; hãy đọc lựa chọn hiển thị trực tiếp trên Console.
@@ -74,7 +74,7 @@ Tại Terminal PowerShell:
 .\tests\chaykiemthu.bat
 ```
 
-Khi tất cả kiểm thử thành công, cuối màn hình hiển thị `TAT CA KIEM THU TU TINH NANG DEN TUAN 9 DA DAT.`. Bộ test cũng kiểm tra sao lưu dữ liệu theo ngày. Nếu một test thất bại, ghi lại tên test và thông báo lỗi trước khi sửa mã nguồn.
+Khi tất cả kiểm thử thành công, cuối màn hình hiển thị `TAT CA KIEM THU TU TINH NANG DEN TUAN 9 DA DAT.` (nếu tất cả 10 nhóm kiểm thử đều thành công).. Bộ test cũng kiểm tra sao lưu dữ liệu theo ngày. Nếu một test thất bại, ghi lại tên test và thông báo lỗi trước khi sửa mã nguồn.
 
 ## 8. Đo hiệu năng và bảng so sánh
 

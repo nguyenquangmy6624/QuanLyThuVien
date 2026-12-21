@@ -14,6 +14,7 @@
 using namespace std;
 
 namespace {
+// Ham phu: Lay thoi diem hien tai de ghi vao lich su giao dich.
 string layThoiGianHienTai() {
     const time_t hienTai = time(NULL);
     const tm* local = localtime(&hienTai);
@@ -28,6 +29,7 @@ string layThoiGianHienTai() {
     return out.str();
 }
 
+// Ham phu: Tao ma giao dich tu ma phieu va loai giao dich.
 string taoMaGiaoDich(const string& maPhieu, const string& loai) {
     static unsigned long boDem = 0;
     ostringstream out;
@@ -35,6 +37,7 @@ string taoMaGiaoDich(const string& maPhieu, const string& loai) {
     return out.str();
 }
 
+// Chuc nang: Nap sach tu file vao AVL de kiem tra ISBN va cap nhat ton kho.
 bool napCaySach(CayAVL& cay, string& loi) {
     vector<Sach> sach;
     if (!docDanhSachSach(sach, loi)) return false;
@@ -44,6 +47,7 @@ bool napCaySach(CayAVL& cay, string& loi) {
     return true;
 }
 
+// Chuc nang: Nap doc gia tu file vao Hash Table de kiem tra CMND/CCCD.
 bool napBangDocGia(BangBamDocGia& bang, string& loi) {
     vector<DocGia> docGia;
     if (!docDanhSachDocGia(docGia, loi)) return false;
@@ -53,6 +57,7 @@ bool napBangDocGia(BangBamDocGia& bang, string& loi) {
     return true;
 }
 
+// Chuc nang: Nap danh sach phieu vao LinkedList va lich su vao Dynamic Array.
 bool napPhieuVaLichSu(DanhSachPhieuMuon& danhSach, MangDong& lichSu, string& loi) {
     vector<PhieuMuon> phieu;
     ifstream tepPhieu("data/phieumuon.dat", ios::binary);
@@ -111,6 +116,7 @@ void inPhieu(const PhieuMuon& p) {
          << " | Tien phat: " << fixed << setprecision(0) << p.tienPhat << " VND\n";
 }
 
+// Chuc nang: Duyet va hien thi tat ca phieu muon hien co.
 void hienThiDanhSach(const DanhSachPhieuMuon& danhSach) {
     vector<PhieuMuon> phieu;
     danhSach.toVector(phieu);
@@ -124,6 +130,7 @@ void hienThiDanhSach(const DanhSachPhieuMuon& danhSach) {
 }
 }
 
+// Chuc nang: Dieu khien cac chuc nang lap phieu, tra sach, xem phieu va luu lich su.
 void menuMuonTra() {
     CayAVL caySach;
     BangBamDocGia bangDocGia;

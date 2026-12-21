@@ -20,11 +20,12 @@ void inThongTinSach(const Sach& sach) {
     cout << "So luong con: " << sach.soLuongCon << "\n";
 }
 
+// Ham phu: Hien thi cac lua chon thao tac voi cay Do-Den.
 void inMenuDoDen() {
-    cout << "\n========== DEMO CAY DO-DEN (TUAN 8) ==========\n";
+    cout << "\n========== CAY DO-DEN (TUAN 8) ==========\n";
     cout << "1. In danh sach sach theo ISBN (In-order)\n";
     cout << "2. Tim sach theo ISBN bang cay Do-Den\n";
-    cout << "3. Them sach demo vao cay Do-Den tam thoi\n";
+    cout << "3. Them sach vao cay Do-Den tam thoi\n";
     cout << "4. Xoa ISBN khoi cay Do-Den tam thoi\n";
     cout << "5. So sanh cay Do-Den voi AVL\n";
     cout << "6. Kiem tra tinh chat cay Do-Den\n";
@@ -33,7 +34,8 @@ void inMenuDoDen() {
 }
 }
 
-void menuDemoCayDoDen() {
+// Chuc nang: Dieu khien cac thao tac them, tim, xoa, duyet, so sanh va kiem tra Cay Do-Den.
+void menuCayDoDen() {
     vector<Sach> danhSachSach;
     string loi;
 
@@ -85,7 +87,7 @@ void menuDemoCayDoDen() {
             }
         } else if (luaChon == 3) {
             Sach sachMoi;
-            cout << "Nhap ISBN sach demo: ";
+            cout << "Nhap ISBN sach can them: ";
             getline(cin, sachMoi.isbn);
             cout << "Nhap ten sach: ";
             getline(cin, sachMoi.tenSach);
@@ -100,8 +102,8 @@ void menuDemoCayDoDen() {
             if (sachMoi.isbn.empty() || sachMoi.tenSach.empty()) {
                 cout << "ISBN va ten sach khong duoc de trong.\n";
             } else if (cayDoDen.them(sachMoi)) {
-                cout << "Da them sach vao cay Do-Den demo.\n";
-                cout << "Luu y: sach demo chi ton tai trong cay tam thoi, khong ghi de sach.dat.\n";
+                cout << "Da them sach vao cay Do-Den.\n";
+                cout << "Luu y: sach chi ton tai trong cay tam thoi, khong ghi de sach.dat.\n";
             } else {
                 cout << "ISBN da ton tai trong cay Do-Den.\n";
             }

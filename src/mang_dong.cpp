@@ -3,6 +3,7 @@
 
 using namespace std;
 
+// Chuc nang: Khoi tao Dynamic Array voi suc chua ban dau.
 MangDong::MangDong(int sucChuaBanDau) {
     if (sucChuaBanDau < 1) sucChuaBanDau = 4;
 
@@ -29,6 +30,7 @@ void MangDong::tangSucChua() {
     sucChua = sucChuaMoi;
 }
 
+// Chuc nang: Them giao dich vao cuoi mang; tu mo rong khi mang da day.
 void MangDong::themCuoi(const GiaoDich& giaoDich) {
     if (soPhanTu == sucChua) {
         tangSucChua();
@@ -38,6 +40,7 @@ void MangDong::themCuoi(const GiaoDich& giaoDich) {
     soPhanTu++;
 }
 
+// Chuc nang: Xoa giao dich tai vi tri va dich cac phan tu phia sau sang trai.
 bool MangDong::xoaTai(int viTri) {
     if (viTri < 0 || viTri >= soPhanTu) return false;
 
@@ -69,6 +72,7 @@ bool MangDong::rong() const {
     return soPhanTu == 0;
 }
 
+// Chuc nang: Giai phong mang dong va dua kich thuoc ve 0.
 void MangDong::xoaTatCa() {
     soPhanTu = 0;
 }

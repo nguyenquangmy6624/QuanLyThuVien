@@ -2,6 +2,7 @@
 
 using namespace std;
 
+// Chuc nang: Khoi tao cay BST rong.
 CayBSTSach::CayBSTSach() {
     goc = NULL;
     soLuong = 0;
@@ -31,6 +32,7 @@ NutBST* CayBSTSach::themNut(NutBST* nut, Sach sach, bool& themThanhCong) {
     return nut;
 }
 
+// Chuc nang: Them mot sach vao cay BST neu ISBN chua ton tai.
 bool CayBSTSach::them(const Sach& sach) {
     bool themThanhCong = false;
     goc = themNut(goc, sach, themThanhCong);
@@ -50,6 +52,7 @@ void CayBSTSach::chenTheoTrungVi(const vector<Sach>& danhSach, int dau, int cuoi
     chenTheoTrungVi(danhSach, giua + 1, cuoi);
 }
 
+// Chuc nang: Tao BST tu danh sach sach, uu tien chen phan tu giua de cay it lech.
 void CayBSTSach::taoTuDanhSach(const vector<Sach>& danhSach) {
     // Xoa cay cu truoc khi tao cay moi.
     giaiPhong(goc);
@@ -68,11 +71,13 @@ void CayBSTSach::duyetInOrder(NutBST* nut, vector<Sach>& ketQua) const {
     duyetInOrder(nut->phai, ketQua);
 }
 
+// Chuc nang: Duyet BST theo In-order de lay danh sach ISBN tang dan.
 void CayBSTSach::duyetInOrder(vector<Sach>& ketQua) const {
     ketQua.clear();
     duyetInOrder(goc, ketQua);
 }
 
+// Chuc nang: Giai phong cac node BST khi huy cay.
 void CayBSTSach::giaiPhong(NutBST* nut) {
     if (nut == NULL) return;
 

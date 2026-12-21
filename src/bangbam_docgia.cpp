@@ -4,6 +4,7 @@ using namespace std;
 
 BangBamDocGia::Nut::Nut(const DocGia& docGia) : duLieu(docGia), tiepTheo(NULL) {}
 
+// Chuc nang: Khoi tao bang bam va tao cac bucket ban dau.
 BangBamDocGia::BangBamDocGia(size_t sucChuaBanDau)
     : buckets_(NULL), sucChua_(sucChuaBanDau < 5 ? 5 : sucChuaBanDau), soLuong_(0) {
     buckets_ = new Nut*[sucChua_];
@@ -22,6 +23,7 @@ size_t BangBamDocGia::bam(const string& khoa) const {
     return (size_t)giaTri;
 }
 
+// Chuc nang: Tao lai bang bucket lon hon va dua cac node cu sang bucket moi.
 void BangBamDocGia::doiSucChua(size_t sucChuaMoi) {
     Nut** bangMoi = new Nut*[sucChuaMoi];
     for (size_t i = 0; i < sucChuaMoi; ++i) bangMoi[i] = NULL;
@@ -45,10 +47,12 @@ void BangBamDocGia::doiSucChua(size_t sucChuaMoi) {
     sucChua_ = sucChuaMoi;
 }
 
+// Chuc nang: Mo rong bang khi he so tai dat nguong 75 phan tram.
 void BangBamDocGia::moRongNeuCan() {
     if (soLuong_ * 4 >= sucChua_ * 3) doiSucChua(sucChua_ * 2 + 1);
 }
 
+// Chuc nang: Them doc gia vao bucket; tu choi ma rong hoac CMND/CCCD bi trung.
 bool BangBamDocGia::them(const DocGia& docGia) {
     if (docGia.cmndCccd.empty() || timKiem(docGia.cmndCccd) != NULL) return false;
     moRongNeuCan();
@@ -60,6 +64,7 @@ bool BangBamDocGia::them(const DocGia& docGia) {
     return true;
 }
 
+// Chuc nang: Tim doc gia theo CMND/CCCD va thay thong tin bang du lieu moi.
 bool BangBamDocGia::capNhat(const DocGia& docGia) {
     DocGia* timThay = timKiem(docGia.cmndCccd);
     if (timThay == NULL) return false;
@@ -67,6 +72,7 @@ bool BangBamDocGia::capNhat(const DocGia& docGia) {
     return true;
 }
 
+// Chuc nang: Xoa node doc gia trong danh sach lien ket cua bucket tuong ung.
 bool BangBamDocGia::xoa(const string& cmndCccd) {
     const size_t viTri = bam(cmndCccd);
     Nut* hienTai = buckets_[viTri];
@@ -85,6 +91,7 @@ bool BangBamDocGia::xoa(const string& cmndCccd) {
     return false;
 }
 
+// Chuc nang: Tim doc gia theo CMND/CCCD trong bucket da bam.
 DocGia* BangBamDocGia::timKiem(const string& cmndCccd) {
     const size_t viTri = bam(cmndCccd);
     for (Nut* nut = buckets_[viTri]; nut != NULL; nut = nut->tiepTheo)
@@ -99,6 +106,7 @@ const DocGia* BangBamDocGia::timKiem(const string& cmndCccd) const {
     return NULL;
 }
 
+// Chuc nang: Sao chep cac doc gia trong bang bam sang vector de luu tep hoac hien thi.
 void BangBamDocGia::toVector(vector<DocGia>& ketQua) const {
     ketQua.clear();
     ketQua.reserve(soLuong_);
@@ -119,6 +127,7 @@ size_t BangBamDocGia::doDaiDayLonNhat() const {
     return lonNhat;
 }
 
+// Chuc nang: Giai phong cac node trong moi bucket va dua so luong ve 0.
 void BangBamDocGia::xoaTatCa() {
     for (size_t i = 0; i < sucChua_; ++i) {
         Nut* nut = buckets_[i];

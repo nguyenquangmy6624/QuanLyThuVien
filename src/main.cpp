@@ -15,6 +15,7 @@
 using namespace std;
 
 namespace {
+// Chuc nang: Kiem tra quyen truoc khi cho phep tai khoan mo chuc nang.
 bool kiemTraQuyenTruocKhiThucThi(VaiTro vaiTro, ChucNang chucNang) {
     if (!coQuyen(vaiTro, chucNang)) {
         cout << "Tu choi truy cap: vai tro " << tenVaiTro(vaiTro) << " khong co quyen cho chuc nang nay.\n";
@@ -24,6 +25,7 @@ bool kiemTraQuyenTruocKhiThucThi(VaiTro vaiTro, ChucNang chucNang) {
 }
 }
 
+// Chuc nang: Diem bat dau: nap du lieu, tao tai khoan mac dinh va dieu khien menu chinh.
 int main() {
     bool daTaoTaiKhoanMoi = false;
     string loiDuLieu;
@@ -88,7 +90,7 @@ int main() {
                     if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::TimKiem)) menuGoiYSach();
                     break;
                 case 12:
-                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::TimKiem)) menuDemoCayDoDen();
+                    if (kiemTraQuyenTruocKhiThucThi(taiKhoan.vaiTro, ChucNang::TimKiem)) menuCayDoDen();
                     break;
                 case 9:
                     dangTrongPhien = false;

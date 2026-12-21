@@ -31,6 +31,7 @@ void tangLuot(vector<DongThongKe>& danhSach, const string& khoa) {
     }
 }
 
+// Ham phu: Tim the loai cua sach theo ISBN de gom nhom thong ke.
 string timTheLoai(const vector<Sach>& sach, const string& isbn) {
     for (int i = 0; i < (int)sach.size(); i++) {
         if (sach[i].isbn == isbn) return sach[i].theLoai;
@@ -38,6 +39,7 @@ string timTheLoai(const vector<Sach>& sach, const string& isbn) {
     return "Khong ro the loai";
 }
 
+// Ham phu: Tim ten sach theo ISBN de hien thi bao cao de doc.
 string timTenSach(const vector<Sach>& sach, const string& isbn) {
     for (int i = 0; i < (int)sach.size(); i++) {
         if (sach[i].isbn == isbn) return sach[i].tenSach;
@@ -45,6 +47,7 @@ string timTenSach(const vector<Sach>& sach, const string& isbn) {
     return "Khong tim thay sach";
 }
 
+// Ham phu: Tim ten doc gia theo CMND/CCCD de hien thi Top 10.
 string timTenDocGia(const vector<DocGia>& docGia, const string& cmnd) {
     for (int i = 0; i < (int)docGia.size(); i++) {
         if (docGia[i].cmndCccd == cmnd) return docGia[i].hoTen;
@@ -66,6 +69,7 @@ void sapXepGiamDan(vector<DongThongKe>& danhSach) {
     }
 }
 
+// Chuc nang: Tong hop luot muon theo thang, the loai, doc gia va ISBN tu danh sach phieu.
 BaoCaoThongKe tongHopThongKe(const vector<PhieuMuon>& phieu,
                              const vector<Sach>& sach,
                              const vector<DocGia>& docGia) {
@@ -105,6 +109,7 @@ bool napDuLieuThongKe(vector<PhieuMuon>& phieu, vector<Sach>& sach,
     return true;
 }
 
+// Ham phu: In cac dong thong ke da duoc tong hop.
 void inDanhSachThongKe(const vector<DongThongKe>& danhSach) {
     if (danhSach.empty()) {
         cout << "Chua co du lieu thong ke.\n";
@@ -115,6 +120,7 @@ void inDanhSachThongKe(const vector<DongThongKe>& danhSach) {
     }
 }
 
+// Ham phu: Hien thi toi da 10 sach co luot muon cao nhat.
 void inTopSach(const vector<DongThongKe>& danhSach, const vector<Sach>& sach) {
     vector<DongThongKe> tam = danhSach;
     sapXepGiamDan(tam);
@@ -127,6 +133,7 @@ void inTopSach(const vector<DongThongKe>& danhSach, const vector<Sach>& sach) {
     }
 }
 
+// Ham phu: Hien thi toi da 10 doc gia co luot muon cao nhat.
 void inTopDocGia(const vector<DongThongKe>& danhSach, const vector<DocGia>& docGia) {
     vector<DongThongKe> tam = danhSach;
     sapXepGiamDan(tam);
@@ -179,6 +186,7 @@ void xuatBaoCao(const BaoCaoThongKe& bc, const vector<Sach>& sach,
     cout << "Da xuat bao cao: data/baocao_thongke.txt\n";
 }
 
+// Chuc nang: Hien thi cac bao cao, Top 10 va xuat ket qua thong ke ra tep TXT.
 void menuThongKeBaoCao() {
     vector<PhieuMuon> phieu;
     vector<Sach> sach;
