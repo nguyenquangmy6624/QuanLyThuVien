@@ -157,7 +157,7 @@ Mục 3 là quy trình mượn/trả nghiệp vụ của Tuần 6; mục 4 là t
 | **Tuần 7** | [x] Graph · [x] BFS/DFS · [x] Thống kê Top 10 | `src/dothi_sach.cpp`, `src/thongke.cpp`, `src/goiysach.cpp`, `tests/test_tuan7.cpp` |
 | **Tuần 8** | [x] CTDL mới tự tìm hiểu: Cây Đỏ-Đen · [x] Tích hợp menu · [x] Kiểm tra | `include/cay_do_den.h`, `src/cay_do_den.cpp`, `src/menu_tuan8.cpp`, `tests/test_tuan8.cpp`, `docs/ThietKe_Tuan8.md` |
 | **Tuần 9** | [x] Unit test mở rộng · [x] Bảng so sánh · [x] User manual | `tests/test_tuan9.cpp`, `tests/benchmark_tuan9.cpp`, `docs/BangSoSanh_CTDL_Tuan9.md`, `docs/HuongDanSuDung.md` |
-| **Tuần 10** | [ ] Báo cáo · [ ] Video · [ ] Slide · [ ] Nộp và ký | Hoàn thiện hồ sơ và sản phẩm nộp cuối kỳ |
+| **Tuần 10** | [x] Báo cáo · [x] Video · [x] Slide · [ ] Nộp và ký | Hoàn thiện hồ sơ và sản phẩm nộp cuối kỳ |
 
 ## 10. Tài liệu và kiểm thử Tuần 9
 
